@@ -44,4 +44,5 @@ static func dispose_flow(flow: Node) -> void:
 	var tree := flow.get_tree()
 	flow.queue_free()
 	await tree.process_frame
-	await tree.create_timer(0.12, true, false, true).timeout
+	await tree.create_timer(0.3, true, false, true).timeout
+	await tree.process_frame

@@ -46,6 +46,13 @@ func _ready() -> void:
 	_refresh_volumes()
 
 
+func _exit_tree() -> void:
+	stop_music(0.0)
+	if is_instance_valid(_sfx_player):
+		_sfx_player.stop()
+		_sfx_player.stream = null
+
+
 func play_startup() -> void:
 	_play_jingle(startup_jingle)
 
@@ -92,12 +99,14 @@ func stop_music(fade_seconds: float = -1.0) -> void:
 	var duration := music_fade_seconds if fade_seconds < 0.0 else maxf(fade_seconds, 0.0)
 	if duration <= 0.0:
 		_music_player.stop()
+		_music_player.stream = null
 		_current_music = null
 		return
 	_music_tween = create_tween()
 	_music_tween.tween_property(_music_player, "volume_db", -40.0, duration)
 	_music_tween.tween_callback(func() -> void:
 		_music_player.stop()
+		_music_player.stream = null
 		_music_player.volume_db = 0.0
 		_current_music = null
 	)
