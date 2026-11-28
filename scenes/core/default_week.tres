@@ -83,38 +83,38 @@ scene_path = "res://scenes/microgames/microscope.tscn"
 [sub_resource type="Resource" id="Day_monday"]
 script = ExtResource("2_day")
 title = "MONDAY"
-theme = "Orientation"
+theme = "Tutorial"
 games = Array[ExtResource("3_game")]([SubResource("Game_monday_canvas"), SubResource("Game_crossing")])
 
 [sub_resource type="Resource" id="Day_tuesday"]
 script = ExtResource("2_day")
 title = "TUESDAY"
-theme = "Campus errands"
+theme = "Around Campus"
 randomize_games = true
 required_wins = 2
-games = Array[ExtResource("3_game")]([SubResource("Game_schedule"), SubResource("Game_swipe"), SubResource("Game_crossing")])
+games = Array[ExtResource("3_game")]([SubResource("Game_schedule"), SubResource("Game_swipe")])
 
 [sub_resource type="Resource" id="Day_wednesday"]
 script = ExtResource("2_day")
 title = "WEDNESDAY"
-theme = "Lecture hall"
+theme = "Lecture Hall"
 randomize_games = true
 required_wins = 2
-games = Array[ExtResource("3_game")]([SubResource("Game_focus"), SubResource("Game_scope"), SubResource("Game_awake"), SubResource("Game_microscope")])
+games = Array[ExtResource("3_game")]([SubResource("Game_awake"), SubResource("Game_scope"), SubResource("Game_focus")])
 
 [sub_resource type="Resource" id="Day_thursday"]
 script = ExtResource("2_day")
 title = "THURSDAY"
-theme = "Lab challenges"
+theme = "Lab Day"
 randomize_games = true
 required_wins = 3
-games = Array[ExtResource("3_game")]([SubResource("Game_gates"), SubResource("Game_scope"), SubResource("Game_microscope")])
+games = Array[ExtResource("3_game")]([SubResource("Game_gates"), SubResource("Game_microscope"), SubResource("Game_focus"), SubResource("Game_scope")])
 
 [sub_resource type="Resource" id="Day_friday"]
 script = ExtResource("2_day")
 title = "FRIDAY"
-theme = "ECS 179 final"
-games = Array[ExtResource("3_game")]([SubResource("Game_focus"), SubResource("Game_gates"), SubResource("Game_friday_canvas")])
+theme = "Final Festival"
+games = Array[ExtResource("3_game")]([SubResource("Game_friday_canvas")])
 
 [resource]
 script = ExtResource("1_week")

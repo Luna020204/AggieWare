@@ -348,7 +348,10 @@ func _test_week_flow() -> void:
 				flow._advance_after_clear()
 				if day + 1 < flow.week_plan.stages.size():
 					_finish_bike(flow)
-	_check(saw_crossing and completed == 12, "Complete week reaches all twelve required wins including Crossing")
+	var expected_wins := 0
+	for stage: StageDefinition in flow.week_plan.stages:
+		expected_wins += stage.win_goal()
+	_check(saw_crossing and completed == expected_wins and expected_wins >= 10, "Complete week reaches all required wins including Crossing")
 	_check(cleared == [0, 1, 2, 3, 4] and flow.state == flow.FlowState.TITLE, "Friday returns to title with each day cleared once")
 	await _dispose(flow)
 

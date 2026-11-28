@@ -11,10 +11,10 @@ Clear each day to unlock the next. Unlocked days are saved between sessions.
 | Day | Games | Wins to clear |
 | --- | --- | ---: |
 | Monday | Canvas Upload → Campus Crossing, in order | 2 |
-| Tuesday | Draw from Schedule Builder, Swipe Card, Campus Crossing | 2 |
-| Wednesday | Draw from Stay Focused, Variable Not in Scope, Stay Awake, Microscope | 2 |
-| Thursday | Draw from Logic Gates, Variable Not in Scope, Microscope | 3 |
-| Friday | Stay Focused → Logic Gates → Canvas Final Upload, all on hard | 3 |
+| Tuesday | Draw from Schedule Builder, Swipe Card | 2 |
+| Wednesday | Draw from Stay Awake, Variable Not in Scope, Stay Focused | 2 |
+| Thursday | Draw from Logic Gates, Microscope, Stay Focused, Variable Not in Scope | 3 |
+| Friday | Canvas Final Upload (final festival slot; hard) | 1 |
 
 Each win earns 100 points. A loss costs one life and keeps the day's win count. On a pool day the next draw excludes the last scene whenever another scene is available. On an ordered day the player retries the same challenge. At zero lives, retry starts that day with three lives and zero score and wins. The bike preview shows the exact upcoming game. Speed increases as the week advances, with timer assist applied during play.
 
