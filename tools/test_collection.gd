@@ -127,6 +127,11 @@ func _prepare_round(flow: Variant) -> Variant:
 
 func _dispose(node: Node) -> void:
 	root.get_node("GameState").resume_game()
+
+	var audio_manager = root.get_node_or_null("AudioManager")
+	if audio_manager != null:
+		audio_manager.stop_all_audio()
+
 	if is_instance_valid(node):
 		node.queue_free()
 	await process_frame

@@ -103,6 +103,18 @@ func stop_music(fade_seconds: float = -1.0) -> void:
 		_current_music = null
 	)
 
+func stop_all_audio() -> void:
+	_desired_music = null
+	_current_music = null
+	_kill_music_tween()
+
+	if is_instance_valid(_music_player):
+		_music_player.stop()
+		_music_player.stream = null
+
+	if is_instance_valid(_sfx_player):
+		_sfx_player.stop()
+		_sfx_player.stream = null
 
 func _play_music(stream: AudioStream, pitch: float) -> void:
 	_desired_music = stream
