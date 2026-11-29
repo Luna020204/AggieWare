@@ -113,7 +113,7 @@ anchors_preset = 0
 script = ExtResource("1_vwdv0")
 prompt = "STEER"
 game_title = "ROUNDABOUT"
-instruction_text = "STEER THROUGH THE ROUNDABOUT CORRECTLY."
+instruction_text = "COMPLETE THROUGH THE ROUNDABOUT."
 
 [node name="World" type="Node2D" parent="." unique_id=1495207549]
 

@@ -1126,7 +1126,7 @@ scale = Vector2(5, 5)
 sprite_frames = SubResource("SpriteFrames_lm4sj")
 animation = &"Walk"
 autoplay = "Walk"
-frame_progress = 0.274426
+frame_progress = 0.22509538
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Bringer" unique_id=1725791088]
 position = Vector2(1076, 419)

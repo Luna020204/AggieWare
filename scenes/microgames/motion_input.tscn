@@ -21,7 +21,7 @@ script = ExtResource("1_rbqca")
 difficulty = 2
 prompt = "EXECUTE"
 game_title = "MOTION INPUT"
-instruction_text = "PERFORM CORRECT INPUTS IN SEQUENCE."
+instruction_text = "PERFORM INPUTS IN SEQUENCE."
 
 [node name="World" type="Node2D" parent="." unique_id=1495207549]
 
