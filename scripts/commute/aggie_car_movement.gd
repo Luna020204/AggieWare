@@ -6,6 +6,7 @@ extends CharacterBody2D
 var can_move := false
 
 func _ready() -> void:
+	#wait for the round to start before giving control to player
 	await get_parent().get_parent().ready
 	var microgame = get_parent().get_parent()
 
@@ -17,6 +18,7 @@ func _ready() -> void:
 
 
 func _on_end() -> void:
+	#remove control from player
 	can_move = false
 	velocity = Vector2(0,0)
 

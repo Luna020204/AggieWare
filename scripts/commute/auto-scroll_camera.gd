@@ -5,6 +5,7 @@ extends Camera2D
 var can_move := false
 
 func _ready() -> void:
+	#wait for game to start before camera starts moving
 	await get_parent().get_parent().ready
 	var microgame = get_parent().get_parent()
 
@@ -14,6 +15,7 @@ func _ready() -> void:
 	can_move = true
 	microgame.microgame_end.connect(_on_end)
 	
+	#camera speeds for different difficulties
 	if microgame.difficulty == 0:
 		speed = 325
 	elif microgame.difficulty == 1:
@@ -29,6 +31,7 @@ func _on_end() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	#moves the camera, also keeps player boxed within the camera's frame
 	if can_move and Player.global_position.y > global_position.y + 360:
 		Player.global_position.y = global_position.y + 360
 	elif can_move and Player.global_position.y < global_position.y - 360:

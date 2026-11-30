@@ -5,6 +5,7 @@ extends CharacterBody2D
 @onready var Semi = %Semi
 @onready var Circle = %Circle
 @onready var Fireball = %Fireball
+var finished_on_time := false
 
 var qcf_1 = preload("res://assets/art/microgames/motion_input/qcf_1.png")
 var qcf_2 = preload("res://assets/art/microgames/motion_input/qcf_2.png")
@@ -33,6 +34,7 @@ func _ready() -> void:
 	while not microgame.is_playing():
 		await get_tree().process_frame
 		
+	microgame.can_play = true
 	QCF.visible = false
 	Semi.visible = false
 	Circle.visible = false
@@ -52,66 +54,72 @@ func play(microgame: MicrogameBase):
 		circle_sequence(microgame)
 
 func qcf_sequence(microgame:MicrogameBase) -> void:
-	while not Input.is_action_just_pressed("game_down"):
+	while not Input.is_action_just_pressed("game_down") and microgame.can_play:
 		await get_tree().process_frame
 	QCF.texture = qcf_1
-	while not Input.is_action_just_pressed("game_right"):
+	while not Input.is_action_just_pressed("game_right") and microgame.can_play:
 		await get_tree().process_frame
 	QCF.texture = qcf_2
-	while not Input.is_action_just_pressed("game_mash"):
+	while not Input.is_action_just_pressed("game_mash") and microgame.can_play:
 		await get_tree().process_frame
+		finished_on_time = true
 	QCF.texture = qcf_3
 	
-	Fighter.texture = fighter_shoot
-	Fireball.visible = true
-	microgame._finish_round(true, "SUCCESSFULLY EXECUTED MOTION INPUT")
+	if finished_on_time:
+		Fighter.texture = fighter_shoot
+		Fireball.visible = true
+		microgame._finish_round(true, "SUCCESSFULLY EXECUTED MOTION INPUT")
 
 func circle_sequence(microgame:MicrogameBase) -> void:
-	while not Input.is_action_just_pressed("game_right"):
+	while not Input.is_action_just_pressed("game_right") and microgame.can_play:
 		await get_tree().process_frame
 	Circle.texture = circle_1
-	while not Input.is_action_just_pressed("game_down"):
+	while not Input.is_action_just_pressed("game_down") and microgame.can_play:
 		await get_tree().process_frame
 	Circle.texture = circle_2
-	while not Input.is_action_just_pressed("game_left"):
+	while not Input.is_action_just_pressed("game_left") and microgame.can_play:
 		await get_tree().process_frame
 	Circle.texture = circle_3
-	while not Input.is_action_just_pressed("game_up"):
+	while not Input.is_action_just_pressed("game_up") and microgame.can_play:
 		await get_tree().process_frame
 	Circle.texture = circle_4
-	while not Input.is_action_just_pressed("game_right"):
+	while not Input.is_action_just_pressed("game_right") and microgame.can_play:
 		await get_tree().process_frame
 	Circle.texture = circle_5
-	while not Input.is_action_just_pressed("game_mash"):
+	while not Input.is_action_just_pressed("game_mash") and microgame.can_play:
 		await get_tree().process_frame
+		finished_on_time = true
 	Circle.texture = circle_6
 
-	Fighter.texture = fighter_shoot
-	Fireball.visible = true
-	microgame._finish_round(true, "SUCCESSFULLY EXECUTED MOTION INPUT")
+	if finished_on_time:
+		Fighter.texture = fighter_shoot
+		Fireball.visible = true
+		microgame._finish_round(true, "SUCCESSFULLY EXECUTED MOTION INPUT")
 
 func semi_sequence(microgame:MicrogameBase) -> void:
-	while not Input.is_action_just_pressed("game_right"):
+	while not Input.is_action_just_pressed("game_right") and microgame.can_play:
 		await get_tree().process_frame
 	Semi.texture = semi_1
-	while not Input.is_action_just_pressed("game_down"):
+	while not Input.is_action_just_pressed("game_down") and microgame.can_play:
 		await get_tree().process_frame
 	Semi.texture = semi_2
-	while not Input.is_action_just_pressed("game_left"):
+	while not Input.is_action_just_pressed("game_left") and microgame.can_play:
 		await get_tree().process_frame
 	Semi.texture = semi_3
-	while not Input.is_action_just_pressed("game_right"):
+	while not Input.is_action_just_pressed("game_right") and microgame.can_play:
 		await get_tree().process_frame
 	Semi.texture = semi_4
-	while not Input.is_action_just_pressed("game_mash"):
+	while not Input.is_action_just_pressed("game_mash") and microgame.can_play:
 		await get_tree().process_frame
+		finished_on_time = true
 	Semi.texture = semi_5
 
-	Fighter.texture = fighter_shoot
-	Fireball.visible = true
-	microgame._finish_round(true, "SUCCESSFULLY EXECUTED MOTION INPUT")
+	if finished_on_time:
+		Fighter.texture = fighter_shoot
+		Fireball.visible = true
+		microgame._finish_round(true, "SUCCESSFULLY EXECUTED MOTION INPUT")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 		

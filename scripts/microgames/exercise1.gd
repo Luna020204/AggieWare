@@ -3,7 +3,7 @@ extends MicrogameBase
 const ROUND_SECONDS: Array[float] = [9.0, 8.0, 7.0]
 var _timer_label: Label
 const UI := preload("res://scripts/ui/microgame_ui.gd")
-signal microgame_end(outcome:bool)
+signal microgame_end()
 var success:bool
 @onready var BringerSprite = %BringerSprite
 @onready var WarriorSprite = %WarriorSprite
@@ -23,14 +23,15 @@ func _reset_game() -> void:
 	pass
 
 func _on_timeout() -> void:
-	_finish_round(false, "FAILED TO DEFEAT BOSS!")
 	success = false
-	microgame_end.emit(success)
+	microgame_end.emit()
+	_finish_round(false, "FAILED TO DEFEAT BOSS!")
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body == Bringer and success == false:
 		BringerSprite.play("Attack")
 		WarriorSprite.play("Death")
+		success = true
+		microgame_end.emit()
 		_finish_round(false, "FAILED TO DEFEAT BOSS!")
-		microgame_end.emit(success)

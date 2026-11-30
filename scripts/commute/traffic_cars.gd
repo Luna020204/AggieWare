@@ -7,6 +7,7 @@ extends CharacterBody2D
 var can_move := false
 
 func _ready() -> void:
+	#wait for round to start
 	await get_parent().get_parent().ready
 	var microgame = get_parent().get_parent()
 

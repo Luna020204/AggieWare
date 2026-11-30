@@ -23,15 +23,17 @@ func _ready() -> void:
 
 func _on_end() -> void:
 	can_move = false
-	velocity = Vector2(0,0)
+	print("fired!")
 	
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := -1
 	if direction and can_move:
 		velocity.x = direction * SPEED
+	if direction and not can_move:
+		velocity.x = 0.0
 
 	move_and_slide()

@@ -1,7 +1,7 @@
 extends CharacterBody2D
 ##ADD SPRITE CHANGES BASED ON DIRECTION
 
-@export var speed = 400
+@export var speed = 600
 @onready var sprite_2d: Sprite2D = $Sprite2D
 var can_move := false
 
@@ -29,16 +29,16 @@ func _physics_process(_delta: float) -> void:
 		var direction := Input.get_vector("game_left", "game_right", "game_up", "game_down")
 		velocity = direction * speed
 	
-	if Input.is_action_pressed("game_left"):
+	if Input.is_action_pressed("game_left") and can_move:
 		sprite_2d.flip_h = false
 		sprite_2d.rotation_degrees = 0
-	elif Input.is_action_pressed("game_right"):
+	elif Input.is_action_pressed("game_right") and can_move:
 		sprite_2d.flip_h = true
 		sprite_2d.rotation_degrees = 0
-	elif Input.is_action_pressed("game_up"):
+	elif Input.is_action_pressed("game_up") and can_move:
 		sprite_2d.flip_h = false
 		sprite_2d.rotation_degrees = 90.0
-	elif Input.is_action_pressed("game_down"):
+	elif Input.is_action_pressed("game_down") and can_move:
 		sprite_2d.flip_h = true
 		sprite_2d.rotation_degrees = 90.0
 
