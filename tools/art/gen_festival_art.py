@@ -8,6 +8,13 @@ Godot displays them at 5x with nearest filtering. No external artwork.
 import argparse
 from pathlib import Path
 from PIL import Image, ImageDraw
+from gen_swipe_card_art import CAPS, width, write
+
+# Extend the shared 3x5 signage alphabet only for letters absent from CAPS.
+LABEL = dict(CAPS, **{" ": ["."] * 5,
+    "K": ["#.#", "#.#", "##.", "#.#", "#.#"],
+    "M": ["#...#", "##.##", "#.#.#", "#...#", "#...#"],
+    "P": ["##.", "#.#", "##.", "#..", "#.."]})
 
 OUT = Path(__file__).resolve().parents[2] / 'assets/art/microgames'
 
@@ -17,7 +24,7 @@ def assets():
     background = Image.new('RGBA', (256, 144), '#c1b49d')
     draw = ImageDraw.Draw(background)
     draw.rectangle((0, 0, 255, 19), fill='#243b52')
-    draw.text((84, 4), 'KEMPER HALL', fill='#ffd04d')
+    write(background, (256 - width('KEMPER HALL', LABEL)) // 2, 7, 'KEMPER HALL', (255, 208, 77), LABEL)
     for x in (4, 228):
         draw.rectangle((x, 26, x+23, 98), fill='#556d7a')
         draw.rectangle((x+2, 28, x+21, 96), fill='#8daab0')

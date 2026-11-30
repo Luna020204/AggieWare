@@ -16,6 +16,7 @@ func get_round_seconds() -> float:
 
 func _update_intro_progress(elapsed: float, duration: float) -> void:
 	_status_label.visible = elapsed >= duration
+	_art.queue_redraw()
 
 func _show_result(_success: bool, _message: String) -> void:
 	_status_label.hide()
@@ -77,12 +78,13 @@ func _update_labels() -> void:
 
 func _draw_world() -> void:
 	_draw_backdrop()
-	_draw_vessel(Vector2(target_x, 265))
+	var intro_offset := 300.0 if _prompt_left > 0.0 else 0.0
+	_draw_vessel(Vector2(target_x, 265 + intro_offset))
 	var remaining: float = 1.0 - float(hits) / REQUIRED_HITS[difficulty]
 	if remaining > 0.0:
-		_art.draw_texture_rect(SHIELD, Rect2(target_x - 105, 205, 210, 120), false, UI.SUCCESS if _beam_hit and _beam_left > 0.0 else Color("58b9e5"))
-	_art.draw_rect(Rect2(target_x - 100, 170, 200, 15), Color("394c68"))
-	_art.draw_rect(Rect2(target_x - 100, 170, 200 * remaining, 15), UI.SUCCESS)
+		_art.draw_texture_rect(SHIELD, Rect2(target_x - 105, 205 + intro_offset, 210, 120), false, UI.SUCCESS if _beam_hit and _beam_left > 0.0 else Color("58b9e5"))
+	_art.draw_rect(Rect2(target_x - 100, 170 + intro_offset, 200, 15), Color("394c68"))
+	_art.draw_rect(Rect2(target_x - 100, 170 + intro_offset, 200 * remaining, 15), UI.SUCCESS)
 	var drawn_gun := snappedf(gun_x, 5.0)
 	var aligned := absf(gun_x - target_x) <= 100.0
 	for y in range(340, 570, 30):
