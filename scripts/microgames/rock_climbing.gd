@@ -23,6 +23,12 @@ func _build_ui() -> void:
 	timer = header.timer
 	meter = UI.label(self, "", Vector2(30, 65), 14, UI.TEXT, Vector2(500, 25))
 
+func _update_intro_progress(elapsed: float, duration: float) -> void:
+	meter.visible = elapsed >= duration
+
+func _show_result(_success: bool, _message: String) -> void:
+	meter.hide()
+
 func _reset_game() -> void:
 	instruction_text = "ROTATE %s / %s. %s: GRAB." % [InputActions.action_label(InputActions.ACTION_LEFT), InputActions.action_label(InputActions.ACTION_RIGHT), InputActions.action_label(InputActions.ACTION_MASH)]
 	holds.clear()

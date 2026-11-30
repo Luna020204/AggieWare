@@ -28,10 +28,12 @@ func run() -> void:
 		var game = practice.active
 		game.set_process(false)
 		check(game.difficulty == tier, "Selected difficulty is applied")
+		check(not game.meter.visible, "Hold meter hidden during intro")
 		var full = game.get_seconds_left()
 		game.try_latch()
 		check(game.reached == 0 and game.get_seconds_left() == full, "Intro ignores grab")
 		game.skip_intro()
+		check(game.meter.visible, "Hold meter shown during play")
 		game.angle = -1.2
 		game.try_latch()
 		check(game.reached == 0, "Misaligned grab does not advance")
@@ -66,6 +68,7 @@ func run() -> void:
 		game = practice.active
 		game.set_process(false)
 		game.skip_intro()
+		check(game.meter.visible, "Hold meter shown during play")
 		game._process(20)
 		check(game.is_round_finished() and practice.result.text.begins_with("TRY"), "Timeout loses without week penalties")
 		var obsolete = practice.token

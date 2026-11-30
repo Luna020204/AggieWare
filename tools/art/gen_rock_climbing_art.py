@@ -1,6 +1,9 @@
 """Generate ARC climbing-wall pixel assets; Pillow, 256x144 at 5x nearest."""
 from pathlib import Path
 from PIL import Image, ImageDraw
+from gen_swipe_card_art import CAPS, width, write
+
+LABEL = dict(CAPS, **{" ": ["."] * 5})
 OUT = Path(__file__).resolve().parents[2] / "assets/art/microgames/rock_climbing"
 OUT.mkdir(parents=True, exist_ok=True)
 im=Image.new("RGB", (256,144), "#25394b"); d=ImageDraw.Draw(im)
@@ -13,7 +16,7 @@ for x in range(25,240,28):
   d.ellipse((x,y,x+3,y+2),fill="#6d786c")
 d.rectangle((0,131,255,143),fill="#243f65")
 for x in range(0,256,32): d.rectangle((x,133,x+29,141),fill="#385985")
-d.rectangle((88,3,168,14),fill="#173253"); d.text((94,3),"UC DAVIS ARC",fill="#ffcf4b")
+d.rectangle((88,3,168,14),fill="#173253"); write(im, (256 - width("UC DAVIS ARC", LABEL)) // 2, 6, "UC DAVIS ARC", (255, 207, 75), LABEL)
 im.save(OUT/'wall.png')
 im=Image.new('RGBA',(12,22)); d=ImageDraw.Draw(im)
 d.rectangle((3,5,8,13),fill='#d9ac32');d.rectangle((4,2,7,5),fill='#edbb8d')
