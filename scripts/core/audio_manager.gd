@@ -55,6 +55,7 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	stop_music(0.0)
+	stop_jingle()
 	if is_instance_valid(_sfx_player):
 		_sfx_player.stop()
 		_sfx_player.stream = null
@@ -105,6 +106,15 @@ func set_progress(progress: float) -> void:
 	_progress = clampf(progress, 0.0, 1.0)
 	if _mode == MusicMode.GAMEPLAY and is_instance_valid(_music_player):
 		_music_player.pitch_scale = _gameplay_pitch()
+
+
+## Stops any jingle and releases its stream so nothing stays loaded at exit.
+func stop_jingle() -> void:
+	_stage_clear_resume_pending = false
+	if not is_instance_valid(_sfx_player):
+		return
+	_sfx_player.stop()
+	_sfx_player.stream = null
 
 
 func stop_music(fade_seconds: float = -1.0) -> void:

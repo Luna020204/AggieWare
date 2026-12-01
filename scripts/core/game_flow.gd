@@ -56,6 +56,7 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	AudioManager.stop_music(0.0)
+	AudioManager.stop_jingle()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
