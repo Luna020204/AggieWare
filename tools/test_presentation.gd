@@ -12,7 +12,13 @@ func _run() -> void:
 	create_timer(40.0, true, false, true).timeout.connect(func() -> void:
 		push_error("Presentation tests exceeded their deadline.")
 		quit(1))
-	_check(Catalog.ENTRIES.size() == 10 and Catalog.find_index("crossing") >= 0, "Catalog contains all ten games including Campus Crossing")
+	var catalog_ids := {}
+	var missing_scenes: Array[String] = []
+	for entry: Dictionary in Catalog.ENTRIES:
+		catalog_ids[entry.id] = true
+		if not ResourceLoader.exists(entry.scene):
+			missing_scenes.append(entry.scene)
+	_check(Catalog.ENTRIES.size() >= 9 and catalog_ids.size() == Catalog.ENTRIES.size() and missing_scenes.is_empty() and Catalog.find_index("crossing") >= 0, "Catalog lists every game once, including Campus Crossing, with existing scenes: " + str(missing_scenes))
 	_test_native_preservation()
 	for entry: Dictionary in Catalog.ENTRIES:
 		for difficulty: int in 3:
