@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="WeekPlan" load_steps=21 format=3]
+[gd_resource type="Resource" script_class="WeekPlan" load_steps=22 format=3]
 
 [ext_resource type="Script" path="res://scripts/core/week_plan.gd" id="1_week"]
 [ext_resource type="Script" path="res://scripts/core/stage_definition.gd" id="2_day"]
@@ -96,6 +96,13 @@ prompt = "BREAK"
 scene_path = "res://scenes/microgames/shield_break.tscn"
 difficulty = 2
 
+[sub_resource type="Resource" id="Game_rock_climbing"]
+script = ExtResource("3_game")
+id = &"climbing"
+title = "ARC Rock Climbing"
+prompt = "CLIMB"
+scene_path = "res://scenes/microgames/rock_climbing.tscn"
+
 [sub_resource type="Resource" id="Day_monday"]
 script = ExtResource("2_day")
 title = "MONDAY"
@@ -108,7 +115,7 @@ title = "TUESDAY"
 theme = "Around Campus"
 randomize_games = true
 required_wins = 2
-games = Array[ExtResource("3_game")]([SubResource("Game_schedule"), SubResource("Game_swipe")])
+games = Array[ExtResource("3_game")]([SubResource("Game_schedule"), SubResource("Game_swipe"), SubResource("Game_rock_climbing")])
 
 [sub_resource type="Resource" id="Day_wednesday"]
 script = ExtResource("2_day")
