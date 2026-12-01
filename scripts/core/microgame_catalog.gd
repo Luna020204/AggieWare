@@ -16,7 +16,7 @@ const ENTRIES: Array[Dictionary] = [
 	{"id": "position_lock", "title": "Position Lock", "day": "Fri", "scene": "res://scenes/microgames/position_lock.tscn", "verb": "LOCK!", "icon": "arrows", "instruction": "MOVE FRAME. HOLD VESSEL INSIDE."},
 	{"id": "shield_break", "title": "Shield Break", "day": "Fri", "scene": "res://scenes/microgames/shield_break.tscn", "verb": "FIRE!", "icon": "arrows_lr", "instruction": "AIM AT SHIELD. MASH ACTION."},
 	{"id": "commute", "title": "Commute", "day": "Tue", "scene": "res://scenes/microgames/commute.tscn", "verb": "COMMUTE!", "icon": "arrows", "instruction": "DRIVE THROUGH TRAFFIC SAFELY."},
-	{"id": "roundabout", "title": "Roundabout", "day": "Tue", "scene": "res://scenes/microgames/roundabout.tscn", "verb": "STEER!", "icon": "arrows", "instruction": "COMPLETE THROUGH THE ROUNDABOUT."},
+	{"id": "roundabout", "title": "Roundabout", "day": "Tue", "scene": "res://scenes/microgames/roundabout.tscn", "verb": "STEER!", "icon": "arrows", "instruction": "STEER THROUGH THE ROUNDABOUT."},
 	{"id": "motion_input", "title": "Motion Input", "day": "Fri", "scene": "res://scenes/microgames/motion_input.tscn", "verb": "EXECUTE!", "icon": "arrows", "instruction": "PERFORM INPUTS IN SEQUENCE."},
 	{"id": "exercise1", "title": "Exercise 1", "day": "Fri", "scene": "res://scenes/microgames/exercise1.tscn", "verb": "DEFEAT!", "icon": "click", "instruction": "STRIKE THE BOSS AT THE RIGHT TIME."},
 ]
