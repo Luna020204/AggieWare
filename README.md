@@ -110,7 +110,7 @@ Settings are saved between sessions.
 - Campus Crossing layouts are fictional.
 
 **Music and jingles.** By Kyle Groves, in `audio/music/`:
-- Title music: an 8-bit arrangement of "Aggie" (`8 bit aggienew.mp3`). _TODO: confirm the source melody and its license before the final build._
+- Title music: an 8-bit arrangement of "Aggie Fight" composed and written by Larry Austin as performed by the University of California, Davis Marching Band, owned by the University of California, Davis (`8 bit aggienew.mp3`). 
 - Gameplay music (`8 bit gameplay.mp3`).
 - Jingles: win (`win.mp3`), lose (`lose.mp3`), day clear (`victory.mp3`) and game over (`gameover.mp3`).
 
