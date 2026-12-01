@@ -87,8 +87,7 @@ func run() -> void:
 	check(flow.lives == 2 and flow.score == 400, "Practice preserves week lives and score")
 	practice.exited.emit()
 	check(flow.state == flow.FlowState.TITLE, "Exit returns to title")
-	root.remove_child(flow)
-	flow.queue_free()
-	await process_frame
+	# Let the music player release its stream before exit (see test driver).
+	await preload("res://tools/microgame_test_driver.gd").dispose_flow(flow)
 	if failures == 0: print("PRACTICE_CLIMBING_OK")
 	quit(failures)
