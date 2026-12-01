@@ -13,6 +13,17 @@ run_godot() {
   shift 2
   echo "Running $name"
   "$GODOT" "$@" >"build/logs/$name.log" 2>&1 || status=$?
+  # Godot 4.7's dummy renderer can emit this lone, nonfatal import race.
+  # https://github.com/godotengine/godot/issues/124139
+  if [[ "$name" == import ]] && (( status == 0 )); then
+    local import_errors
+    import_errors="$(grep -E '^[[:space:]]*(SCRIPT ERROR|ERROR|Parse Error):' "build/logs/$name.log" || true)"
+    if [[ "$import_errors" == 'ERROR: Parameter "t" is null.' ]]; then
+      mv "build/logs/$name.log" build/logs/import-first.log
+      echo 'Retrying import after Godot headless texture race'
+      "$GODOT" "$@" >"build/logs/$name.log" 2>&1 || status=$?
+    fi
+  fi
   if (( status != 0 )) || grep -Eq '^[[:space:]]*(SCRIPT ERROR|ERROR|Parse Error):' "build/logs/$name.log"; then
     cat "build/logs/$name.log"
     echo "Godot check failed: $name (exit $status)."
@@ -28,7 +39,7 @@ run_godot() {
 run_godot version '^4\.7\.2\.' --headless --version
 run_godot import '' --headless --path . --import
 if [[ "${SKIP_TESTS:-0}" != "1" ]]; then
-  for test in smoke_flow test_collection test_input_routes test_presentation check_microgames smoke_variable_scope smoke_new_microgames smoke_accessibility; do
+  for test in smoke_flow test_collection test_input_routes test_presentation check_microgames smoke_variable_scope smoke_new_microgames smoke_accessibility test_music_tempo; do
     run_godot "$test" '^[A-Z_]+_OK[[:space:]]*$' --headless --path . --script "res://tools/$test.gd"
   done
   run_godot crossing_framework 'RESULT: [0-9]+ checks, 0 failures' --headless --path . --script res://tests/crossing/test_framework.gd
