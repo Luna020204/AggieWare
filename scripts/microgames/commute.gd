@@ -25,12 +25,12 @@ func _build_ui() -> void:
 	
 func _on_timeout() -> void:
 	#finishes the round successfully because no car has been hit
+	microgame_end.emit()
 	_finish_round(true, "ARRIVING ON TIME!")
 	#microgame_end signal sent to player, npc cars and the camera in order to stop moving when the round ends
-	microgame_end.emit()
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body == Player:
+		microgame_end.emit()
 		_finish_round(false, "STAY CLEAR OF TRAFFIC!")
 		#microgame_end signal sent to player, npc cars and the camera in order to stop moving when the round ends
-		microgame_end.emit()
