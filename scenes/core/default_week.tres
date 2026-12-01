@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="WeekPlan" format=3 uid="uid://bvru5iqu76ams"]
+[gd_resource type="Resource" script_class="WeekPlan" load_steps=26 format=3]
 
-[ext_resource type="Script" uid="uid://d3k1i5hfaeho" path="res://scripts/core/week_plan.gd" id="1_week"]
-[ext_resource type="Script" uid="uid://ckg2x8nxk77xn" path="res://scripts/core/stage_definition.gd" id="2_day"]
-[ext_resource type="Script" uid="uid://dncrdgrideo3n" path="res://scripts/core/microgame_definition.gd" id="3_game"]
+[ext_resource type="Script" path="res://scripts/core/week_plan.gd" id="1_week"]
+[ext_resource type="Script" path="res://scripts/core/stage_definition.gd" id="2_day"]
+[ext_resource type="Script" path="res://scripts/core/microgame_definition.gd" id="3_game"]
 
 [sub_resource type="Resource" id="Game_monday_canvas"]
 script = ExtResource("3_game")
@@ -10,6 +10,7 @@ id = &"canvas"
 title = "Canvas Upload"
 prompt = "UPLOAD"
 scene_path = "res://scenes/microgames/canvas.tscn"
+difficulty = 0
 
 [sub_resource type="Resource" id="Game_crossing"]
 script = ExtResource("3_game")
@@ -17,12 +18,7 @@ id = &"crossing"
 title = "Campus Crossing"
 prompt = "CROSS"
 scene_path = "res://scenes/microgames/crossing.tscn"
-
-[sub_resource type="Resource" id="Day_monday"]
-script = ExtResource("2_day")
-title = "MONDAY"
-theme = "Tutorial"
-games = Array[ExtResource("3_game")]([SubResource("Game_monday_canvas"), SubResource("Game_crossing")])
+difficulty = 0
 
 [sub_resource type="Resource" id="Game_schedule"]
 script = ExtResource("3_game")
@@ -30,42 +26,7 @@ id = &"schedule"
 title = "Schedule Builder"
 prompt = "REGISTER"
 scene_path = "res://scenes/microgames/schedule_builder.tscn"
-
-[sub_resource type="Resource" id="Game_swipe"]
-script = ExtResource("3_game")
-id = &"swipe"
-title = "Swipe Card"
-prompt = "SWIPE"
-scene_path = "res://scenes/microgames/swipe_card.tscn"
-
-[sub_resource type="Resource" id="Game_rock_climbing"]
-script = ExtResource("3_game")
-id = &"climbing"
-title = "ARC Rock Climbing"
-prompt = "CLIMB"
-scene_path = "res://scenes/microgames/rock_climbing.tscn"
-
-[sub_resource type="Resource" id="Day_tuesday"]
-script = ExtResource("2_day")
-title = "TUESDAY"
-theme = "Around Campus"
-games = Array[ExtResource("3_game")]([SubResource("Game_schedule"), SubResource("Game_swipe"), SubResource("Game_rock_climbing")])
-randomize_games = true
-required_wins = 2
-
-[sub_resource type="Resource" id="Game_awake"]
-script = ExtResource("3_game")
-id = &"awake"
-title = "Stay Awake"
-prompt = "POP"
-scene_path = "res://scenes/microgames/stay_awake.tscn"
-
-[sub_resource type="Resource" id="Game_scope"]
-script = ExtResource("3_game")
-id = &"scope"
-title = "Variable Not in Scope"
-prompt = "FIX"
-scene_path = "res://scenes/microgames/variable_scope.tscn"
+difficulty = 0
 
 [sub_resource type="Resource" id="Game_focus"]
 script = ExtResource("3_game")
@@ -75,14 +36,6 @@ prompt = "FOCUS"
 scene_path = "res://scenes/microgames/stay_focused.tscn"
 difficulty = 1
 
-[sub_resource type="Resource" id="Day_wednesday"]
-script = ExtResource("2_day")
-title = "WEDNESDAY"
-theme = "Lecture Hall"
-games = Array[ExtResource("3_game")]([SubResource("Game_awake"), SubResource("Game_scope"), SubResource("Game_focus")])
-randomize_games = true
-required_wins = 2
-
 [sub_resource type="Resource" id="Game_gates"]
 script = ExtResource("3_game")
 id = &"gates"
@@ -91,20 +44,41 @@ prompt = "CONNECT"
 scene_path = "res://scenes/microgames/gates.tscn"
 difficulty = 1
 
+[sub_resource type="Resource" id="Game_friday_canvas"]
+script = ExtResource("3_game")
+id = &"canvas_final"
+title = "Canvas Final Upload"
+prompt = "SUBMIT"
+scene_path = "res://scenes/microgames/canvas.tscn"
+difficulty = 2
+
+[sub_resource type="Resource" id="Game_swipe"]
+script = ExtResource("3_game")
+id = &"swipe"
+title = "Swipe Card"
+prompt = "SWIPE"
+scene_path = "res://scenes/microgames/swipe_card.tscn"
+
+[sub_resource type="Resource" id="Game_scope"]
+script = ExtResource("3_game")
+id = &"scope"
+title = "Variable Not in Scope"
+prompt = "FIX"
+scene_path = "res://scenes/microgames/variable_scope.tscn"
+
+[sub_resource type="Resource" id="Game_awake"]
+script = ExtResource("3_game")
+id = &"awake"
+title = "Stay Awake"
+prompt = "POP"
+scene_path = "res://scenes/microgames/stay_awake.tscn"
+
 [sub_resource type="Resource" id="Game_microscope"]
 script = ExtResource("3_game")
 id = &"microscope"
 title = "Microscope"
 prompt = "FIND"
 scene_path = "res://scenes/microgames/microscope.tscn"
-
-[sub_resource type="Resource" id="Day_thursday"]
-script = ExtResource("2_day")
-title = "THURSDAY"
-theme = "Lab Day"
-games = Array[ExtResource("3_game")]([SubResource("Game_gates"), SubResource("Game_microscope"), SubResource("Game_focus"), SubResource("Game_scope")])
-randomize_games = true
-required_wins = 3
 
 [sub_resource type="Resource" id="Game_position_lock"]
 script = ExtResource("3_game")
@@ -122,19 +96,78 @@ prompt = "BREAK"
 scene_path = "res://scenes/microgames/shield_break.tscn"
 difficulty = 2
 
-[sub_resource type="Resource" id="Game_friday_canvas"]
+[sub_resource type="Resource" id="Game_rock_climbing"]
 script = ExtResource("3_game")
-id = &"canvas_final"
-title = "Canvas Final Upload"
-prompt = "SUBMIT"
-scene_path = "res://scenes/microgames/canvas.tscn"
+id = &"climbing"
+title = "ARC Rock Climbing"
+prompt = "CLIMB"
+scene_path = "res://scenes/microgames/rock_climbing.tscn"
+
+[sub_resource type="Resource" id="Game_commute"]
+script = ExtResource("3_game")
+id = &"commute"
+title = "Commute"
+prompt = "COMMUTE"
+scene_path = "res://scenes/microgames/commute.tscn"
+
+[sub_resource type="Resource" id="Game_roundabout"]
+script = ExtResource("3_game")
+id = &"roundabout"
+title = "Roundabout"
+prompt = "STEER"
+scene_path = "res://scenes/microgames/roundabout.tscn"
+
+[sub_resource type="Resource" id="Game_exercise1"]
+script = ExtResource("3_game")
+id = &"exercise1"
+title = "Exercise 1"
+prompt = "DEFEAT"
+scene_path = "res://scenes/microgames/exercise1.tscn"
 difficulty = 2
+
+[sub_resource type="Resource" id="Game_motion_input"]
+script = ExtResource("3_game")
+id = &"motion_input"
+title = "Motion Input"
+prompt = "EXECUTE"
+scene_path = "res://scenes/microgames/motion_input.tscn"
+difficulty = 2
+
+[sub_resource type="Resource" id="Day_monday"]
+script = ExtResource("2_day")
+title = "MONDAY"
+theme = "Tutorial"
+games = Array[ExtResource("3_game")]([SubResource("Game_monday_canvas"), SubResource("Game_crossing")])
+
+[sub_resource type="Resource" id="Day_tuesday"]
+script = ExtResource("2_day")
+title = "TUESDAY"
+theme = "Around Campus"
+randomize_games = true
+required_wins = 2
+games = Array[ExtResource("3_game")]([SubResource("Game_schedule"), SubResource("Game_swipe"), SubResource("Game_rock_climbing"), SubResource("Game_commute"), SubResource("Game_roundabout")])
+
+[sub_resource type="Resource" id="Day_wednesday"]
+script = ExtResource("2_day")
+title = "WEDNESDAY"
+theme = "Lecture Hall"
+randomize_games = true
+required_wins = 2
+games = Array[ExtResource("3_game")]([SubResource("Game_awake"), SubResource("Game_scope"), SubResource("Game_focus")])
+
+[sub_resource type="Resource" id="Day_thursday"]
+script = ExtResource("2_day")
+title = "THURSDAY"
+theme = "Lab Day"
+randomize_games = true
+required_wins = 3
+games = Array[ExtResource("3_game")]([SubResource("Game_gates"), SubResource("Game_microscope"), SubResource("Game_focus"), SubResource("Game_scope")])
 
 [sub_resource type="Resource" id="Day_friday"]
 script = ExtResource("2_day")
 title = "FRIDAY"
 theme = "Final Festival"
-games = Array[ExtResource("3_game")]([SubResource("Game_position_lock"), SubResource("Game_shield_break"), SubResource("Game_friday_canvas")])
+games = Array[ExtResource("3_game")]([SubResource("Game_position_lock"), SubResource("Game_shield_break"), SubResource("Game_exercise1"), SubResource("Game_motion_input"), SubResource("Game_friday_canvas")])
 
 [resource]
 script = ExtResource("1_week")

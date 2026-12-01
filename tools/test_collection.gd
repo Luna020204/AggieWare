@@ -15,6 +15,10 @@ const GAME_PATHS := {
 	"swipe_card": "res://scenes/microgames/swipe_card.tscn",
 	"stay_awake": "res://scenes/microgames/stay_awake.tscn",
 	"microscope": "res://scenes/microgames/microscope.tscn",
+	"commute": "res://scenes/microgames/commute.tscn",
+	"roundabout": "res://scenes/microgames/roundabout.tscn",
+	"exercise1": "res://scenes/microgames/exercise1.tscn",
+	"motion_input": "res://scenes/microgames/motion_input.tscn",
 }
 const NATIVE_KINDS := ["variable_scope", "swipe_card", "stay_awake", "microscope"]
 const DRIVER := preload("res://tools/microgame_test_driver.gd")
@@ -184,7 +188,7 @@ func _test_round_lifecycle() -> void:
 		timed.round_completed.connect(func(success: bool) -> void: results.append(success))
 		_game_body(timed)._seconds_left = 0.005
 		_tick_game(timed, 0.01)
-		var expected: bool = kind in ["stay_focused", "stay_awake"]
+		var expected: bool = kind in ["stay_focused", "stay_awake", "commute"]  # survival games win at the deadline
 		_check(timed.is_round_finished() and results == [expected], kind + " resolves its deadline correctly")
 		_finish_game(timed, not expected, "Duplicate deadline")
 		_check(results.size() == 1, kind + " emits one deadline result")
@@ -668,6 +672,25 @@ func _win_game(kind: String, session: Variant) -> void:
 			Input.action_press(actions.ACTION_UP)
 			game._process(0.1)
 			Input.action_release(actions.ACTION_UP)
+		# Node2D scenes (SCRUM-21/24): each wins through the game's own handler.
+		"commute":
+			# Surviving the drive until time runs out is the win.
+			game._on_timeout()
+		"roundabout":
+			# Reaching the exit area is the win.
+			game._on_area_2d_body_entered(game.Player)
+		"exercise1":
+			# Strike with ACTION once the boss is in range.
+			var warrior: Variant = game.get_node("World/Warrior")
+			warrior.can_move = true
+			warrior.is_boss_in_range = true
+			var actions: Variant = root.get_node("InputActions")
+			Input.action_press(actions.ACTION_MASH)
+			warrior._physics_process(0.0)
+			Input.action_release(actions.ACTION_MASH)
+		"motion_input":
+			# Completing the input sequence fires the fireball.
+			game.success()
 		_: _check(false, "Unknown game mechanic: " + kind)
 
 func _win_swipe(game: Variant) -> void:

@@ -350,4 +350,18 @@ func _check_pixel_art(game: Node, context: String) -> void:
 		var pixel_scale: Vector2 = art.size * art.get_global_transform_with_canvas().get_scale() / art.texture.get_size()
 		if not pixel_scale.is_equal_approx(Vector2(5, 5)):
 			invalid.append("%s: %s" % [art.get_path(), pixel_scale])
+	# Node2D scenes draw art with sprites and tile layers; their pixels map 1:1
+	# before scaling, so the on-screen scale is the node's canvas transform.
+	for node: Node in game.find_children("*", "Node2D", true, false):
+		if not (node is Sprite2D or node is AnimatedSprite2D or node is TileMapLayer):
+			continue
+		var item := node as CanvasItem
+		if not item.is_visible_in_tree() or item.get_viewport() != root:
+			continue
+		if node is Sprite2D and (node as Sprite2D).texture == null:
+			continue
+		displayed += 1
+		var node_scale: Vector2 = item.get_global_transform_with_canvas().get_scale().abs()
+		if not node_scale.is_equal_approx(Vector2(5, 5)):
+			invalid.append("%s: %s" % [item.get_path(), node_scale])
 	_check(displayed > 0 and invalid.is_empty(), context + " displays scene pixels at exactly 5x: " + str(invalid))
