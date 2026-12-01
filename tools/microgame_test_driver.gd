@@ -16,6 +16,9 @@ static func message_overlay(game: Variant) -> Variant:
 static func freeze(game: Variant) -> void:
 	game.set_process(false)
 	body(game).set_process(false)
+	# Node2D games move their characters in _physics_process; stop that too so
+	# a frozen round cannot end on its own while a test waits.
+	body(game).propagate_call("set_physics_process", [false])
 	var overlay: Variant = message_overlay(game)
 	if overlay != null:
 		overlay.set_process(false)

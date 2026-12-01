@@ -12,7 +12,13 @@ func _run() -> void:
 	create_timer(40.0, true, false, true).timeout.connect(func() -> void:
 		push_error("Presentation tests exceeded their deadline.")
 		quit(1))
-	_check(Catalog.ENTRIES.size() == 9 and Catalog.find_index("crossing") >= 0, "Catalog contains all nine games including Campus Crossing")
+	var catalog_ids := {}
+	var missing_scenes: Array[String] = []
+	for entry: Dictionary in Catalog.ENTRIES:
+		catalog_ids[entry.id] = true
+		if not ResourceLoader.exists(entry.scene):
+			missing_scenes.append(entry.scene)
+	_check(Catalog.ENTRIES.size() >= 9 and catalog_ids.size() == Catalog.ENTRIES.size() and missing_scenes.is_empty() and Catalog.find_index("crossing") >= 0, "Catalog lists every game once, including Campus Crossing, with existing scenes: " + str(missing_scenes))
 	_test_native_preservation()
 	for entry: Dictionary in Catalog.ENTRIES:
 		for difficulty: int in 3:
@@ -344,4 +350,18 @@ func _check_pixel_art(game: Node, context: String) -> void:
 		var pixel_scale: Vector2 = art.size * art.get_global_transform_with_canvas().get_scale() / art.texture.get_size()
 		if not pixel_scale.is_equal_approx(Vector2(5, 5)):
 			invalid.append("%s: %s" % [art.get_path(), pixel_scale])
+	# Node2D scenes draw art with sprites and tile layers; their pixels map 1:1
+	# before scaling, so the on-screen scale is the node's canvas transform.
+	for node: Node in game.find_children("*", "Node2D", true, false):
+		if not (node is Sprite2D or node is AnimatedSprite2D or node is TileMapLayer):
+			continue
+		var item := node as CanvasItem
+		if not item.is_visible_in_tree() or item.get_viewport() != root:
+			continue
+		if node is Sprite2D and (node as Sprite2D).texture == null:
+			continue
+		displayed += 1
+		var node_scale: Vector2 = item.get_global_transform_with_canvas().get_scale().abs()
+		if not node_scale.is_equal_approx(Vector2(5, 5)):
+			invalid.append("%s: %s" % [item.get_path(), node_scale])
 	_check(displayed > 0 and invalid.is_empty(), context + " displays scene pixels at exactly 5x: " + str(invalid))

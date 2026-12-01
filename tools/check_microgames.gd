@@ -17,9 +17,9 @@ func _run() -> void:
 	_catalog = load("res://scripts/core/microgame_catalog.gd")
 	root.get_node("GameState").set_setting(&"timer_assist", 1.0)
 	print("microgame              diff    contract tick timeout          win  fail")
-	if _catalog.ENTRIES.size() != 9:
+	if _catalog.ENTRIES.size() < 9:
 		_failures += 1
-		push_error("Catalog must contain all nine integrated microgames.")
+		push_error("Catalog must contain at least the nine integrated microgames.")
 	for entry: Dictionary in _catalog.ENTRIES:
 		for difficulty: int in 3:
 			await _check_one(entry, difficulty)
