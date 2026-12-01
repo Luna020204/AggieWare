@@ -262,9 +262,11 @@ func _on_round_completed(success: bool, token: int = -1) -> void:
 	state = FlowState.RESULT
 	_round_success = success
 	if success:
+		AudioManager.play_win()
 		score += 100
 		day_wins += 1
 	else:
+		AudioManager.play_lose()
 		lives -= 1
 	if is_instance_valid(_active_scene):
 		_on_round_time_changed(_active_scene.get_seconds_left(), _active_scene.get_round_duration())
@@ -308,6 +310,7 @@ func show_stage_clear(_next_stage_index: int = -1) -> void:
 	_clear_active_scene()
 	_center.show()
 	state = FlowState.STAGE_CLEAR
+	AudioManager.play_stage_clear()
 	_header_label.text = "DAY CLEAR!"
 	_subtitle_label.text = "%s complete · Score: %d" % [week_plan.stages[current_stage].title, score]
 	_clear_content()
@@ -326,6 +329,7 @@ func show_game_over() -> void:
 	_clear_active_scene()
 	_center.show()
 	state = FlowState.GAME_OVER
+	AudioManager.play_game_over()
 	_header_label.text = "GAME OVER"
 	_subtitle_label.text = "%s · Final score: %d" % [week_plan.stages[current_stage].title, score]
 	_clear_content()
