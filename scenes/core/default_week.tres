@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="WeekPlan" load_steps=22 format=3]
+[gd_resource type="Resource" script_class="WeekPlan" load_steps=26 format=3]
 
 [ext_resource type="Script" path="res://scripts/core/week_plan.gd" id="1_week"]
 [ext_resource type="Script" path="res://scripts/core/stage_definition.gd" id="2_day"]
@@ -103,6 +103,36 @@ title = "ARC Rock Climbing"
 prompt = "CLIMB"
 scene_path = "res://scenes/microgames/rock_climbing.tscn"
 
+[sub_resource type="Resource" id="Game_commute"]
+script = ExtResource("3_game")
+id = &"commute"
+title = "Commute"
+prompt = "COMMUTE"
+scene_path = "res://scenes/microgames/commute.tscn"
+
+[sub_resource type="Resource" id="Game_roundabout"]
+script = ExtResource("3_game")
+id = &"roundabout"
+title = "Roundabout"
+prompt = "STEER"
+scene_path = "res://scenes/microgames/roundabout.tscn"
+
+[sub_resource type="Resource" id="Game_exercise1"]
+script = ExtResource("3_game")
+id = &"exercise1"
+title = "Exercise 1"
+prompt = "DEFEAT"
+scene_path = "res://scenes/microgames/exercise1.tscn"
+difficulty = 2
+
+[sub_resource type="Resource" id="Game_motion_input"]
+script = ExtResource("3_game")
+id = &"motion_input"
+title = "Motion Input"
+prompt = "EXECUTE"
+scene_path = "res://scenes/microgames/motion_input.tscn"
+difficulty = 2
+
 [sub_resource type="Resource" id="Day_monday"]
 script = ExtResource("2_day")
 title = "MONDAY"
@@ -115,7 +145,7 @@ title = "TUESDAY"
 theme = "Around Campus"
 randomize_games = true
 required_wins = 2
-games = Array[ExtResource("3_game")]([SubResource("Game_schedule"), SubResource("Game_swipe"), SubResource("Game_rock_climbing")])
+games = Array[ExtResource("3_game")]([SubResource("Game_schedule"), SubResource("Game_swipe"), SubResource("Game_rock_climbing"), SubResource("Game_commute"), SubResource("Game_roundabout")])
 
 [sub_resource type="Resource" id="Day_wednesday"]
 script = ExtResource("2_day")
@@ -137,7 +167,7 @@ games = Array[ExtResource("3_game")]([SubResource("Game_gates"), SubResource("Ga
 script = ExtResource("2_day")
 title = "FRIDAY"
 theme = "Final Festival"
-games = Array[ExtResource("3_game")]([SubResource("Game_position_lock"), SubResource("Game_shield_break"), SubResource("Game_friday_canvas")])
+games = Array[ExtResource("3_game")]([SubResource("Game_position_lock"), SubResource("Game_shield_break"), SubResource("Game_exercise1"), SubResource("Game_motion_input"), SubResource("Game_friday_canvas")])
 
 [resource]
 script = ExtResource("1_week")
