@@ -159,15 +159,15 @@ title = "TUESDAY"
 theme = "Around Campus"
 randomize_games = true
 required_wins = 2
-games = Array[ExtResource("3_game")]([SubResource("Game_schedule"), SubResource("Game_swipe"), SubResource("Game_rock_climbing"), SubResource("Game_commute"), SubResource("Game_roundabout"), SubResource("Game_textbooks"), SubResource("Game_basketball_hoop")])
+games = Array[ExtResource("3_game")]([SubResource("Game_schedule"), SubResource("Game_swipe"), SubResource("Game_commute"), SubResource("Game_roundabout"), SubResource("Game_textbooks")])
 
 [sub_resource type="Resource" id="Day_wednesday"]
 script = ExtResource("2_day")
 title = "WEDNESDAY"
-theme = "Lecture Hall"
+theme = "Lecture Hall & ARC"
 randomize_games = true
 required_wins = 2
-games = Array[ExtResource("3_game")]([SubResource("Game_awake"), SubResource("Game_scope"), SubResource("Game_focus")])
+games = Array[ExtResource("3_game")]([SubResource("Game_awake"), SubResource("Game_scope"), SubResource("Game_focus"), SubResource("Game_rock_climbing"), SubResource("Game_basketball_hoop")])
 
 [sub_resource type="Resource" id="Day_thursday"]
 script = ExtResource("2_day")

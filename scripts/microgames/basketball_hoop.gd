@@ -294,7 +294,14 @@ func _draw_arc_gym() -> void:
 	# Aggie Blue painted key & center markings
 	_art.draw_rect(Rect2(440, 520, 400, 165), Color("#022851"))
 	_art.draw_rect(Rect2(440, 520, 400, 165), Color("#ffbf00"), false, 5.0)
-	_art.draw_arc(Vector2(640, 620), 260.0, PI, TAU, 18, Color("#f2ede0"), 5.0)
+	# Pixel-snapped 5 px court arc matching the 5x pixel art style
+	var prev_cell := Vector2(-1.0, -1.0)
+	for step_i: int in 141:
+		var a := lerpf(PI, TAU, float(step_i) / 140.0)
+		var cell := Vector2(roundf((640.0 + cos(a) * 260.0) / 5.0) * 5.0, roundf((620.0 + sin(a) * 260.0) / 5.0) * 5.0)
+		if cell != prev_cell:
+			_art.draw_rect(Rect2(cell, Vector2(5.0, 5.0)), Color("#f2ede0"))
+			prev_cell = cell
 
 
 func _draw_hoop_stand(hoop_width: float) -> void:

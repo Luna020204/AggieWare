@@ -51,7 +51,7 @@ func _build_ui() -> void:
 	_art = UI.pixel_canvas(self, _draw_world)
 	var header := UI.build_header(self, "TEXTBOOKS", "LEAN LEFT / RIGHT TO BALANCE.", show_internal_timer)
 	_timer_label = header.timer
-	_status_label = UI.label(self, "", Vector2(30, 65), 14, UI.TEXT, Vector2(640, 20))
+	_status_label = UI.label(self, "", Vector2(30, 65), 21, UI.TEXT, Vector2(640, 30))
 
 
 func _reset_game() -> void:

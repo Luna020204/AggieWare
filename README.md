@@ -33,8 +33,8 @@ From the title screen, choose **Start Week** and pick a day. Each microgame show
 | Day | Theme | Games | Wins to clear |
 | --- | --- | --- | ---: |
 | Monday | Tutorial | Canvas Upload → Campus Crossing (fixed order, easy) | 2 |
-| Tuesday | Around Campus | Random: Schedule Builder, Swipe Card, ARC Rock Climbing, Commute, Roundabout, Textbooks, Basketball Hoop | 2 |
-| Wednesday | Lecture Hall | Random: Stay Awake, Variable Not in Scope, Stay Focused | 2 |
+| Tuesday | Around Campus | Random: Schedule Builder, Swipe Card, Commute, Roundabout, Textbooks | 2 |
+| Wednesday | Lecture Hall & ARC | Random: Stay Awake, Variable Not in Scope, Stay Focused, ARC Rock Climbing, Basketball Hoop | 2 |
 | Thursday | Lab Day | Random: Logic Gates, Microscope, Stay Focused, Variable Not in Scope | 3 |
 | Friday | Final Festival | Position Lock → Shield Break → Exercise 1 → Motion Input → Canvas Final Upload (fixed order, hard) | all |
 
