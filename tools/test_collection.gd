@@ -19,6 +19,8 @@ const GAME_PATHS := {
 	"roundabout": "res://scenes/microgames/roundabout.tscn",
 	"exercise1": "res://scenes/microgames/exercise1.tscn",
 	"motion_input": "res://scenes/microgames/motion_input.tscn",
+	"textbooks": "res://scenes/microgames/textbooks.tscn",
+	"basketball_hoop": "res://scenes/microgames/basketball_hoop.tscn",
 }
 const NATIVE_KINDS := ["variable_scope", "swipe_card", "stay_awake", "microscope"]
 const DRIVER := preload("res://tools/microgame_test_driver.gd")
@@ -42,6 +44,7 @@ func _run_suite(thorough: bool) -> void:
 		_test_input_contract()
 		await _test_round_lifecycle()
 		await _test_individual_mechanics()
+		await _test_textbooks_and_basketball_hoop()
 		await _test_custom_scene_instruction()
 		await _test_native_host_lifecycle()
 	await _test_day_pools()
@@ -189,7 +192,7 @@ func _test_round_lifecycle() -> void:
 		timed.round_completed.connect(func(success: bool) -> void: results.append(success))
 		_game_body(timed)._seconds_left = 0.005
 		_tick_game(timed, 0.01)
-		var expected: bool = kind in ["stay_focused", "stay_awake", "commute"]  # survival games win at the deadline
+		var expected: bool = kind in ["stay_focused", "stay_awake", "commute", "textbooks"]  # survival games win at the deadline
 		_check(timed.is_round_finished() and results == [expected], kind + " resolves its deadline correctly")
 		_finish_game(timed, not expected, "Duplicate deadline")
 		_check(results.size() == 1, kind + " emits one deadline result")
@@ -264,6 +267,102 @@ func _test_focus_ramp() -> void:
 		_tick_game(game, 0.01)
 		_check(game._ended and game._missed == 0, "Focus difficulty %d completes at its standard duration without artificial misses" % difficulty)
 		await _dispose(game)
+
+func _test_textbooks_and_basketball_hoop() -> void:
+	var actions: Variant = root.get_node("InputActions")
+	for difficulty: int in 3:
+		var idle_books: Variant = _mount_game("textbooks", true, 0.0, difficulty)
+		if idle_books != null:
+			_check(idle_books._books.size() == idle_books.BOOK_COUNTS[difficulty], "Textbooks difficulty %d scales book stack (%d)" % [difficulty, idle_books._books.size()])
+			var idle_results: Array[bool] = []
+			idle_books.round_completed.connect(func(success: bool) -> void: idle_results.append(success))
+			var saw_gust := false
+			for tick: int in 180:
+				if idle_books._ended:
+					break
+				_tick_game(idle_books, 0.05)
+				if idle_books._gust_warn > 0.0 or idle_books._gust_timer > 0.0:
+					saw_gust = true
+			_check(idle_results == [false] and idle_books._toppled, "Untouched Textbooks stack topples at difficulty %d" % difficulty)
+			if difficulty >= 1:
+				var gust_books: Variant = _mount_game("textbooks", true, 0.0, difficulty)
+				if gust_books != null:
+					var gust_seen := false
+					for tick: int in 70:
+						if gust_books._ended:
+							break
+						var steer_action: StringName = actions.ACTION_LEFT if gust_books._angle > 0.0 else actions.ACTION_RIGHT
+						Input.action_press(steer_action)
+						_tick_game(gust_books, 0.05)
+						Input.action_release(steer_action)
+						if gust_books._gust_warn > 0.0 or gust_books._gust_timer > 0.0:
+							gust_seen = true
+					_check(gust_seen or saw_gust, "Textbooks difficulty %d triggers wind gusts" % difficulty)
+					await _dispose(gust_books)
+			await _dispose(idle_books)
+
+	var balanced_books: Variant = _mount_game("textbooks", true, 0.0, 1)
+	if balanced_books != null:
+		var balanced_results: Array[bool] = []
+		balanced_books.round_completed.connect(func(success: bool) -> void: balanced_results.append(success))
+		for tick: int in 170:
+			if balanced_books._ended:
+				break
+			var steer_action: StringName = actions.ACTION_LEFT if balanced_books._angle > 0.02 else (actions.ACTION_RIGHT if balanced_books._angle < -0.02 else &"")
+			if steer_action != &"":
+				Input.action_press(steer_action)
+			_tick_game(balanced_books, 0.05)
+			if steer_action != &"":
+				Input.action_release(steer_action)
+		_check(balanced_results == [true] and not balanced_books._toppled, "Counter-steering keeps Textbooks balanced until timeout")
+		await _dispose(balanced_books)
+
+	var hoop_probe: Variant = load(GAME_PATHS["basketball_hoop"]).instantiate()
+	var expected_widths: Array[float] = [150.0, 125.0, 100.0]
+	_check(
+		hoop_probe.HOOP_WIDTHS == expected_widths,
+		"Basketball Hoop shrinks rim width across difficulties"
+	)
+	hoop_probe.free()
+	var hoop_win: Variant = _mount_game("basketball_hoop", true, 0.0, 1)
+	if hoop_win != null:
+		var win_results: Array[bool] = []
+		hoop_win.round_completed.connect(func(success: bool) -> void: win_results.append(success))
+		for catch_i: int in hoop_win.TARGET_CATCHES[1]:
+			hoop_win.spawn_ball_above_hoop()
+			_tick_game(hoop_win, 0.1)
+		_check(win_results == [true] and hoop_win._caught == hoop_win.TARGET_CATCHES[1], "Catching target shots wins Basketball Hoop")
+		await _dispose(hoop_win)
+
+	var hoop_miss: Variant = _mount_game("basketball_hoop", true, 0.0, 0)
+	if hoop_miss != null:
+		var miss_results: Array[bool] = []
+		hoop_miss.round_completed.connect(func(success: bool) -> void: miss_results.append(success))
+		hoop_miss._balls.clear()
+		for miss_i: int in hoop_miss.MISS_LIMITS[0]:
+			if hoop_miss._ended:
+				break
+			hoop_miss._balls.append({
+				"pos": Vector2(200.0, hoop_miss.FLOOR_Y - 2.0),
+				"prev_pos": Vector2(200.0, hoop_miss.FLOOR_Y - 10.0),
+				"vel": Vector2(0.0, 300.0),
+				"spin": 0.0,
+				"angle": 0.0,
+				"scored": false,
+				"target_x": 200.0,
+			})
+			_tick_game(hoop_miss, 0.05)
+		_check(miss_results == [false] and hoop_miss._missed == hoop_miss.MISS_LIMITS[0], "Missing shot limit loses Basketball Hoop")
+		await _dispose(hoop_miss)
+
+	var hoop_timeout: Variant = _mount_game("basketball_hoop", true, 0.0, 0)
+	if hoop_timeout != null:
+		var timeout_results: Array[bool] = []
+		hoop_timeout.round_completed.connect(func(success: bool) -> void: timeout_results.append(success))
+		hoop_timeout._seconds_left = 0.005
+		_tick_game(hoop_timeout, 0.01)
+		_check(timeout_results == [false], "Basketball Hoop timeout with zero catches fails")
+		await _dispose(hoop_timeout)
 
 func _test_day_pools() -> void:
 	var flow: Variant = _mount_flow()
@@ -731,6 +830,15 @@ func _win_game(kind: String, session: Variant) -> void:
 		"motion_input":
 			# Completing the input sequence fires the fireball.
 			game.success()
+		"textbooks":
+			# Surviving until time runs out wins.
+			game._on_timeout()
+		"basketball_hoop":
+			for catch_i: int in game.TARGET_CATCHES[game.difficulty]:
+				if game._ended:
+					break
+				game.spawn_ball_above_hoop()
+				_tick_game(game, 0.1)
 		_: _check(false, "Unknown game mechanic: " + kind)
 
 func _win_swipe(game: Variant) -> void:
