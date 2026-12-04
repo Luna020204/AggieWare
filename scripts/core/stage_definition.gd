@@ -6,11 +6,15 @@ extends Resource
 @export var theme := ""
 @export var games: Array[MicrogameDefinition] = []
 @export var randomize_games := false
+@export var is_boss_gauntlet := false
 ## Zero uses the authored list length (including future additions).
 @export_range(0, 100, 1, "or_greater") var required_wins := 0
 
 func win_goal() -> int:
 	return required_wins if required_wins > 0 else games.size()
+
+func is_final_round(wins: int) -> bool:
+	return is_boss_gauntlet and wins + 1 >= win_goal()
 
 ## Exclude the scene itself: two variants may use different IDs for the same game.
 func next_game(wins: int, previous_scene: String) -> int:

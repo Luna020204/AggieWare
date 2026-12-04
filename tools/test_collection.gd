@@ -46,6 +46,7 @@ func _run_suite(thorough: bool) -> void:
 		await _test_native_host_lifecycle()
 	await _test_day_pools()
 	await _test_week_flow()
+	await _test_friday_boss_gauntlet()
 	await _test_failure_and_stale_callbacks()
 	if thorough:
 		await _test_crossing_pause_and_collision()
@@ -360,6 +361,45 @@ func _test_week_flow() -> void:
 		expected_wins += stage.win_goal()
 	_check(saw_crossing and completed == expected_wins and expected_wins >= 10, "Complete week reaches all required wins including Crossing")
 	_check(cleared == [0, 1, 2, 3, 4] and flow.state == flow.FlowState.TITLE, "Friday returns to title with each day cleared once")
+	await _dispose(flow)
+
+func _test_friday_boss_gauntlet() -> void:
+	var flow: Variant = _mount_flow()
+	if flow == null:
+		return
+	flow.week_plan = flow.week_plan.duplicate(true)
+	var friday: StageDefinition = flow.week_plan.stages[4]
+	_check(friday.is_boss_gauntlet and not friday.randomize_games, "Friday is configured as an ordered boss gauntlet")
+	_check(friday.games.size() == 5 and friday.win_goal() == 5 and friday.games[4].id == &"canvas_final", "Friday keeps the 5-round Final Festival sequence ending in Canvas Final Upload")
+	friday.randomize_games = true
+	_check(not flow.week_plan.validate().is_empty(), "WeekPlan rejects a randomized boss gauntlet")
+	friday.randomize_games = false
+	var expected_kinds := ["position_lock", "shield_break", "exercise1", "motion_input", "canvas"]
+	flow._start_stage(4)
+	for round_idx: int in 5:
+		_check(flow.current_round == round_idx and flow.day_wins == round_idx, "Boss gauntlet follows strict authored order at round %d" % round_idx)
+		var game: Variant = _prepare_round(flow)
+		_check(game.difficulty == 2 and is_equal_approx(game.playback_speed, 1.18), "Boss gauntlet round %d runs at hard difficulty and max speed" % round_idx)
+		if round_idx == 1:
+			DRIVER.finish(game, false)
+			await _wait_result(flow)
+			_check(flow._active_scene.header_text.contains("FINAL FESTIVAL"), "Boss gauntlet bike transition shows Final Festival header")
+			_finish_bike(flow)
+			_check(flow.current_round == 1 and flow.day_wins == 1 and flow.lives == 2, "Loss in boss gauntlet retries the same round")
+			game = _prepare_round(flow)
+		var kind: String = friday.games[flow.current_round].scene_path.get_file().get_basename()
+		_check(kind == expected_kinds[round_idx], "Boss gauntlet round %d mounts %s" % [round_idx, expected_kinds[round_idx]])
+		_win_game(kind, game)
+		await _wait_result(flow)
+		if round_idx < 4:
+			var preview: String = flow._active_scene.next_prompt
+			_check(preview == friday.games[round_idx + 1].title, "Boss gauntlet bike previews the next authored round")
+			if round_idx == 3:
+				_check(flow._active_scene.header_text.contains("FINAL ROUND"), "Boss gauntlet bike marks the finale transition")
+			_finish_bike(flow)
+	_check(flow.state == flow.FlowState.STAGE_CLEAR and flow._header_label.text == "WEEK CLEAR!", "Clearing the boss gauntlet shows WEEK CLEAR!")
+	flow._advance_after_clear()
+	_check(flow.state == flow.FlowState.TITLE, "Boss gauntlet clear returns to title")
 	await _dispose(flow)
 
 func _test_custom_scene_instruction() -> void:

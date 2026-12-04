@@ -164,7 +164,12 @@ func _show_stage_select() -> void:
 		var stage := week_plan.stages[index]
 		var locked := index > SettingsStore.highest_unlocked_day
 		var label := "%s   ·   %s" % [stage.title, stage.theme] if stage.theme else stage.title
-		label += "   ·   LOCKED" if locked else "   ·   %d WINS" % stage.win_goal()
+		if locked:
+			label += "   ·   LOCKED"
+		elif stage.is_boss_gauntlet:
+			label += "   ·   BOSS GAUNTLET (%d)" % stage.win_goal()
+		else:
+			label += "   ·   %d WINS" % stage.win_goal()
 		var stage_button := _add_button(label, _start_stage.bind(index))
 		stage_button.disabled = locked
 		stage_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -194,8 +199,8 @@ func _start_round(stage_index: int, round_index: int) -> void:
 	entry["title"] = definition.title
 	entry["verb"] = definition.prompt
 	var within_day := float(day_wins) / maxf(stage.win_goal(), 1)
-	var progress := clampf((current_stage + within_day) / maxf(week_plan.stages.size() - 1, 1), 0.0, 1.0)
-	var difficulty := maxi(definition.difficulty, floori(progress * 2.0))
+	var progress := 1.0 if stage.is_boss_gauntlet else clampf((current_stage + within_day) / maxf(week_plan.stages.size() - 1, 1), 0.0, 1.0)
+	var difficulty := 2 if stage.is_boss_gauntlet else maxi(definition.difficulty, floori(progress * 2.0))
 	var microgame: Variant = MicrogameCatalog.instantiate(entry, difficulty)
 	if microgame == null:
 		_show_configuration_error("Scene must implement the microgame host or native contract: " + definition.scene_path)
@@ -292,8 +297,18 @@ func _begin_transition(next_stage_index: int, next_round_index: int = 0) -> void
 	_pending_stage = next_stage_index
 	_pending_round = next_round_index
 	var bike := BIKE_SCENE.instantiate() as Control
+	var next_stage := week_plan.stages[next_stage_index]
 	bike.set("managed_by_flow", true)
-	bike.set("next_prompt", week_plan.stages[next_stage_index].games[next_round_index].title)
+	bike.set("next_prompt", next_stage.games[next_round_index].title)
+	if next_stage.is_boss_gauntlet:
+		var total_rounds := next_stage.win_goal()
+		if total_rounds > 1 and next_round_index + 1 >= total_rounds:
+			bike.set("header_text", "FINAL FESTIVAL  ·  FINAL ROUND (%d / %d)" % [next_round_index + 1, total_rounds])
+		elif total_rounds > 1:
+			bike.set("header_text", "FINAL FESTIVAL  ·  ROUND %d / %d" % [next_round_index + 1, total_rounds])
+		else:
+			bike.set("header_text", "FINAL FESTIVAL  ·  BOSS GAUNTLET")
+		bike.set("status_hint", "Hard mode! Clear every festival round in order.")
 	bike.set("transition_duration", bike_duration)
 	bike.set("lives", lives)
 	bike.set("score", score)
@@ -312,16 +327,18 @@ func show_stage_clear(_next_stage_index: int = -1) -> void:
 	_center.show()
 	state = FlowState.STAGE_CLEAR
 	AudioManager.play_stage_clear()
-	_header_label.text = "DAY CLEAR!"
-	_subtitle_label.text = "%s complete · Score: %d" % [week_plan.stages[current_stage].title, score]
-	_clear_content()
+	var stage := week_plan.stages[current_stage]
 	var next_stage := current_stage + 1
+	var cleared_gauntlet := stage.is_boss_gauntlet and next_stage >= week_plan.stages.size()
+	_header_label.text = "WEEK CLEAR!" if cleared_gauntlet else "DAY CLEAR!"
+	_subtitle_label.text = ("%s Boss Gauntlet complete · Final score: %d" if cleared_gauntlet else "%s complete · Score: %d") % [stage.title, score]
+	_clear_content()
 	if next_stage < week_plan.stages.size():
 		SettingsStore.unlock_day(next_stage)
 		_add_message("Nice work. Get ready for the next challenge.")
 		_add_button("Continue to %s" % week_plan.stages[next_stage].title, _advance_after_clear).grab_focus()
 	else:
-		_add_message("You made it through the week!")
+		_add_message("You survived the Final Festival and cleared the week!" if stage.is_boss_gauntlet else "You made it through the week!")
 		_add_button("Back to Title", _show_title).grab_focus()
 	stage_cleared.emit(current_stage)
 
@@ -331,11 +348,12 @@ func show_game_over() -> void:
 	_center.show()
 	state = FlowState.GAME_OVER
 	AudioManager.play_game_over()
+	var stage := week_plan.stages[current_stage]
 	_header_label.text = "GAME OVER"
-	_subtitle_label.text = "%s · Final score: %d" % [week_plan.stages[current_stage].title, score]
+	_subtitle_label.text = "%s · Final score: %d" % [stage.title, score]
 	_clear_content()
-	_add_message("The week is not over yet. Try the day again.")
-	_add_button("Retry %s" % week_plan.stages[current_stage].title, _retry_stage).grab_focus()
+	_add_message("The Final Festival is tough. Retry the gauntlet from Round 1." if stage.is_boss_gauntlet else "The week is not over yet. Try the day again.")
+	_add_button("Retry %s" % stage.title, _retry_stage).grab_focus()
 	game_over.emit()
 
 
