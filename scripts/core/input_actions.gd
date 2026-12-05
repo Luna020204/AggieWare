@@ -15,6 +15,7 @@ const ACTION_RIGHT: StringName = &"game_right"
 const ACTION_CONFIRM: StringName = &"game_confirm"
 const ACTION_PAUSE: StringName = &"game_pause"
 const ACTION_RETRY: StringName = &"game_retry"
+const ACTION_JUMP: StringName = &"game_jump"
 
 const ACTIONS: Array[StringName] = [
 	ACTION_TYPE,
@@ -26,6 +27,7 @@ const ACTIONS: Array[StringName] = [
 	ACTION_CONFIRM,
 	ACTION_PAUSE,
 	ACTION_RETRY,
+	ACTION_JUMP,
 ]
 
 const DEFAULT_KEYS: Dictionary = {
@@ -38,6 +40,7 @@ const DEFAULT_KEYS: Dictionary = {
 	ACTION_CONFIRM: [KEY_ENTER, KEY_SPACE],
 	ACTION_PAUSE: [KEY_ESCAPE],
 	ACTION_RETRY: [KEY_R],
+	ACTION_JUMP: [KEY_SPACE],
 }
 
 
