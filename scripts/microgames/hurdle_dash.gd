@@ -3,9 +3,8 @@ extends "res://scripts/core/microgame_base.gd"
 ## ARC Hurdle Dash. One-button timing game using the shared microgame lifecycle.
 const UI = preload("res://scripts/ui/microgame_ui.gd")
 const WALK_FRAMES: Array[Texture2D] = [
-	preload("res://assets/art/microgames/swipe_card/student_walk_0.png"),
-	preload("res://assets/art/microgames/swipe_card/student_walk_1.png"),
-	preload("res://assets/art/microgames/swipe_card/student_walk_2.png"),
+	preload("res://assets/art/microgames/hurdle/Hurdle_runner1.png"),
+	preload("res://assets/art/microgames/hurdle/Hurdle_runner2.png"),
 ]
 const DURATIONS: Array[float] = [9.0, 8.0, 7.0]
 const TARGETS: Array[int] = [3, 4, 5]
@@ -13,7 +12,7 @@ const SPEEDS: Array[float] = [390.0, 475.0, 560.0]
 const SPAWN_GAPS: Array[Vector2] = [Vector2(1.0, 1.2), Vector2(0.75, 1.05), Vector2(0.55, 0.95)]
 const RUNNER_X := 360.0
 const GROUND_Y := 555.0
-const RUNNER_SIZE := Vector2(80.0, 150.0)
+const RUNNER_SIZE := Vector2(200.0, 200.0)
 const HURDLE_SIZE := Vector2(55.0, 100.0)
 const JUMP_DURATION := 0.62
 const JUMP_HEIGHT := 155.0
@@ -22,6 +21,7 @@ var art: Control
 var timer: Label
 var meter: Label
 var hurdles: Array[float] = []
+var hurdle_jump_states: Array[int] = [] 
 var cleared := 0
 var elapsed := 0.0
 var spawn_clock := 0.0
@@ -46,6 +46,7 @@ func _build_ui() -> void:
 func _reset_game() -> void:
 	rng.randomize()
 	hurdles.clear()
+	hurdle_jump_states.clear()
 	cleared = 0
 	elapsed = 0.0
 	spawn_clock = 0.0
@@ -82,8 +83,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func _update_game(delta: float) -> void:
 	elapsed += delta
 	frame_clock += delta
-	if frame_clock >= 0.14:
-		frame_clock = fmod(frame_clock, 0.14)
+	if frame_clock >= 0.25:
+		frame_clock = fmod(frame_clock, 0.25)
 		frame_index = (frame_index + 1) % WALK_FRAMES.size()
 	if stumble_clock > 0.0:
 		stumble_clock = maxf(0.0, stumble_clock - delta)
@@ -97,25 +98,35 @@ func _update_game(delta: float) -> void:
 	if cleared + hurdles.size() < TARGETS[difficulty] and spawn_clock >= next_gap:
 		spawn_clock = 0.0
 		hurdles.append(1320.0)
+		hurdle_jump_states.append(0)
 		var gap := SPAWN_GAPS[difficulty]
 		next_gap = rng.randf_range(gap.x, gap.y)
 	for i in range(hurdles.size() - 1, -1, -1):
 		hurdles[i] -= SPEEDS[difficulty] * delta
 		var distance := hurdles[i] - RUNNER_X
-		if distance < -70.0:
-			if not jump_used:
-				stumble_clock = 0.35
-				show_feedback("✗ MISSED THE HURDLE!")
-			hurdles.remove_at(i)
-			jump_used = false
-			continue
-		if jump_active and not jump_used and distance <= 30.0 and distance >= -45.0:
-			jump_used = true
+		if distance <= 30.0 and hurdle_jump_states[i] == 0:
+			if jump_active:
+				hurdle_jump_states[i] = 1
+			else:
+				hurdle_jump_states[i] = 2
+		if distance <= 30.0 and distance >= -45.0:
+			if not jump_active:
+				hurdle_jump_states[i] = 2
+		if distance < -45.0 and hurdle_jump_states[i] == 1:
 			cleared += 1
 			show_feedback("✓ CLEAN CLEAR!", UI.SUCCESS, 0.7)
+			hurdles.remove_at(i)
+			hurdle_jump_states.remove_at(i)
 			if cleared >= TARGETS[difficulty]:
 				_finish_round(true, "GREAT RUN!")
 				return
+			continue
+		if distance < -70.0:
+			stumble_clock = 0.35
+			show_feedback("✗ MISSED THE HURDLE!")
+			hurdles.remove_at(i)
+			hurdle_jump_states.remove_at(i)
+			continue
 	_refresh()
 
 func _try_jump() -> void:
