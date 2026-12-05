@@ -19,6 +19,7 @@ const ENTRIES: Array[Dictionary] = [
 	{"id": "roundabout", "title": "Roundabout", "day": "Tue", "scene": "res://scenes/microgames/roundabout.tscn", "verb": "STEER!", "icon": "arrows", "instruction": "STEER THROUGH THE ROUNDABOUT."},
 	{"id": "motion_input", "title": "Motion Input", "day": "Fri", "scene": "res://scenes/microgames/motion_input.tscn", "verb": "EXECUTE!", "icon": "arrows", "instruction": "PERFORM INPUTS IN SEQUENCE."},
 	{"id": "exercise1", "title": "Exercise 1", "day": "Fri", "scene": "res://scenes/microgames/exercise1.tscn", "verb": "DEFEAT!", "icon": "click", "instruction": "STRIKE THE BOSS AT THE RIGHT TIME."},
+	{"id": "avoid_scooter", "title": "Avoid E-scooter", "day": "Tue", "scene": "res://scenes/microgames/avoid_scooter.tscn", "verb": "DODGE!", "icon": "arrows_lr", "instruction": "DODGE THE TRACKING E-SCOOTERS."},
 ]
 
 const DIFFICULTY_NAMES: Array[String] = ["EASY", "NORMAL", "HARD"]
