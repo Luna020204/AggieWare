@@ -19,6 +19,7 @@ const GAME_PATHS := {
 	"roundabout": "res://scenes/microgames/roundabout.tscn",
 	"exercise1": "res://scenes/microgames/exercise1.tscn",
 	"motion_input": "res://scenes/microgames/motion_input.tscn",
+	"hurdle_dash": "res://scenes/microgames/hurdle_dash.tscn",
 }
 const NATIVE_KINDS := ["variable_scope", "swipe_card", "stay_awake", "microscope"]
 const DRIVER := preload("res://tools/microgame_test_driver.gd")
@@ -691,6 +692,8 @@ func _win_game(kind: String, session: Variant) -> void:
 		"motion_input":
 			# Completing the input sequence fires the fireball.
 			game.success()
+		"hurdle_dash":
+			_win_hurdle_dash(session, game)
 		_: _check(false, "Unknown game mechanic: " + kind)
 
 func _win_swipe(game: Variant) -> void:
@@ -733,6 +736,27 @@ func _win_canvas(game: Variant) -> void:
 			_drop_canvas(game, card)
 			break
 	game._on_submit_pressed()
+	
+func _win_hurdle_dash(session: Variant, game: Variant) -> void:
+	game.spawn_clock = 0.0
+	game.next_gap = 999.0
+
+	for hurdle in game.TARGETS[game.difficulty]:
+		if session.is_round_finished():
+			break
+
+		game.jump_active = true
+		game.jump_clock = 0.0
+		game.hurdles.append(game.RUNNER_X + 30.0)
+		game.hurdle_jump_states.append(0)
+
+		for frame in 30:
+			if session.is_round_finished() or game.cleared > hurdle:
+				break
+			_tick_game(session, 0.01)
+
+		game.jump_active = false
+		game.jump_clock = 0.0
 
 func _drop_gate(game: Variant, card: Button) -> void:
 	game._on_card_input(_left_press(), card)
