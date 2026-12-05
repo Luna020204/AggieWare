@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/microgames/avoid_scooter.gd" id="1_scooter"]
+
+[node name="AvoidScooter" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_scooter")
+prompt = "DODGE"
+game_title = "AVOID E-SCOOTER"
+instruction_text = "DODGE THE TRACKING E-SCOOTERS."

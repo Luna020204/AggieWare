@@ -33,7 +33,7 @@ From the title screen, choose **Start Week** and pick a day. Each microgame show
 | Day | Theme | Games | Wins to clear |
 | --- | --- | --- | ---: |
 | Monday | Tutorial | Canvas Upload → Campus Crossing (fixed order, easy) | 2 |
-| Tuesday | Around Campus | Random: Schedule Builder, Swipe Card, ARC Rock Climbing, Commute, Roundabout | 2 |
+| Tuesday | Around Campus | Random: Schedule Builder, Swipe Card, ARC Rock Climbing, Commute, Roundabout, Avoid E-scooter | 2 |
 | Wednesday | Lecture Hall | Random: Stay Awake, Variable Not in Scope, Stay Focused | 2 |
 | Thursday | Lab Day | Random: Logic Gates, Microscope, Stay Focused, Variable Not in Scope | 3 |
 | Friday | Final Festival | Position Lock → Shield Break → Exercise 1 → Motion Input → Canvas Final Upload (fixed order, hard) | all |
@@ -48,6 +48,7 @@ On random days the next game never repeats the one you just played, as long as a
 | --- | --- | --- | --- |
 | Canvas Upload / Final Upload | Canvas | Drag `FILE.ZIP` into the drop zone, then submit | Hongrui Zhao |
 | Campus Crossing | Campus roads | Dodge bikes and scooters to reach the flag | Zheng (Leon) Zhou |
+| Avoid E-scooter | Campus bike path | Dodge tracking e-scooters rushing down the path | Zheng (Leon) Zhou |
 | Schedule Builder | Registration | Wait for pass time, then register for every class | Hongrui Zhao |
 | Swipe Card | Peet's Coffee | Find your Aggie card and swipe it at the right speed | Gaeun (Luna) Yu |
 | ARC Rock Climbing | The ARC | Rotate and grab each highlighted hold | Yutong Guo |
