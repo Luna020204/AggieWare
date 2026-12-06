@@ -1,7 +1,7 @@
 extends CharacterBody2D
 var dragging = false
 var off_set = Vector2(0,0)
-var speed = 200
+var speed = 150
 var direction := Vector2(0,0)
 var can_play = false
 

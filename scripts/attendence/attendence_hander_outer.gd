@@ -4,7 +4,6 @@ var attendence_code = preload("res://scenes/attendence/projectile_code.tscn")
 var can_move := false
 
 func _ready() -> void:
-	await get_parent().get_parent().ready
 	var microgame = get_parent().get_parent()
 
 	while not microgame.is_playing():

@@ -19,6 +19,8 @@ const GAME_PATHS := {
 	"roundabout": "res://scenes/microgames/roundabout.tscn",
 	"exercise1": "res://scenes/microgames/exercise1.tscn",
 	"motion_input": "res://scenes/microgames/motion_input.tscn",
+	"attendence": "res://scenes/microgames/attendence.tscn",
+	"sort": "res://scenes/microgames/sort.tscn",
 }
 const NATIVE_KINDS := ["variable_scope", "swipe_card", "stay_awake", "microscope"]
 const DRIVER := preload("res://tools/microgame_test_driver.gd")
@@ -691,6 +693,23 @@ func _win_game(kind: String, session: Variant) -> void:
 		"motion_input":
 			# Completing the input sequence fires the fireball.
 			game.success()
+		"attendence":
+			if not game.game_started:
+				game.configure_game()
+				game.game_started = true
+			for student in game.world.get_children():
+				if student.has_signal("code_obtained"):
+					student.code_obtained.emit()
+			game._update_game(0.0)
+		"sort":
+			game.draggable_1_in_area = 0
+			game.draggable_2_in_area = 0
+			for draggable in game.world.get_children():
+				if draggable.is_in_group("draggable_1"):
+					game._on_drag_1_area_body_entered(draggable)
+				elif draggable.is_in_group("draggable_2"):
+					game._on_drag_2_area_body_entered(draggable)
+			game._update_game(0.0)
 		_: _check(false, "Unknown game mechanic: " + kind)
 
 func _win_swipe(game: Variant) -> void:

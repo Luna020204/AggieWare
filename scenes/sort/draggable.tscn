@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://q7oyp6p6d240"]
 
 [ext_resource type="Script" uid="uid://dx3a7is5pxxxi" path="res://scripts/sort/drag.gd" id="1_ijr32"]
+[ext_resource type="FontFile" uid="uid://3hou538ka3ac" path="res://assets/fonts/aggie_pixel.fnt" id="2_bqijb"]
 [ext_resource type="Texture2D" uid="uid://cnb44atfmbtg8" path="res://assets/art/microgames/sort/draggable_1.png" id="2_ijr32"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kecyi"]
@@ -18,6 +19,7 @@ offset_left = -11.400001
 offset_top = -12.799999
 offset_right = 12.199998
 offset_bottom = 11.599998
+theme_override_fonts/font = ExtResource("2_bqijb")
 
 [node name="Timer" type="Timer" parent="." unique_id=1116143984]
 wait_time = 0.75

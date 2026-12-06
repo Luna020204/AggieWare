@@ -93,6 +93,8 @@ func _build_ui() -> void:
 	#creates the timer
 	var header := UI.build_header(self, "MASCOT WAR", "SORT THE MASCOTS.", show_internal_timer)
 	_timer_label = header.timer
+	if _timer_label:
+		_timer_label.position.x = 5
 	
 func _on_timeout() -> void:
 	#finishes the round successfully because no car has been hit
@@ -122,14 +124,17 @@ func _on_drag_1_area_body_exited(body: Node2D) -> void:
 
 
 func _on_timer_timeout() -> void:
+	#if reinformcents not allowed to spawn again return
 	if continuous_spawn_count == 0:
 		return
-	#how many times to spawn
+	#how many reinforcments will spawn
 	var roll:int
 	if difficulty == 1:
+		#1 or 2 or no reinforcements spawn
 		roll = randi_range(0,2)
 	elif difficulty == 2:
-		roll = randi_range(0,3)
+		#1 or 2 reinforcements spawn
+		roll = randi_range(1,2)
 	
 	#spawn those from roll
 	for i in range(roll):
