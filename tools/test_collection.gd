@@ -19,6 +19,7 @@ const GAME_PATHS := {
 	"roundabout": "res://scenes/microgames/roundabout.tscn",
 	"exercise1": "res://scenes/microgames/exercise1.tscn",
 	"motion_input": "res://scenes/microgames/motion_input.tscn",
+	"batter_up": "res://scenes/microgames/batter_up.tscn",
 }
 const NATIVE_KINDS := ["variable_scope", "swipe_card", "stay_awake", "microscope"]
 const DRIVER := preload("res://tools/microgame_test_driver.gd")
@@ -731,6 +732,8 @@ func _win_game(kind: String, session: Variant) -> void:
 		"motion_input":
 			# Completing the input sequence fires the fireball.
 			game.success()
+		"batter_up":
+			_win_batter_up(session, game)
 		_: _check(false, "Unknown game mechanic: " + kind)
 
 func _win_swipe(game: Variant) -> void:
@@ -773,6 +776,16 @@ func _win_canvas(game: Variant) -> void:
 			_drop_canvas(game, card)
 			break
 	game._on_submit_pressed()
+	
+func _win_batter_up(session: Variant, game: Variant) -> void:
+	for pitch in game.PITCH_COUNTS[game.difficulty]:
+		if session.is_round_finished():
+			break
+		game.pitch_active = true
+		game.pitch_position = game.HIT_POINT
+		game.pitch_swing_used = false # Reset for each simulated pitch.
+		game.swing_clock = 0.0
+		game._try_swing()
 
 func _drop_gate(game: Variant, card: Button) -> void:
 	game._on_card_input(_left_press(), card)
