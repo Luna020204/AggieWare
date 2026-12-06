@@ -21,6 +21,9 @@ const BATTER_RECT := Rect2(900.0, 390.0, 190.0, 190.0)
 const PITCHER_RECT := Rect2(225, 335, 155, 155)
 const HIT_WINDOW := 0.115
 const PITCH_MISS_X := 1050.0
+const PITCH_SPEED_VARIANCE := Vector2(0.78, 1.22)
+const ALT_PITCH_CHANCE := 0.30
+const HIT_ZONE_HALF_HEIGHT := 62.5
 
 var art: Control
 var timer: Label
@@ -37,6 +40,8 @@ var hits := 0
 var pitch_swing_used := false
 var swing_clock := 0.0
 var rng := RandomNumberGenerator.new()
+var pitch_speed := 690.0
+var pitch_curve_direction := 1.0
 
 
 func get_round_seconds() -> float:
@@ -101,14 +106,19 @@ func _update_game(delta: float) -> void:
 			_launch_pitch()
 	else:
 		pitch_elapsed += delta
-		var flight_time := (HIT_POINT.x - PITCH_START.x) / PITCH_SPEEDS[difficulty]
+		var flight_time := (HIT_POINT.x - PITCH_START.x) / pitch_speed
 		var t := clampf(pitch_elapsed / flight_time, 0.0, 1.5)
-		pitch_position.x = PITCH_START.x + PITCH_SPEEDS[difficulty] * pitch_elapsed
-		pitch_position.y = lerpf(PITCH_START.y, HIT_POINT.y, minf(t, 1.0)) + sin(minf(t, 1.0) * PI) * 65.0
-		if pitch_position.x > PITCH_MISS_X:
-			_resolve_pitch(false, "✗ SWING AND A MISS!")
-	_refresh()
 
+		pitch_position.x = PITCH_START.x + pitch_speed * pitch_elapsed
+		pitch_position.y = (
+			lerpf(PITCH_START.y, HIT_POINT.y, minf(t, 1.0))
+			+ sin(minf(t, 1.0) * PI) * 65.0 * pitch_curve_direction
+		)
+
+		if pitch_position.x > PITCH_MISS_X:
+			_resolve_pitch(false, "✗ STRIKE!")
+
+	_refresh()
 
 func _launch_pitch() -> void:
 	pitch_active = true
@@ -116,6 +126,14 @@ func _launch_pitch() -> void:
 	pitch_position = PITCH_START
 	pitch_index += 1
 	pitch_swing_used = false
+
+	pitch_speed = PITCH_SPEEDS[difficulty] * rng.randf_range(
+		PITCH_SPEED_VARIANCE.x,
+		PITCH_SPEED_VARIANCE.y
+	)
+
+	pitch_curve_direction = -1.0 if rng.randf() < ALT_PITCH_CHANCE else 1.0
+
 	art.queue_redraw()
 
 
@@ -130,14 +148,17 @@ func _try_swing() -> void:
 
 	pitch_swing_used = true
 	swing_clock = 0.28
-	var time_to_plate := (HIT_POINT.x - pitch_position.x) / PITCH_SPEEDS[difficulty]
-	if absf(time_to_plate) <= HIT_WINDOW:
+
+	var time_to_plate := (HIT_POINT.x - pitch_position.x) / pitch_speed
+	var inside_timing := absf(time_to_plate) <= HIT_WINDOW
+	var inside_height := absf(pitch_position.y - HIT_POINT.y) <= HIT_ZONE_HALF_HEIGHT
+
+	if inside_timing and inside_height:
 		_resolve_pitch(true, "✓ SOLID HIT!")
 	elif time_to_plate > HIT_WINDOW:
 		_resolve_pitch(false, "✗ TOO EARLY!")
 	else:
 		_resolve_pitch(false, "✗ TOO LATE!")
-
 
 func _resolve_pitch(was_hit: bool, message: String) -> void:
 	if not pitch_active:
@@ -229,12 +250,23 @@ func _draw_scene() -> void:
 	art.draw_texture_rect(BATTER_TEXTURE, BATTER_RECT, false)
 
 	# Strike zone.
-	art.draw_rect(
-		Rect2(HIT_POINT.x - 38.0, HIT_POINT.y - 65.0, 76.0, 125.0),
-		Color("#ffffff", 0.12),
-		false,
-		3.0
+
+	var hit_zone_half_width := (
+		PITCH_SPEEDS[0]
+		* PITCH_SPEED_VARIANCE.y
+		* HIT_WINDOW
+		* 0.6
 	)
+
+	var hit_zone := Rect2(
+		HIT_POINT.x - hit_zone_half_width,
+		HIT_POINT.y - HIT_ZONE_HALF_HEIGHT,
+		hit_zone_half_width * 2.0,
+		HIT_ZONE_HALF_HEIGHT * 2.0
+	)
+
+	art.draw_rect(hit_zone, Color("#ffffff", 0.12))
+	art.draw_rect(hit_zone, Color("#ffffff", 0.85), false, 3.0)
 
 	# Bat animation.
 	var bat_start := Vector2(990.0, 475.0)
@@ -264,6 +296,27 @@ func _draw_scene() -> void:
 			2.0
 		)
 
-	# Scoreboard.
+	# Scoreboard
 	art.draw_rect(Rect2(1010.0, 55.0, 220.0, 90.0), Color("#022851"))
 	art.draw_rect(Rect2(1018.0, 63.0, 204.0, 74.0), Color("#14121a"))
+	
+	var scoreboard_font := ThemeDB.fallback_font
+	var scoreboard_text := "GO AGS!"
+	var font_size := 30
+
+	var text_width := scoreboard_font.get_string_size(
+		scoreboard_text,
+		HORIZONTAL_ALIGNMENT_LEFT,
+		-1,
+		font_size
+	).x
+
+	art.draw_string(
+		scoreboard_font,
+		Vector2(1118.0 - text_width / 2.0, 109.0),
+		scoreboard_text,
+		HORIZONTAL_ALIGNMENT_LEFT,
+		-1,
+		font_size,
+		Color("#ffdf00")
+	)
