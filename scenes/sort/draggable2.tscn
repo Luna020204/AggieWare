@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://b2gsas8x3nh0i"]
+
+[ext_resource type="Script" uid="uid://dx3a7is5pxxxi" path="res://scripts/sort/drag.gd" id="1_1y7ww"]
+[ext_resource type="Texture2D" uid="uid://2vg1xic2vg1y" path="res://assets/art/microgames/sort/draggable_2.png" id="2_1y7ww"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kecyi"]
+size = Vector2(2.9999993, 3.6800003)
+
+[node name="Draggable" type="CharacterBody2D" unique_id=332269725]
+scale = Vector2(5, 5)
+collision_layer = 2
+script = ExtResource("1_1y7ww")
+
+[node name="Button" type="Button" parent="." unique_id=195728556]
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = -1
+offset_left = -12.8
+offset_top = -12.2
+offset_right = 12.399999
+offset_bottom = 13.599999
+
+[node name="Timer" type="Timer" parent="." unique_id=1116143984]
+wait_time = 0.75
+autostart = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=333514457]
+texture = ExtResource("2_1y7ww")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=502052961]
+visible = false
+position = Vector2(1.5199184e-06, 0)
+scale = Vector2(4.9999995, 4.9999995)
+shape = SubResource("RectangleShape2D_kecyi")
+
+[connection signal="button_down" from="Button" to="." method="_on_button_button_down"]
+[connection signal="button_up" from="Button" to="." method="_on_button_button_up"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

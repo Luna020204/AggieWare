@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cwtqnaax7qybg"]
+
+[ext_resource type="Texture2D" uid="uid://vtp573qllbq6" path="res://assets/art/microgames/attendence/student_1.png" id="1_31jq5"]
+[ext_resource type="Script" uid="uid://pgl32ad8s546" path="res://scripts/attendence/student.gd" id="2_id8bf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_08wld"]
+size = Vector2(0.8999939, 12.600006)
+
+[node name="Student" type="Sprite2D" unique_id=470671622]
+scale = Vector2(5, 5)
+texture = ExtResource("1_31jq5")
+script = ExtResource("2_id8bf")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=521523564]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=954109753]
+position = Vector2(5.6500015, 15.000008)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_08wld")
+
+[node name="CodeLocation" type="Node2D" parent="." unique_id=168940957]
+position = Vector2(0.19999999, 14.799999)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
