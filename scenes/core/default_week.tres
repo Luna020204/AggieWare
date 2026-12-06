@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="WeekPlan" load_steps=26 format=3]
+[gd_resource type="Resource" script_class="WeekPlan" load_steps=27 format=3]
 
 [ext_resource type="Script" path="res://scripts/core/week_plan.gd" id="1_week"]
 [ext_resource type="Script" path="res://scripts/core/stage_definition.gd" id="2_day"]
@@ -133,6 +133,13 @@ prompt = "EXECUTE"
 scene_path = "res://scenes/microgames/motion_input.tscn"
 difficulty = 2
 
+[sub_resource type="Resource" id="Game_stretches"]
+script = ExtResource("3_game")
+id = &"stretches"
+title = "Stretches"
+prompt = "MATCH"
+scene_path = "res://scenes/microgames/stretches.tscn"
+
 [sub_resource type="Resource" id="Day_monday"]
 script = ExtResource("2_day")
 title = "MONDAY"
@@ -150,10 +157,10 @@ games = Array[ExtResource("3_game")]([SubResource("Game_schedule"), SubResource(
 [sub_resource type="Resource" id="Day_wednesday"]
 script = ExtResource("2_day")
 title = "WEDNESDAY"
-theme = "Lecture Hall"
+theme = "Lecture Hall & ARC"
 randomize_games = true
 required_wins = 2
-games = Array[ExtResource("3_game")]([SubResource("Game_awake"), SubResource("Game_scope"), SubResource("Game_focus")])
+games = Array[ExtResource("3_game")]([SubResource("Game_awake"), SubResource("Game_scope"), SubResource("Game_focus"), SubResource("Game_stretches")])
 
 [sub_resource type="Resource" id="Day_thursday"]
 script = ExtResource("2_day")
