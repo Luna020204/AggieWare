@@ -150,6 +150,7 @@ func _try_swing() -> void:
 
 	pitch_swing_used = true
 	swing_clock = 0.28
+	art.queue_redraw()
 
 	var time_to_plate := (HIT_POINT.x - pitch_position.x) / pitch_speed
 	var inside_timing := absf(time_to_plate) <= HIT_WINDOW
@@ -230,7 +231,6 @@ func _draw_scene() -> void:
 	]), Color("#b98b60"))
 
 	# Pitcher's mound.
-	art.draw_ellipse_placeholder if false else null
 	art.draw_circle(Vector2(300.0, 445.0), 82.0, Color("#c99b6b"))
 	art.draw_circle(Vector2(300.0, 438.0), 65.0, Color("#d3a779"))
 
