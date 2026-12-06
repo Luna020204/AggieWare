@@ -783,6 +783,7 @@ func _win_batter_up(session: Variant, game: Variant) -> void:
 			break
 		game.pitch_active = true
 		game.pitch_position = game.HIT_POINT
+		game.pitch_swing_used = false # Reset for each simulated pitch.
 		game.swing_clock = 0.0
 		game._try_swing()
 
