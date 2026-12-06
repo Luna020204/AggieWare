@@ -2,8 +2,10 @@ extends "res://scripts/core/microgame_base.gd"
 
 ## ARC Batter Up. One-button pitch timing using the shared microgame lifecycle.
 const UI = preload("res://scripts/ui/microgame_ui.gd")
-const BATTER_TEXTURE: Texture2D = preload("res://assets/art/microgames/swipe_card/student_walk_0.png")
-const PITCHER_TEXTURE: Texture2D = preload("res://assets/art/microgames/swipe_card/student_walk_1.png")
+const BATTER_TEXTURE: Texture2D = preload("res://assets/art/microgames/batter_up/Batter_stay.png")
+const BATTER_SWING_TEXTURE: Texture2D = preload("res://assets/art/microgames/batter_up/Batter_swing.png")
+const PITCHER_TEXTURE: Texture2D = preload("res://assets/art/microgames/batter_up/Pitcher.png")
+const PIXEL_TEXT = preload("res://scripts/ui/pixel_text.gd")
 
 const DURATIONS: Array[float] = [9.0, 8.0, 7.0]
 const PITCH_COUNTS: Array[int] = [3, 4, 5]
@@ -247,7 +249,8 @@ func _draw_scene() -> void:
 
 	# Pitcher and batter placeholders.
 	art.draw_texture_rect(PITCHER_TEXTURE, PITCHER_RECT, false)
-	art.draw_texture_rect(BATTER_TEXTURE, BATTER_RECT, false)
+	var current_batter_texture: Texture2D = BATTER_SWING_TEXTURE if swing_clock > 0.0 else BATTER_TEXTURE
+	art.draw_texture_rect(current_batter_texture, BATTER_RECT, false)
 
 	# Strike zone.
 
@@ -268,18 +271,7 @@ func _draw_scene() -> void:
 	art.draw_rect(hit_zone, Color("#ffffff", 0.12))
 	art.draw_rect(hit_zone, Color("#ffffff", 0.85), false, 3.0)
 
-	# Bat animation.
-	var bat_start := Vector2(990.0, 475.0)
-	var bat_end := Vector2(920.0, 415.0)
-	if swing_clock > 0.0:
-		var progress := 1.0 - swing_clock / 0.28
-		var angle := lerpf(-0.75, 0.8, progress)
-		bat_end = bat_start + Vector2(cos(angle), sin(angle)) * 105.0
-
-	art.draw_line(bat_start, bat_end, Color("#6b3f24"), 15.0)
-	art.draw_line(bat_start, bat_end, Color("#d8a35d"), 8.0)
-
-	# Ball.
+	# Ball
 	if pitch_active:
 		art.draw_circle(pitch_position, 15.0, Color("#f8f4e8"))
 		art.draw_arc(pitch_position, 15.0, 0.0, TAU, 24, Color("#d7d0c4"), 2.0)
@@ -300,23 +292,25 @@ func _draw_scene() -> void:
 	art.draw_rect(Rect2(1010.0, 55.0, 220.0, 90.0), Color("#022851"))
 	art.draw_rect(Rect2(1018.0, 63.0, 204.0, 74.0), Color("#14121a"))
 	
-	var scoreboard_font := ThemeDB.fallback_font
-	var scoreboard_text := "GO AGS!"
-	var font_size := 30
+	# Go Ags! 
+	var scoreboard_text := "GO AGGIES"
+	var font_size := 28
+	var font: Font = PIXEL_TEXT.FONT
 
-	var text_width := scoreboard_font.get_string_size(
+	var text_width := font.get_string_size(
 		scoreboard_text,
 		HORIZONTAL_ALIGNMENT_LEFT,
 		-1,
 		font_size
 	).x
 
-	art.draw_string(
-		scoreboard_font,
-		Vector2(1118.0 - text_width / 2.0, 109.0),
+	var text_x := 1010.0 + (220.0 - text_width) / 2.0
+
+	PIXEL_TEXT.draw_shadowed(
+		art,
+		font,
+		Vector2(text_x, 110.0),
 		scoreboard_text,
-		HORIZONTAL_ALIGNMENT_LEFT,
-		-1,
 		font_size,
 		Color("#ffdf00")
 	)
