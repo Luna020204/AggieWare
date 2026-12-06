@@ -171,6 +171,7 @@ difficulty = 2
 script = ExtResource("2_day")
 title = "FRIDAY"
 theme = "Final Festival"
+is_boss_gauntlet = true
 games = Array[ExtResource("3_game")]([SubResource("Game_position_lock"), SubResource("Game_shield_break"), SubResource("Game_exercise1"), SubResource("Game_motion_input"), SubResource("Game_friday_canvas")])
 
 [resource]

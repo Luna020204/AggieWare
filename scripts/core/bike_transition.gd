@@ -17,6 +17,8 @@ const OBSTACLE_LANES: Array[int] = [1, 0, 2]
 const OBSTACLE_NAMES: Array[String] = ["SCOOTER", "BIKE", "WALKER"]
 
 @export var next_prompt: String = "CANVAS"
+@export var header_text: String = "BIKE TO NEXT CLASS"
+@export var status_hint: String = "Avoid a stumble on the way to class."
 @export_range(1.0, 10.0, 0.5) var transition_duration: float = 3.0
 @export var auto_advance: bool = true
 @export_file("*.tscn") var next_scene_path: String = ""
@@ -105,7 +107,7 @@ func _build_ui() -> void:
 	add_child(header)
 
 	var title := Label.new()
-	title.text = "BIKE TO NEXT CLASS"
+	title.text = header_text
 	title.add_theme_font_size_override("font_size", 28)
 	UI.shadow(title, 28)
 	title.add_theme_color_override("font_color", Color("#f5f7ff"))
@@ -202,7 +204,7 @@ func _reset_transition() -> void:
 	_score_label.text = "Score: %d" % score
 	_bike.position.x = TRACK_RECT.position.x + 34.0
 	_set_lane(_current_lane)
-	_status_label.text = "Avoid a stumble on the way to class."
+	_status_label.text = status_hint
 	_spawn_due_obstacles()
 
 
