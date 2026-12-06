@@ -1,9 +1,8 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://bc80gq2psv6so"]
 
-[ext_resource type="Script" path="res://scripts/microgames/batter_up.gd" id="1_script"]
-[ext_resource type="PackedScene" path="res://scenes/ui/settings_pause_menu.tscn" id="2_pause"]
+[ext_resource type="Script" uid="uid://n8q2ptbv6c4p" path="res://scripts/microgames/batter_up.gd" id="1_script"]
 
-[node name="BatterUp" type="Control"]
+[node name="BatterUp" type="Control" unique_id=1058803659]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,5 +10,3 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
-
-[node name="SettingsPauseMenu" parent="." instance=ExtResource("2_pause")]
