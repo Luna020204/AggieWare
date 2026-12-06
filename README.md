@@ -74,7 +74,7 @@ On random days the next game never repeats the one you just played, as long as a
 | Pause and settings | Escape |
 | Retry (single-game testing only) | R |
 
-Some games use the mouse instead. Canvas Upload, Logic Gates and Swipe Card use drag and drop. Schedule Builder, Variable Not in Scope and Stay Awake use clicks. Stay Focused accepts either the mouse or left/right.
+Some games use the mouse instead. Stretches uses mouse dragging to rotate the highlighted limbs and match the coach; hold the matching pose briefly to win. Canvas Upload, Logic Gates and Swipe Card use drag and drop. Schedule Builder, Variable Not in Scope and Stay Awake use clicks. Stay Focused accepts either the mouse or left/right.
 
 ### Accessibility settings
 
@@ -125,7 +125,7 @@ Record the pack name, author, source link and license here for every outside ass
 
 - [Developer Guide](docs/DEVELOPER_GUIDE.md): debug launcher, editing the week, adding a microgame, running the tests and building
 - [Format Standard](docs/FORMAT_STANDARD.md): the presentation rules every microgame follows
-- [Architecture](docs/ARCHITECTURE.md), [Crossing Level Guide](docs/CROSSING_LEVEL_GUIDE.md), [Festival microgames](docs/festival_microgames.md), [Practice and climbing](docs/practice_and_climbing.md)
+- [Architecture](docs/ARCHITECTURE.md), [Crossing Level Guide](docs/CROSSING_LEVEL_GUIDE.md), [Festival microgames](docs/festival_microgames.md), [Practice and climbing](docs/practice_and_climbing.md), [Stretches](docs/stretches.md)
 - [Validation](docs/VALIDATION.md): recorded test results
 
 | Folder | Contents |
