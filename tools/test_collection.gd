@@ -3,6 +3,7 @@ extends SceneTree
 ## godot --headless --path . --script res://tools/test_collection.gd
 
 const GAME_PATHS := {
+	"stretches": "res://scenes/microgames/stretches.tscn",
 	"position_lock": "res://scenes/microgames/position_lock.tscn",
 	"shield_break": "res://scenes/microgames/shield_break.tscn",
 	"rock_climbing": "res://scenes/microgames/rock_climbing.tscn",
@@ -694,6 +695,21 @@ func _win_game(kind: String, session: Variant) -> void:
 				game.pop_z(z)
 			game._seconds_left = 0.005
 			game._process(0.01)
+		"stretches":
+			for i in session.COUNTS[session.difficulty]:
+				var press := InputEventMouseButton.new()
+				press.button_index = MOUSE_BUTTON_LEFT
+				press.pressed = true
+				press.position = session.endpoint(i)
+				session._gui_input(press)
+				var motion := InputEventMouseMotion.new()
+				motion.button_mask = MOUSE_BUTTON_MASK_LEFT
+				motion.position = session.PLAYER + session.PIVOTS[i] + Vector2.from_angle(session.targets[i]) * session.LENGTH
+				session._gui_input(motion)
+				press.pressed = false
+				press.position = motion.position
+				session._gui_input(press)
+			session._process(0.4)
 		"rock_climbing":
 			while not session.is_round_finished():
 				session.angle = (session.holds[session.reached+1] - session.holds[session.reached]).angle() + PI/2

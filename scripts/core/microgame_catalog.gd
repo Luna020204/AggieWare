@@ -3,6 +3,7 @@ extends RefCounted
 ## Debug catalog and shared introduction metadata. The WeekPlan owns day order.
 
 const ENTRIES: Array[Dictionary] = [
+	{"id": "stretches", "title": "Stretches", "day": "Wed", "scene": "res://scenes/microgames/stretches.tscn", "verb": "MATCH!", "icon": "drag", "instruction": "DRAG LIMBS TO COPY THE COACH."},
 	{"id":"climbing", "title":"ARC Rock Climbing", "day":"ARC / Recreation", "scene":"res://scenes/microgames/rock_climbing.tscn", "verb":"CLIMB!", "icon":"arrows_lr", "instruction":"ROTATE LEFT / RIGHT. ACTION: GRAB."},
 	{"id": "canvas", "title": "Canvas Upload", "day": "Mon / Fri", "scene": "res://scenes/microgames/canvas.tscn", "verb": "UPLOAD!", "icon": "drag", "instruction": "DRAG FILE.ZIP, THEN SUBMIT."},
 	{"id": "crossing", "title": "Campus Crossing", "day": "Mon", "scene": "res://scenes/microgames/crossing.tscn", "verb": "CROSS!", "icon": "arrows", "instruction": "DODGE TRAFFIC. REACH THE FLAG."},
