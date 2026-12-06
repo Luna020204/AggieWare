@@ -20,7 +20,7 @@ offset_top = -12.2
 offset_right = 12.399999
 offset_bottom = 13.599999
 theme_override_fonts/font = ExtResource("2_lxvaq")
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 14
 
 [node name="Timer" type="Timer" parent="." unique_id=1116143984]
 wait_time = 0.75
