@@ -547,7 +547,15 @@ func _test_friday_boss_gauntlet() -> void:
 			game = _prepare_round(flow)
 		var kind: String = friday.games[flow.current_round].scene_path.get_file().get_basename()
 		_check(kind == expected_kinds[round_idx], "Boss gauntlet round %d mounts %s" % [round_idx, expected_kinds[round_idx]])
+		if kind == "canvas":
+			var target_names: Array[String] = []
+			for card: Control in game._files:
+				if card.get_meta("is_target", false):
+					target_names.append(card.text)
+			_check(game.final_round and target_names == ["AGGIEWARE.ZIP"] and game.instruction_text.contains("AGGIEWARE.ZIP"), "Final Festival Canvas asks for AGGIEWARE.ZIP")
 		_win_game(kind, game)
+		if kind == "canvas":
+			_check(game._drop_zone_label.position == game.ZONE_LABEL_ATTACHED_POS, "Attached file label moves clear of the file card")
 		await _wait_result(flow)
 		if round_idx < 5:
 			var preview: String = flow._active_scene.next_prompt
@@ -555,7 +563,7 @@ func _test_friday_boss_gauntlet() -> void:
 			if round_idx == 4:
 				_check(flow._active_scene.header_text.contains("FINAL ROUND"), "Boss gauntlet bike marks the finale transition")
 			_finish_bike(flow)
-	_check(flow.state == flow.FlowState.STAGE_CLEAR and flow._header_label.text == "WEEK CLEAR!", "Clearing the boss gauntlet shows WEEK CLEAR!")
+	_check(flow.state == flow.FlowState.STAGE_CLEAR and flow._header_label.text == "QUARTER OVER!" and is_instance_valid(flow._fireworks), "Clearing the boss gauntlet shows QUARTER OVER! with fireworks")
 	flow._advance_after_clear()
 	_check(flow.state == flow.FlowState.TITLE, "Boss gauntlet clear returns to title")
 	await _dispose(flow)

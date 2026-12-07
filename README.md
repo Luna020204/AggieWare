@@ -46,7 +46,7 @@ On random days the next game never repeats the one you just played, as long as a
 
 | Microgame | Where | What you do | Made by |
 | --- | --- | --- | --- |
-| Canvas Upload / Final Upload | Canvas | Drag `FILE.ZIP` into the drop zone, then submit | Hongrui Zhao |
+| Canvas Upload / Final Upload | Canvas | Drag `FILE.ZIP` into the drop zone, then submit. On Friday it is the final project, `AGGIEWARE.ZIP`, and clearing it ends the quarter with fireworks | Hongrui Zhao |
 | Campus Crossing | Campus roads | Dodge bikes and scooters to reach the flag | Zheng (Leon) Zhou |
 | Schedule Builder | Registration | Wait for pass time, then register for every class | Hongrui Zhao |
 | Swipe Card | Peet's Coffee | Find your Aggie card and swipe it at the right speed | Gaeun (Luna) Yu |

@@ -5,6 +5,11 @@ const UI := preload("res://scripts/ui/microgame_ui.gd")
 const CardDrag := preload("res://scripts/core/card_drag.gd")
 const ROUND_SECONDS: Array[float] = [9.0, 8.0, 7.0]
 const DECOY_NAMES: Array[String] = ["notes.txt", "lecture.pdf", "draft.zip"]
+## Friday's last round: the whole team's final project is due.
+const FINAL_TARGET := "aggieware.zip"
+const FINAL_DECOYS: Array[String] = ["final_v2.zip", "real_final.zip", "draft.zip"]
+const ZONE_LABEL_POS := Vector2(20, 55)
+const ZONE_LABEL_ATTACHED_POS := Vector2(20, 8)
 const NAVY := Color("304452")
 const BLUE := Color("075b94")
 const INK := Color("263b4e")
@@ -25,6 +30,8 @@ var _art: Control
 var _drop_zone_label: Label
 var _submit_button: Button
 var _rng := RandomNumberGenerator.new()
+## Set by the game flow for the last round of the Final Festival.
+var final_round := false
 
 
 func get_round_seconds() -> float:
@@ -63,6 +70,8 @@ func _build_ui() -> void:
 	_drag.dropped.connect(_on_file_dropped)
 	_art = UI.pixel_canvas(self, _draw_world)
 	var header := UI.build_header(self, "CANVAS UPLOAD", "DRAG FILE.ZIP, THEN SUBMIT.", show_internal_timer)
+	if final_round:
+		instruction_text = "DRAG %s, THEN SUBMIT." % _target_name().to_upper()
 	_timer_label = header.timer
 	UI.label(self, "ACCOUNT", Vector2(17, 103), 14, UI.TEXT, Vector2(100, 30))
 	UI.label(self, "DASHBOARD", Vector2(5, 178), 14, UI.TEXT, Vector2(115, 30))
@@ -75,8 +84,8 @@ func _build_ui() -> void:
 	UI.label(self, "FILES", Vector2(140, 282), 14, BLUE, Vector2(145, 30))
 	UI.label(self, "GRADES", Vector2(140, 334), 14, BLUE, Vector2(145, 30))
 	UI.label(self, "ECS 179  >  ASSIGNMENTS", Vector2(330, 70), 21, BLUE, Vector2(650, 32))
-	UI.label(self, "Game Design Upload", Vector2(330, 140), 35, INK, Vector2(750, 45))
-	UI.label(self, "DUE  TODAY  11:59 PM", Vector2(330, 215), 14, MUTED_INK, Vector2(270, 26))
+	UI.label(self, "ECS 179 Final Game" if final_round else "Game Design Upload", Vector2(330, 140), 35, INK, Vector2(750, 45))
+	UI.label(self, "DUE  FRIDAY  11:59 PM" if final_round else "DUE  TODAY  11:59 PM", Vector2(330, 215), 14, MUTED_INK, Vector2(270, 26))
 	UI.label(self, "SUBMITTING  A FILE UPLOAD", Vector2(630, 215), 14, MUTED_INK, Vector2(420, 26))
 	UI.label(self, "FILE UPLOAD", Vector2(330, 285), 21, INK, Vector2(300, 35))
 	UI.label(self, "CHOOSE A FILE", Vector2(330, 345), 14, MUTED_INK, Vector2(250, 28))
@@ -86,7 +95,7 @@ func _build_ui() -> void:
 	_drop_zone.size = Vector2(490, 160)
 	_drop_zone.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_drop_zone)
-	_drop_zone_label = UI.label(_drop_zone, "DROP FILE.ZIP", Vector2(20, 55), 28, BLUE, Vector2(450, 40))
+	_drop_zone_label = UI.label(_drop_zone, _drop_prompt(), ZONE_LABEL_POS, 28, BLUE, Vector2(450, 40))
 	_drop_zone_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_status_label = UI.status_label(self)
 	_submit_button = Button.new()
@@ -145,15 +154,17 @@ func _reset_game() -> void:
 	_submit_clock = 0.0
 	_timer_label.text = "TIME %.1f" % _seconds_left
 	UI.set_status(_status_label, "")
-	_drop_zone_label.text = "DROP FILE.ZIP"
+	_drop_zone_label.text = _drop_prompt()
+	_drop_zone_label.position = ZONE_LABEL_POS
 	_submit_button.text = "SUBMIT ASSIGNMENT"
 	_submit_button.disabled = false
 	_drop_zone.position = Vector2(620, 370)
 	_submit_button.position = Vector2(910, 580)
 	UI.clear_nodes(_files)
-	_create_file_card("file.zip", true, Vector2(330, 380))
+	_create_file_card(_target_name(), true, Vector2(330, 380))
+	var decoys := FINAL_DECOYS if final_round else DECOY_NAMES
 	for index: int in range(difficulty + 1):
-		_create_file_card(DECOY_NAMES[index], false, Vector2(330, 444 + index * 64))
+		_create_file_card(decoys[index], false, Vector2(330, 444 + index * 64))
 	_art.queue_redraw()
 
 
@@ -161,7 +172,7 @@ func _create_file_card(file_name: String, is_target: bool, card_position: Vector
 	var card := Button.new()
 	card.text = file_name.to_upper()
 	card.position = card_position
-	card.size = Vector2(220, 52)
+	card.size = Vector2(260 if final_round else 220, 52)
 	card.custom_minimum_size = card.size
 	card.focus_mode = Control.FOCUS_NONE
 	card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -197,7 +208,9 @@ func _on_file_dropped(card: Control) -> void:
 			_placed_file = card
 			CardDrag.center_on(card, _drop_zone)
 			card.z_index = 5
+			# Move the label above the attached card so the two never overlap.
 			_drop_zone_label.text = "FILE ATTACHED"
+			_drop_zone_label.position = ZONE_LABEL_ATTACHED_POS
 		else:
 			show_feedback("WRONG FILE!", UI.REJECT)
 			card.position = card.get_meta("origin")
@@ -209,9 +222,9 @@ func _on_submit_pressed() -> void:
 	if not can_interact():
 		return
 	if _placed_file == null:
-		show_feedback("UPLOAD FILE.ZIP FIRST!", UI.REJECT)
+		show_feedback("UPLOAD %s FIRST!" % _target_name().to_upper(), UI.REJECT)
 		return
-	_finish_round(true, "UPLOADED!")
+	_finish_round(true, "SUBMITTED!" if final_round else "UPLOADED!")
 
 
 func _on_timeout() -> void:
@@ -240,3 +253,11 @@ func _move_drop_zone() -> void:
 
 func _move_submit_button() -> void:
 	_submit_button.position = Vector2(_rng.randf_range(880.0, 940.0), _rng.randf_range(580.0, 625.0))
+
+
+func _target_name() -> String:
+	return FINAL_TARGET if final_round else "file.zip"
+
+
+func _drop_prompt() -> String:
+	return "DROP %s" % _target_name().to_upper()
