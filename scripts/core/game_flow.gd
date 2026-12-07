@@ -15,7 +15,7 @@ const UI := preload("res://scripts/ui/microgame_ui.gd")
 
 @export var week_plan: WeekPlan
 @export_range(0.0, 3.0, 0.05) var result_delay := 1.4
-@export_range(0.01, 10.0, 0.1) var bike_duration := 3.0
+@export_range(0.01, 10.0, 0.1) var bike_duration := 1.5
 
 var state: FlowState = FlowState.TITLE
 var current_stage := 0
@@ -303,12 +303,12 @@ func _begin_transition(next_stage_index: int, next_round_index: int = 0) -> void
 	if next_stage.is_boss_gauntlet:
 		var total_rounds := next_stage.win_goal()
 		if total_rounds > 1 and next_round_index + 1 >= total_rounds:
-			bike.set("header_text", "FINAL FESTIVAL  ·  FINAL ROUND (%d / %d)" % [next_round_index + 1, total_rounds])
+			bike.set("header_text", "FINAL FESTIVAL - FINAL ROUND (%d / %d)" % [next_round_index + 1, total_rounds])
 		elif total_rounds > 1:
-			bike.set("header_text", "FINAL FESTIVAL  ·  ROUND %d / %d" % [next_round_index + 1, total_rounds])
+			bike.set("header_text", "FINAL FESTIVAL - ROUND %d / %d" % [next_round_index + 1, total_rounds])
 		else:
-			bike.set("header_text", "FINAL FESTIVAL  ·  BOSS GAUNTLET")
-		bike.set("status_hint", "Hard mode! Clear every festival round in order.")
+			bike.set("header_text", "FINAL FESTIVAL - BOSS GAUNTLET")
+		bike.set("status_hint", "Hard mode! Clear every round in order.")
 	bike.set("transition_duration", bike_duration)
 	bike.set("lives", lives)
 	bike.set("score", score)

@@ -60,7 +60,7 @@ func _run_suite(thorough: bool) -> void:
 	await _test_failure_and_stale_callbacks()
 	if thorough:
 		await _test_crossing_pause_and_collision()
-		await _test_bike_obstacles()
+		await _test_transition_card()
 	print("Collection checks: %d; failures: %d" % [checks, failures])
 	if failures == 0:
 		print("COLLECTION_TESTS_OK" if thorough else "FLOW_SMOKE_OK")
@@ -727,11 +727,11 @@ func _test_failure_and_stale_callbacks() -> void:
 		bike.set_process(false)
 		bike._process(0.1)
 		var bike_elapsed: float = bike._elapsed
-		var bike_position: Vector2 = bike._bike.position
+		var bike_position: float = bike._rider_x
 		state_node.pause_game()
 		bike._process(0.2)
 		await process_frame
-		_check(is_equal_approx(bike._elapsed, bike_elapsed) and bike._bike.position == bike_position, "Pause freezes bike transition time and movement")
+		_check(is_equal_approx(bike._elapsed, bike_elapsed) and is_equal_approx(bike._rider_x, bike_position), "Pause freezes bike transition time and movement")
 		state_node.resume_game()
 		bike._process(0.1)
 		_check(bike._elapsed > bike_elapsed, "Resume continues the bike transition")
@@ -786,37 +786,27 @@ func _test_crossing_pause_and_collision() -> void:
 	_check(game.simulation.state == "crashed" and game._ended and outcomes == [false], "Traffic collision reports exactly one loss to the host contract")
 	await _dispose(game)
 
-func _test_bike_obstacles() -> void:
+func _test_transition_card() -> void:
 	var packed: PackedScene = load("res://scenes/core/bike_transition.tscn")
-	if not _check(packed != null, "Load bike transition with obstacles"):
+	if not _check(packed != null, "Load transition card"):
 		return
-	var dodge: Variant = packed.instantiate()
-	dodge.managed_by_flow = true
-	root.add_child(dodge)
-	dodge.set_process(false)
-	_check(dodge._obstacles.size() == 1 and dodge._goal_label.text.contains("DODGE") and dodge._goal_label.text.contains("UP / DOWN"), "Bike begins with a visible obstacle and goal")
-	dodge._set_lane(2)
-	dodge._process(1.5)
-	_check(dodge._stumbles == 0 and dodge._obstacles.size() == 3, "Switching lanes dodges the first scooter (hits %d, obstacles %d)" % [dodge._stumbles, dodge._obstacles.size()])
-	dodge._set_lane(1)
-	dodge._process(1.5)
-	dodge._process(0.01)
-	_check(dodge._stumbles == 0 and dodge._finished, "Switching back dodges the paired obstacles and reaches class (hits %d, finished %s)" % [dodge._stumbles, str(dodge._finished)])
-	await _dispose(dodge)
-	var hit: Variant = packed.instantiate()
-	hit.managed_by_flow = true
-	root.add_child(hit)
-	hit.set_process(false)
+	var card: Variant = packed.instantiate()
+	card.managed_by_flow = true
+	card.next_prompt = "Swipe Card"
+	card.lives = 2
+	card.score = 300
+	root.add_child(card)
+	card.set_process(false)
 	var finishes: Array[String] = []
-	hit.transition_finished.connect(func(path: String) -> void: finishes.append(path))
-	hit._process(1.4)
-	_check(hit._stumbles == 1 and hit._stumble_left > 0.0 and hit._status_label.text.contains("STUMBLE") and hit._bike.modulate != Color.WHITE, "Hitting a scooter visibly stumbles the bike once")
-	var elapsed: float = hit._elapsed
-	hit._process(0.1)
-	_check(is_equal_approx(hit._elapsed, elapsed), "Stumble delays arrival progress")
-	hit._process(4.0)
-	_check(hit._finished and finishes.size() == 1 and hit.lives == 3 and hit.score == 0, "Bike completes once after the stumble without changing round lives or score")
-	await _dispose(hit)
+	card.transition_finished.connect(func(path: String) -> void: finishes.append(path))
+	_check(card._title_label.text == "SWIPE CARD" and card._stats_label.text.contains("LIVES 2") and card._stats_label.text.contains("SCORE 300") and not card._hint_label.visible, "Transition card shows the next game, lives and score")
+	var start_x: float = card._rider_x
+	card._process(card.transition_duration * 0.5)
+	_check(card._rider_x > start_x and not card._finished, "Bike rides across while the card is up")
+	card._process(card.transition_duration)
+	card._process(0.1)
+	_check(card._finished and finishes.size() == 1 and card.lives == 2 and card.score == 300, "Transition card finishes once without changing lives or score")
+	await _dispose(card)
 
 func _win_game(kind: String, session: Variant) -> void:
 	var game: Variant = _game_body(session)

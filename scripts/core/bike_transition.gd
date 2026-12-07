@@ -1,25 +1,25 @@
 extends Control
 
-## SCRUM-18: Short bike/loading interstitial between microgames.
+## Short transition card between microgames.
 ##
-## The core stage manager can listen to transition_finished and decide which
-## microgame to load next. Keeping the scene independent lets it be tested on
-## its own while the manager is still under construction.
+## Shows the next game, lives and score in the centered intro style, while a
+## small pixel-art bike rides across the bottom of the screen. The card has no
+## input; it emits transition_finished when the ride ends.
 
 signal transition_finished(next_scene_path: String)
 
 const UI := preload("res://scripts/ui/microgame_ui.gd")
 const MAX_STEP := 1.0 / 120.0
-const OBSTACLE_SPEED := 420.0
-const STUMBLE_SECONDS := 0.45
-const OBSTACLE_TIMES: Array[float] = [0.0, 1.15, 1.15]
-const OBSTACLE_LANES: Array[int] = [1, 0, 2]
-const OBSTACLE_NAMES: Array[String] = ["SCOOTER", "BIKE", "WALKER"]
+## Pixel-art canvas size (drawn at 5x).
+const ART_SIZE := Vector2(256.0, 144.0)
+const ROAD_Y := 118.0
+const RIDER_START_X := -24.0
+const RIDER_END_X := 256.0
 
 @export var next_prompt: String = "CANVAS"
-@export var header_text: String = "BIKE TO NEXT CLASS"
-@export var status_hint: String = "Avoid a stumble on the way to class."
-@export_range(1.0, 10.0, 0.5) var transition_duration: float = 3.0
+@export var header_text: String = "NEXT UP"
+@export var status_hint: String = ""
+@export_range(0.5, 10.0, 0.5) var transition_duration: float = 1.5
 @export var auto_advance: bool = true
 @export_file("*.tscn") var next_scene_path: String = ""
 @export_range(0, 9, 1) var lives: int = 3
@@ -27,21 +27,13 @@ const OBSTACLE_NAMES: Array[String] = ["SCOOTER", "BIKE", "WALKER"]
 @export var managed_by_flow := false
 
 var _elapsed := 0.0
-var _current_lane := 1
 var _finished := false
-var _next_obstacle := 0
-var _stumble_left := 0.0
-var _stumbles := 0
-var _obstacles: Array[PanelContainer] = []
-var _bike: PanelContainer
-var _progress: ProgressBar
-var _status_label: Label
-var _lives_label: Label
-var _score_label: Label
-var _goal_label: Label
-
-const TRACK_RECT := Rect2(120.0, 205.0, 1040.0, 300.0)
-const LANE_Y := [245.0, 350.0, 455.0]
+var _rider_x := RIDER_START_X
+var _art: Control
+var _header_label: Label
+var _title_label: Label
+var _stats_label: Label
+var _hint_label: Label
 
 
 func _ready() -> void:
@@ -61,217 +53,101 @@ func _process(delta: float) -> void:
 	while remaining > 0.0 and not _finished:
 		var step := minf(remaining, MAX_STEP)
 		remaining -= step
-		if _stumble_left > 0.0:
-			_stumble_left = maxf(0.0, _stumble_left - step)
-			if _stumble_left == 0.0:
-				_bike.modulate = Color.WHITE
-				_status_label.text = "KEEP DODGING!  STUMBLES: %d" % _stumbles
-		else:
-			_elapsed += step
-			var fraction := clampf(_elapsed / maxf(transition_duration, 0.001), 0.0, 1.0)
-			_progress.value = fraction * 100.0
-			_bike.position.x = TRACK_RECT.position.x + 34.0 + fraction * (TRACK_RECT.size.x - 110.0)
-			_spawn_due_obstacles()
-		_move_obstacles(step)
-		if _stumble_left <= 0.0:
-			_check_obstacle_hits()
+		_elapsed += step
+		_update_rider()
 		if auto_advance and _elapsed >= transition_duration:
 			_finish_transition()
 
 
-func _unhandled_key_input(event: InputEvent) -> void:
-	if _finished or get_tree().paused or (event is InputEventKey and event.echo):
-		return
-	var viewport := get_viewport()
-	if event.is_action_pressed(InputActions.ACTION_UP):
-		_set_lane(_current_lane - 1)
-	elif event.is_action_pressed(InputActions.ACTION_DOWN):
-		_set_lane(_current_lane + 1)
-	else:
-		return
-	viewport.set_input_as_handled()
-
-
 func _build_ui() -> void:
 	var background := ColorRect.new()
-	background.color = Color("#081426")
+	background.color = UI.BG
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(background)
 
-	var header := HBoxContainer.new()
-	header.position = Vector2(48.0, 30.0)
-	header.size = Vector2(1184.0, 74.0)
-	header.alignment = BoxContainer.ALIGNMENT_CENTER
-	header.add_theme_constant_override("separation", 36)
-	add_child(header)
+	_art = UI.pixel_canvas(self, _draw_art)
 
-	var title := Label.new()
-	title.text = header_text
-	title.add_theme_font_size_override("font_size", 28)
-	UI.shadow(title, 28)
-	title.add_theme_color_override("font_color", Color("#f5f7ff"))
-	header.add_child(title)
-
-	_lives_label = Label.new()
-	_lives_label.add_theme_font_size_override("font_size", 21)
-	UI.shadow(_lives_label, 21)
-	_lives_label.add_theme_color_override("font_color", Color("#ff9e9e"))
-	header.add_child(_lives_label)
-
-	_score_label = Label.new()
-	_score_label.add_theme_font_size_override("font_size", 21)
-	UI.shadow(_score_label, 21)
-	_score_label.add_theme_color_override("font_color", Color("#ffd166"))
-	header.add_child(_score_label)
-
-	var next_label := Label.new()
-	next_label.position = Vector2(0.0, 112.0)
-	next_label.size = Vector2(1280.0, 52.0)
-	next_label.text = "NEXT UP:  " + next_prompt
-	next_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	next_label.add_theme_font_size_override("font_size", 28)
-	UI.shadow(next_label, 28)
-	next_label.add_theme_color_override("font_color", Color("#73b7ff"))
-	add_child(next_label)
-	_goal_label = Label.new()
-	_goal_label.position = Vector2(0.0, 165.0)
-	_goal_label.size = Vector2(1280.0, 38.0)
-	_goal_label.text = "DODGE THE TRAFFIC  ·  UP / DOWN TO CHANGE LANES"
-	_goal_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_goal_label.add_theme_font_size_override("font_size", 23)
-	UI.shadow(_goal_label, 23)
-	_goal_label.add_theme_color_override("font_color", Color("#ffbf00"))
-	add_child(_goal_label)
-
-	var track := PanelContainer.new()
-	track.position = TRACK_RECT.position
-	track.size = TRACK_RECT.size
-	track.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	track.add_theme_stylebox_override("panel", _panel_style(Color("#132848"), Color("#38537d")))
-	add_child(track)
-
-	for lane_y: float in LANE_Y:
-		var lane := ColorRect.new()
-		lane.position = Vector2(TRACK_RECT.position.x + 24.0, lane_y + 30.0)
-		lane.size = Vector2(TRACK_RECT.size.x - 48.0, 4.0)
-		lane.color = Color("#2d4b74")
-		lane.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_child(lane)
-
-	_bike = PanelContainer.new()
-	_bike.size = Vector2(82.0, 54.0)
-	_bike.z_index = 2
-	_bike.add_theme_stylebox_override("panel", _panel_style(Color("#d8753d"), Color("#ffcc66")))
-	add_child(_bike)
-	var bike_label := Label.new()
-	bike_label.text = "BIKE"
-	bike_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	bike_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	bike_label.add_theme_color_override("font_color", Color("#fff7e0"))
-	_bike.add_child(bike_label)
-
-	_progress = ProgressBar.new()
-	_progress.position = Vector2(160.0, 548.0)
-	_progress.size = Vector2(960.0, 24.0)
-	_progress.show_percentage = false
-	add_child(_progress)
-
-	_status_label = Label.new()
-	_status_label.position = Vector2(0.0, 600.0)
-	_status_label.size = Vector2(1280.0, 42.0)
-	_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_status_label.add_theme_font_size_override("font_size", 21)
-	UI.shadow(_status_label, 21)
-	_status_label.add_theme_color_override("font_color", Color("#b8c7e6"))
-	add_child(_status_label)
+	_header_label = UI.label(self, "", Vector2(0.0, 170.0), 28, UI.MUTED, Vector2(1280.0, 40.0))
+	_title_label = UI.label(self, "", Vector2(0.0, 240.0), 70, UI.GOLD, Vector2(1280.0, 90.0))
+	_stats_label = UI.label(self, "", Vector2(0.0, 360.0), 28, UI.TEXT, Vector2(1280.0, 40.0))
+	_hint_label = UI.label(self, "", Vector2(0.0, 420.0), 21, UI.ACCENT, Vector2(1280.0, 35.0))
+	for label: Label in [_header_label, _title_label, _stats_label, _hint_label]:
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 
 func _reset_transition() -> void:
 	_elapsed = 0.0
 	_finished = false
-	_current_lane = 1
-	_next_obstacle = 0
-	_stumble_left = 0.0
-	_stumbles = 0
-	_bike.modulate = Color.WHITE
-	for obstacle: PanelContainer in _obstacles:
-		remove_child(obstacle)
-		obstacle.queue_free()
-	_obstacles.clear()
-	_progress.value = 0.0
-	_lives_label.text = "Lives: %d" % lives
-	_score_label.text = "Score: %d" % score
-	_bike.position.x = TRACK_RECT.position.x + 34.0
-	_set_lane(_current_lane)
-	_status_label.text = status_hint
-	_spawn_due_obstacles()
+	_header_label.text = header_text.to_upper()
+	_title_label.text = next_prompt.to_upper()
+	# Long titles drop to the next multiple of 7 so they stay on one line.
+	var title_size := 70 if _title_label.text.length() <= 16 else 56
+	_title_label.add_theme_font_size_override("font_size", title_size)
+	UI.shadow(_title_label, title_size)
+	_stats_label.text = "LIVES %d     SCORE %d" % [lives, score]
+	_hint_label.text = status_hint.to_upper()
+	_hint_label.visible = not status_hint.is_empty()
+	_update_rider()
 
 
-func _set_lane(lane: int) -> void:
-	_current_lane = clampi(lane, 0, LANE_Y.size() - 1)
-	_bike.position = Vector2(_bike.position.x, LANE_Y[_current_lane])
+func _update_rider() -> void:
+	var fraction := clampf(_elapsed / maxf(transition_duration, 0.001), 0.0, 1.0)
+	_rider_x = lerpf(RIDER_START_X, RIDER_END_X, fraction)
+	if _art != null:
+		_art.queue_redraw()
 
 
-func _spawn_due_obstacles() -> void:
-	while _next_obstacle < OBSTACLE_TIMES.size() and _elapsed >= OBSTACLE_TIMES[_next_obstacle]:
-		var index := _next_obstacle
-		_next_obstacle += 1
-		var obstacle := PanelContainer.new()
-		obstacle.size = Vector2(110.0, 54.0)
-		obstacle.position = Vector2(TRACK_RECT.end.x - 120.0, LANE_Y[OBSTACLE_LANES[index]])
-		obstacle.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		obstacle.add_theme_stylebox_override("panel", _panel_style(Color("#7b3441"), Color("#ffbf00")))
-		var label := Label.new()
-		label.text = OBSTACLE_NAMES[index]
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		label.add_theme_color_override("font_color", Color.WHITE)
-		obstacle.add_child(label)
-		add_child(obstacle)
-		_obstacles.append(obstacle)
+## Draws in 256x144 pixel space; the canvas is shown at 5x with nearest filtering.
+func _draw_art() -> void:
+	var art := _art
+	# The canvas works in 1280x720 units; scale so 1 unit here is one 5x pixel.
+	art.draw_set_transform(Vector2.ZERO, 0.0, Vector2(UI.PIXEL_SCALE, UI.PIXEL_SCALE))
+	# Bike path along the bottom with dashed lane paint.
+	art.draw_rect(Rect2(0.0, ROAD_Y + 6.0, ART_SIZE.x, 20.0), Color("#3b4a5c"))
+	art.draw_rect(Rect2(0.0, ROAD_Y + 6.0, ART_SIZE.x, 1.0), Color("#8ba6ba"))
+	for dash: int in 16:
+		art.draw_rect(Rect2(float(dash * 16) + 4.0, ROAD_Y + 15.0, 8.0, 1.0), Color("#ffbf00"))
+	_draw_bike(art, Vector2(floorf(_rider_x), ROAD_Y))
 
 
-func _move_obstacles(delta: float) -> void:
-	for obstacle: PanelContainer in _obstacles.duplicate():
-		obstacle.position.x -= OBSTACLE_SPEED * delta
-		if obstacle.position.x + obstacle.size.x < TRACK_RECT.position.x:
-			_remove_obstacle(obstacle)
-
-
-func _check_obstacle_hits() -> void:
-	var bike_rect := Rect2(_bike.position, _bike.size)
-	for obstacle: PanelContainer in _obstacles.duplicate():
-		if bike_rect.intersects(Rect2(obstacle.position, obstacle.size)):
-			_remove_obstacle(obstacle)
-			_stumbles += 1
-			_stumble_left = STUMBLE_SECONDS
-			_bike.modulate = Color("#ff9e9e")
-			_status_label.text = "STUMBLE! +%.2f s delay  ·  HITS: %d" % [STUMBLE_SECONDS, _stumbles]
-			break
-
-
-func _remove_obstacle(obstacle: PanelContainer) -> void:
-	_obstacles.erase(obstacle)
-	remove_child(obstacle)
-	obstacle.queue_free()
+## A student on a bike, about 22 px wide, wheels resting on the path.
+func _draw_bike(art: Control, o: Vector2) -> void:
+	var frame := Color("#ffbf00")
+	var tire := Color("#14121a")
+	var skin := Color("#f1c27d")
+	var shirt := Color("#73b7ff")
+	var pack := Color("#c95b58")
+	# Wheels.
+	for wheel_x: float in [0.0, 14.0]:
+		art.draw_rect(Rect2(o + Vector2(wheel_x + 1, 0), Vector2(5, 1)), tire)
+		art.draw_rect(Rect2(o + Vector2(wheel_x, 1), Vector2(1, 5)), tire)
+		art.draw_rect(Rect2(o + Vector2(wheel_x + 6, 1), Vector2(1, 5)), tire)
+		art.draw_rect(Rect2(o + Vector2(wheel_x + 1, 6), Vector2(5, 1)), tire)
+		art.draw_rect(Rect2(o + Vector2(wheel_x + 3, 3), Vector2(1, 1)), Color("#c9d8dd"))
+	# Frame.
+	art.draw_rect(Rect2(o + Vector2(3, 3), Vector2(8, 1)), frame)
+	art.draw_rect(Rect2(o + Vector2(10, 0), Vector2(1, 4)), frame)
+	art.draw_rect(Rect2(o + Vector2(10, -1), Vector2(8, 1)), frame)
+	art.draw_rect(Rect2(o + Vector2(17, -1), Vector2(1, 5)), frame)
+	art.draw_rect(Rect2(o + Vector2(16, -4), Vector2(1, 3)), frame)
+	art.draw_rect(Rect2(o + Vector2(15, -4), Vector2(3, 1)), Color("#c9d8dd"))
+	art.draw_rect(Rect2(o + Vector2(8, -2), Vector2(4, 1)), tire)
+	# Rider.
+	art.draw_rect(Rect2(o + Vector2(9, -5), Vector2(2, 4)), Color("#3b4a5c"))
+	art.draw_rect(Rect2(o + Vector2(10, -11), Vector2(5, 6)), shirt)
+	art.draw_rect(Rect2(o + Vector2(14, -9), Vector2(2, 1)), shirt)
+	art.draw_rect(Rect2(o + Vector2(7, -11), Vector2(3, 5)), pack)
+	art.draw_rect(Rect2(o + Vector2(11, -15), Vector2(4, 4)), skin)
+	art.draw_rect(Rect2(o + Vector2(11, -16), Vector2(5, 2)), frame)
 
 
 func _finish_transition() -> void:
 	if _finished:
 		return
 	_finished = true
-	_progress.value = 100.0
-	_status_label.text = "Arrived — loading %s" % next_prompt
+	_elapsed = maxf(_elapsed, transition_duration)
+	_update_rider()
 	transition_finished.emit(next_scene_path)
 	if not managed_by_flow and is_inside_tree() and next_scene_path != "" and ResourceLoader.exists(next_scene_path):
 		get_tree().change_scene_to_file.call_deferred(next_scene_path)
-
-
-func _panel_style(background: Color, border: Color) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = background
-	style.border_color = border
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(10)
-	return style
