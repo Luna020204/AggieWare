@@ -23,6 +23,10 @@ const GAME_PATHS := {
 	"textbooks": "res://scenes/microgames/textbooks.tscn",
 	"basketball_hoop": "res://scenes/microgames/basketball_hoop.tscn",
 	"avoid_scooter": "res://scenes/microgames/avoid_scooter.tscn",
+	"hurdle_dash": "res://scenes/microgames/hurdle_dash.tscn",
+	"batter_up": "res://scenes/microgames/batter_up.tscn",
+	"attendence": "res://scenes/microgames/attendence.tscn",
+	"sort": "res://scenes/microgames/sort.tscn",
 }
 const NATIVE_KINDS := ["variable_scope", "swipe_card", "stay_awake", "microscope"]
 const DRIVER := preload("res://tools/microgame_test_driver.gd")
@@ -524,13 +528,13 @@ func _test_friday_boss_gauntlet() -> void:
 	flow.week_plan = flow.week_plan.duplicate(true)
 	var friday: StageDefinition = flow.week_plan.stages[4]
 	_check(friday.is_boss_gauntlet and not friday.randomize_games, "Friday is configured as an ordered boss gauntlet")
-	_check(friday.games.size() == 5 and friday.win_goal() == 5 and friday.games[4].id == &"canvas_final", "Friday keeps the 5-round Final Festival sequence ending in Canvas Final Upload")
+	_check(friday.games.size() == 6 and friday.win_goal() == 6 and friday.games[5].id == &"canvas_final", "Friday keeps the 6-round Final Festival sequence ending in Canvas Final Upload")
 	friday.randomize_games = true
 	_check(not flow.week_plan.validate().is_empty(), "WeekPlan rejects a randomized boss gauntlet")
 	friday.randomize_games = false
-	var expected_kinds := ["position_lock", "shield_break", "exercise1", "motion_input", "canvas"]
+	var expected_kinds := ["position_lock", "shield_break", "exercise1", "motion_input", "sort", "canvas"]
 	flow._start_stage(4)
-	for round_idx: int in 5:
+	for round_idx: int in 6:
 		_check(flow.current_round == round_idx and flow.day_wins == round_idx, "Boss gauntlet follows strict authored order at round %d" % round_idx)
 		var game: Variant = _prepare_round(flow)
 		_check(game.difficulty == 2 and is_equal_approx(game.playback_speed, 1.18), "Boss gauntlet round %d runs at hard difficulty and max speed" % round_idx)
@@ -545,10 +549,10 @@ func _test_friday_boss_gauntlet() -> void:
 		_check(kind == expected_kinds[round_idx], "Boss gauntlet round %d mounts %s" % [round_idx, expected_kinds[round_idx]])
 		_win_game(kind, game)
 		await _wait_result(flow)
-		if round_idx < 4:
+		if round_idx < 5:
 			var preview: String = flow._active_scene.next_prompt
 			_check(preview == friday.games[round_idx + 1].title, "Boss gauntlet bike previews the next authored round")
-			if round_idx == 3:
+			if round_idx == 4:
 				_check(flow._active_scene.header_text.contains("FINAL ROUND"), "Boss gauntlet bike marks the finale transition")
 			_finish_bike(flow)
 	_check(flow.state == flow.FlowState.STAGE_CLEAR and flow._header_label.text == "WEEK CLEAR!", "Clearing the boss gauntlet shows WEEK CLEAR!")
@@ -913,6 +917,27 @@ func _win_game(kind: String, session: Variant) -> void:
 			game._scooters.clear()
 			game._seconds_left = 0.005
 			game._process(0.01)
+		"hurdle_dash":
+			_win_hurdle_dash(session, game)
+		"batter_up":
+			_win_batter_up(session, game)
+		"attendence":
+			if not game.game_started:
+				game.configure_game()
+				game.game_started = true
+			for student in game.world.get_children():
+				if student.has_signal("code_obtained"):
+					student.code_obtained.emit()
+			game._update_game(0.0)
+		"sort":
+			game.draggable_1_in_area = 0
+			game.draggable_2_in_area = 0
+			for draggable in game.world.get_children():
+				if draggable.is_in_group("draggable_1"):
+					game._on_drag_1_area_body_entered(draggable)
+				elif draggable.is_in_group("draggable_2"):
+					game._on_drag_2_area_body_entered(draggable)
+			game._update_game(0.0)
 		_: _check(false, "Unknown game mechanic: " + kind)
 
 func _win_swipe(game: Variant) -> void:
@@ -955,6 +980,36 @@ func _win_canvas(game: Variant) -> void:
 			_drop_canvas(game, card)
 			break
 	game._on_submit_pressed()
+	
+func _win_hurdle_dash(session: Variant, game: Variant) -> void:
+	game.spawn_clock = 0.0
+	game.next_gap = 999.0
+
+	for hurdle in game.TARGETS[game.difficulty]:
+		if session.is_round_finished():
+			break
+
+		game.jump_active = true
+		game.jump_clock = 0.0
+		game.hurdles.append(game.RUNNER_X + 30.0)
+		game.hurdle_jump_states.append(0)
+
+		for frame in 30:
+			if session.is_round_finished() or game.cleared > hurdle:
+				break
+			_tick_game(session, 0.01)
+
+		game.jump_active = false
+		game.jump_clock = 0.0
+func _win_batter_up(session: Variant, game: Variant) -> void:
+	for pitch in game.PITCH_COUNTS[game.difficulty]:
+		if session.is_round_finished():
+			break
+		game.pitch_active = true
+		game.pitch_position = game.HIT_POINT
+		game.pitch_swing_used = false # Reset for each simulated pitch.
+		game.swing_clock = 0.0
+		game._try_swing()
 
 func _drop_gate(game: Variant, card: Button) -> void:
 	game._on_card_input(_left_press(), card)

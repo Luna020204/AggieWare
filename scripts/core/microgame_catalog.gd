@@ -5,6 +5,8 @@ extends RefCounted
 const ENTRIES: Array[Dictionary] = [
 	{"id": "stretches", "title": "Stretches", "day": "Thu", "scene": "res://scenes/microgames/stretches.tscn", "verb": "MATCH!", "icon": "drag", "instruction": "DRAG LIMBS TO COPY THE COACH."},
 	{"id":"climbing", "title":"ARC Rock Climbing", "day":"Thu", "scene":"res://scenes/microgames/rock_climbing.tscn", "verb":"CLIMB!", "icon":"arrows_lr", "instruction":"ROTATE LEFT / RIGHT. ACTION: GRAB."},
+	{"id":"hurdle_dash", "title":"Hurdle Dash", "day":"Thu", "scene":"res://scenes/microgames/hurdle_dash.tscn", "verb":"JUMP!", "icon":"click", "instruction":"PRESS ACTION TO JUMP!"},
+	{"id":"batter_up", "title":"Batter Up", "day":"Thu", "scene":"res://scenes/microgames/batter_up.tscn", "verb":"HIT!", "icon":"click", "instruction":"PRESS ACTION TO HIT!"},
 	{"id": "canvas", "title": "Canvas Upload", "day": "Mon / Fri", "scene": "res://scenes/microgames/canvas.tscn", "verb": "UPLOAD!", "icon": "drag", "instruction": "DRAG FILE.ZIP, THEN SUBMIT."},
 	{"id": "crossing", "title": "Campus Crossing", "day": "Mon", "scene": "res://scenes/microgames/crossing.tscn", "verb": "CROSS!", "icon": "arrows", "instruction": "DODGE TRAFFIC. REACH THE FLAG."},
 	{"id": "schedule", "title": "Schedule Builder", "day": "Tue", "scene": "res://scenes/microgames/schedule_builder.tscn", "verb": "REGISTER!", "icon": "click", "instruction": "WAIT FOR 8:00, THEN REGISTER."},
@@ -23,6 +25,8 @@ const ENTRIES: Array[Dictionary] = [
 	{"id": "textbooks", "title": "Textbooks", "day": "Tue", "scene": "res://scenes/microgames/textbooks.tscn", "verb": "BALANCE!", "icon": "arrows_lr", "instruction": "LEAN LEFT / RIGHT TO BALANCE."},
 	{"id": "basketball_hoop", "title": "Basketball Hoop", "day": "Thu", "scene": "res://scenes/microgames/basketball_hoop.tscn", "verb": "CATCH!", "icon": "arrows_lr", "instruction": "MOVE HOOP LEFT / RIGHT TO CATCH."},
 	{"id": "avoid_scooter", "title": "Avoid E-scooter", "day": "Tue", "scene": "res://scenes/microgames/avoid_scooter.tscn", "verb": "DODGE!", "icon": "arrows_lr", "instruction": "DODGE THE TRACKING E-SCOOTERS."},
+	{"id": "attendence", "title": "Attendance", "day": "Wed", "scene": "res://scenes/microgames/attendence.tscn", "verb": "HAND OUT!", "icon": "click", "instruction": "HAND OUT ATTENDANCE CODES."},
+	{"id": "mascot_war", "title": "Mascot War", "day": "Fri", "scene": "res://scenes/microgames/sort.tscn", "verb": "SORT!", "icon": "drag", "instruction": "SORT THE MASCOTS."},
 ]
 
 const DIFFICULTY_NAMES: Array[String] = ["EASY", "NORMAL", "HARD"]

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ca54ue3o68wqx"]
+
+[ext_resource type="Script" uid="uid://delbycjg2d542" path="res://scripts/attendence/projectile_code.gd" id="1_cy3b2"]
+[ext_resource type="Texture2D" uid="uid://p82f88xbbl3p" path="res://assets/art/microgames/attendence/code.png" id="2_dmp12"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lm4sj"]
+size = Vector2(6.999998, 4)
+
+[node name="ProjectileCode" type="CharacterBody2D" unique_id=227421759]
+scale = Vector2(5, 5)
+script = ExtResource("1_cy3b2")
+
+[node name="CodeLaunch" type="Sprite2D" parent="." unique_id=84912912]
+position = Vector2(-0.20000002, -0.10000001)
+texture = ExtResource("2_dmp12")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=527671903]
+position = Vector2(0.29999998, 0.50000226)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_lm4sj")

@@ -34,9 +34,9 @@ From the title screen, choose **Start Week** and pick a day. Each microgame show
 | --- | --- | --- | ---: |
 | Monday | Tutorial | Canvas Upload → Campus Crossing (fixed order, easy) | 2 |
 | Tuesday | Around Campus | Random: Schedule Builder, Swipe Card, Commute, Roundabout, Textbooks, Avoid E-scooter | 2 |
-| Wednesday | Lecture Hall & Lab | Random: Stay Awake, Variable Not in Scope, Stay Focused, Logic Gates, Microscope | 2 |
-| Thursday | ARC Day | Random: ARC Rock Climbing, Basketball Hoop, Stretches | 3 |
-| Friday | Final Festival | Boss gauntlet at max difficulty: Position Lock → Shield Break → Exercise 1 → Motion Input → Canvas Final Upload (fixed order) | all |
+| Wednesday | Lecture Hall & Lab | Random: Stay Awake, Variable Not in Scope, Stay Focused, Logic Gates, Microscope, Attendance | 2 |
+| Thursday | ARC Day | Random: ARC Rock Climbing, Basketball Hoop, Stretches, Hurdle Dash, Batter Up | 3 |
+| Friday | Final Festival | Boss gauntlet at max difficulty: Position Lock → Shield Break → Exercise 1 → Motion Input → Mascot War → Canvas Final Upload (fixed order) | all |
 
 On random days the next game never repeats the one you just played, as long as another game is in the pool.
 
@@ -59,13 +59,17 @@ On random days the next game never repeats the one you just played, as long as a
 | Stay Focused | Exam room | Block distracting thoughts left and right | Hongrui Zhao |
 | Logic Gates | Lab | Drag the right gate and inputs into the circuit | Hongrui Zhao |
 | Microscope | Biology lab | Pan the slide and centre the Aggie bacteria | Gaeun (Luna) Yu |
+| Attendance | Storer Hall lecture room | Hand out attendance codes to every student | Diego Beltran |
 | ARC Rock Climbing | The ARC | Rotate and grab each highlighted hold | Yutong Guo |
 | Basketball Hoop | The ARC | Move the basketball hoop left and right to catch shots | Zheng (Leon) Zhou |
 | Stretches | The ARC | Drag limbs to match the coach and hold the pose | Yutong Guo |
+| Hurdle Dash | ARC track | Press ACTION to jump over each hurdle | Kyle Groves |
+| Batter Up | Dobbins Stadium | Press ACTION to swing when the pitch reaches the plate | Kyle Groves |
 | Position Lock | Kemper Hall | Keep the vessel inside the camera frame | Yutong Guo |
 | Shield Break | Kemper Hall | Aim at the shield and mash ACTION | Yutong Guo |
 | Exercise 1 | ECS 179 Exercise 1 | Strike the boss at the right time | Diego Beltran |
 | Motion Input | Mrak Hall (the upside-down Egghead) | Perform the inputs in sequence | Diego Beltran |
+| Mascot War | Davis farm fields | Drag the cows and horses into their own pens | Diego Beltran |
 
 ## Controls
 
