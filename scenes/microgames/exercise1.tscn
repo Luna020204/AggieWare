@@ -1063,7 +1063,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0th4r"]
-size = Vector2(28.40001, 56.8)
+size = Vector2(28.40001, 52.800003)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0aarb"]
 size = Vector2(6.8000107, 34.399986)
@@ -1071,10 +1071,14 @@ size = Vector2(6.8000107, 34.399986)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kvdfk"]
 size = Vector2(30.599995, 34.999985)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_08wld"]
+size = Vector2(258.19998, 20)
+
 [node name="Exercise1Microgame" type="Control" unique_id=1714385460]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_1lrg3")
+difficulty = 2
 prompt = "DEFEAT"
 game_title = "EXERCISE 1"
 instruction_text = "STRIKE THE BOSS AT THE RIGHT TIME."
@@ -1129,9 +1133,13 @@ autoplay = "Walk"
 frame_progress = 0.22509538
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Bringer" unique_id=1725791088]
-position = Vector2(1076, 419)
+position = Vector2(1076, 409)
 scale = Vector2(5, 5)
 shape = SubResource("RectangleShape2D_0th4r")
+
+[node name="Timer" type="Timer" parent="World/Bringer" unique_id=452993984]
+wait_time = 0.3
+one_shot = true
 
 [node name="LoseCon" type="Area2D" parent="World" unique_id=483295654]
 position = Vector2(384.99997, 193.99998)
@@ -1150,5 +1158,13 @@ position = Vector2(386.49997, 475.49997)
 scale = Vector2(5, 5)
 shape = SubResource("RectangleShape2D_kvdfk")
 
+[node name="StaticBody2D" type="StaticBody2D" parent="World" unique_id=1676550262]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/StaticBody2D" unique_id=957053242]
+position = Vector2(648.49994, 608.99994)
+scale = Vector2(5, 5)
+shape = SubResource("RectangleShape2D_08wld")
+
+[connection signal="timeout" from="World/Bringer/Timer" to="World/Bringer" method="_on_timer_timeout"]
 [connection signal="body_entered" from="World/LoseCon" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="World/WinCon" to="World/Warrior" method="_on_win_con_body_entered"]
