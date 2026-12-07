@@ -8,8 +8,14 @@ const DECOY_NAMES: Array[String] = ["notes.txt", "lecture.pdf", "draft.zip"]
 ## Friday's last round: the whole team's final project is due.
 const FINAL_TARGET := "aggieware.zip"
 const FINAL_DECOYS: Array[String] = ["final_v2.zip", "real_final.zip", "draft.zip"]
-const ZONE_LABEL_POS := Vector2(20, 55)
-const ZONE_LABEL_ATTACHED_POS := Vector2(20, 8)
+const ZONE_LABEL_POS := Vector2(10, 55)
+const ZONE_LABEL_ATTACHED_POS := Vector2(10, 8)
+## Layout: account sidebar, course menu, then the assignment page.
+const SIDEBAR_W := 210.0
+const COURSE_X := 230.0
+const CONTENT_X := 460.0
+const ZONE_HOME := Vector2(740, 370)
+const ZONE_SIZE := Vector2(460, 160)
 const NAVY := Color("304452")
 const BLUE := Color("075b94")
 const INK := Color("263b4e")
@@ -73,29 +79,32 @@ func _build_ui() -> void:
 	if final_round:
 		instruction_text = "DRAG %s, THEN SUBMIT." % _target_name().to_upper()
 	_timer_label = header.timer
-	UI.label(self, "ACCOUNT", Vector2(17, 103), 14, UI.TEXT, Vector2(100, 30))
-	UI.label(self, "DASHBOARD", Vector2(5, 178), 14, UI.TEXT, Vector2(115, 30))
-	UI.label(self, "COURSES", Vector2(17, 253), 14, UI.TEXT, Vector2(100, 30))
-	UI.label(self, "CALENDAR", Vector2(11, 328), 14, UI.TEXT, Vector2(105, 30))
-	UI.label(self, "INBOX", Vector2(28, 403), 14, UI.TEXT, Vector2(85, 30))
-	UI.label(self, "ECS 179", Vector2(140, 98), 21, INK, Vector2(150, 35))
-	UI.label(self, "HOME", Vector2(140, 178), 14, BLUE, Vector2(145, 30))
-	UI.label(self, "ASSIGNMENTS", Vector2(140, 230), 14, BLUE, Vector2(155, 30))
-	UI.label(self, "FILES", Vector2(140, 282), 14, BLUE, Vector2(145, 30))
-	UI.label(self, "GRADES", Vector2(140, 334), 14, BLUE, Vector2(145, 30))
-	UI.label(self, "ECS 179  >  ASSIGNMENTS", Vector2(330, 70), 21, BLUE, Vector2(650, 32))
-	UI.label(self, "ECS 179 Final Game" if final_round else "Game Design Upload", Vector2(330, 140), 35, INK, Vector2(750, 45))
-	UI.label(self, "DUE  FRIDAY  11:59 PM" if final_round else "DUE  TODAY  11:59 PM", Vector2(330, 215), 14, MUTED_INK, Vector2(270, 26))
-	UI.label(self, "SUBMITTING  A FILE UPLOAD", Vector2(630, 215), 14, MUTED_INK, Vector2(420, 26))
-	UI.label(self, "FILE UPLOAD", Vector2(330, 285), 21, INK, Vector2(300, 35))
-	UI.label(self, "CHOOSE A FILE", Vector2(330, 345), 14, MUTED_INK, Vector2(250, 28))
-	UI.label(self, "DRAG A FILE HERE", Vector2(660, 335), 14, MUTED_INK, Vector2(350, 28))
+	# Every label is at least 21 px (the format's minimum). The sidebars are
+	# wide enough for the longest word at that size (18 px per character),
+	# and the account sidebar also holds the timer.
+	UI.label(self, "ACCOUNT", Vector2(0, 103), 21, UI.TEXT, Vector2(SIDEBAR_W, 30)).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UI.label(self, "DASHBOARD", Vector2(0, 178), 21, UI.TEXT, Vector2(SIDEBAR_W, 30)).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UI.label(self, "COURSES", Vector2(0, 253), 21, UI.TEXT, Vector2(SIDEBAR_W, 30)).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UI.label(self, "CALENDAR", Vector2(0, 328), 21, UI.TEXT, Vector2(SIDEBAR_W, 30)).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UI.label(self, "INBOX", Vector2(0, 403), 21, UI.TEXT, Vector2(SIDEBAR_W, 30)).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UI.label(self, "ECS 179", Vector2(COURSE_X, 98), 28, INK, Vector2(210, 40))
+	UI.label(self, "HOME", Vector2(COURSE_X, 178), 21, BLUE, Vector2(210, 30))
+	UI.label(self, "ASSIGNMENTS", Vector2(COURSE_X, 230), 21, BLUE, Vector2(210, 30))
+	UI.label(self, "FILES", Vector2(COURSE_X, 282), 21, BLUE, Vector2(210, 30))
+	UI.label(self, "GRADES", Vector2(COURSE_X, 334), 21, BLUE, Vector2(210, 30))
+	UI.label(self, "ECS 179  >  ASSIGNMENTS", Vector2(CONTENT_X, 70), 21, BLUE, Vector2(650, 32))
+	UI.label(self, "ECS 179 Final Game" if final_round else "Game Design Upload", Vector2(CONTENT_X, 140), 35, INK, Vector2(750, 45))
+	UI.label(self, "DUE FRIDAY 11:59 PM" if final_round else "DUE TODAY 11:59 PM", Vector2(CONTENT_X, 215), 21, MUTED_INK, Vector2(380, 32))
+	UI.label(self, "SUBMITTING A FILE UPLOAD", Vector2(830, 215), 21, MUTED_INK, Vector2(440, 32))
+	UI.label(self, "FILE UPLOAD", Vector2(CONTENT_X, 280), 28, INK, Vector2(300, 40))
+	UI.label(self, "CHOOSE A FILE", Vector2(CONTENT_X, 340), 21, MUTED_INK, Vector2(260, 32))
+	UI.label(self, "DRAG A FILE HERE", Vector2(ZONE_HOME.x, 330), 21, MUTED_INK, Vector2(350, 32))
 	_drop_zone = Control.new()
-	_drop_zone.position = Vector2(620, 370)
-	_drop_zone.size = Vector2(490, 160)
+	_drop_zone.position = ZONE_HOME
+	_drop_zone.size = ZONE_SIZE
 	_drop_zone.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_drop_zone)
-	_drop_zone_label = UI.label(_drop_zone, _drop_prompt(), ZONE_LABEL_POS, 28, BLUE, Vector2(450, 40))
+	_drop_zone_label = UI.label(_drop_zone, _drop_prompt(), ZONE_LABEL_POS, 28, BLUE, Vector2(ZONE_SIZE.x - 20.0, 40))
 	_drop_zone_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_status_label = UI.status_label(self)
 	_submit_button = Button.new()
@@ -112,19 +121,19 @@ func _draw_world() -> void:
 	if not is_instance_valid(_drop_zone):
 		return
 	_art.draw_rect(Rect2(0, 0, 1280, 720), Color.WHITE)
-	_art.draw_rect(Rect2(0, 0, 120, 720), NAVY)
-	_art.draw_rect(Rect2(120, 0, 180, 720), Color("f5f6f8"))
-	_art.draw_rect(Rect2(300, 45, 980, 3), Color("e2e5e9"))
-	_art.draw_rect(Rect2(320, 110, 900, 2), Color("d9dee4"))
-	_art.draw_rect(Rect2(320, 255, 900, 2), Color("d9dee4"))
-	_art.draw_rect(Rect2(320, 315, 900, 2), Color("d9dee4"))
-	_art.draw_rect(Rect2(320, 560, 900, 2), Color("d9dee4"))
-	_art.draw_rect(Rect2(125, 220, 6, 48), BLUE)
+	_art.draw_rect(Rect2(0, 0, SIDEBAR_W, 720), NAVY)
+	_art.draw_rect(Rect2(SIDEBAR_W, 0, 230, 720), Color("f5f6f8"))
+	_art.draw_rect(Rect2(440, 45, 840, 3), Color("e2e5e9"))
+	_art.draw_rect(Rect2(450, 110, 800, 2), Color("d9dee4"))
+	_art.draw_rect(Rect2(450, 255, 800, 2), Color("d9dee4"))
+	_art.draw_rect(Rect2(450, 320, 800, 2), Color("d9dee4"))
+	_art.draw_rect(Rect2(450, 560, 800, 2), Color("d9dee4"))
+	_art.draw_rect(Rect2(COURSE_X - 15, 220, 6, 48), BLUE)
 	for y in [75, 150, 225, 300, 375]:
-		_art.draw_rect(Rect2(47, y, 25, 25), Color("dde8ee"))
+		_art.draw_rect(Rect2(SIDEBAR_W * 0.5 - 12.5, y, 25, 25), Color("dde8ee"))
 	var screen := Rect2(_drop_zone.position, _drop_zone.size * _drop_zone.scale)
 	_art.draw_rect(screen, Color("f1f8fc") if _placed_file == null else Color("e8f7ee"))
-	for step in 8:
+	for step in int(screen.size.x / 60.0) + 1:
 		_art.draw_rect(Rect2(screen.position + Vector2(step * 60, 0), Vector2(35, 5)), BLUE)
 		_art.draw_rect(Rect2(screen.position + Vector2(step * 60, screen.size.y - 5), Vector2(35, 5)), BLUE)
 	for step in 3:
@@ -158,13 +167,13 @@ func _reset_game() -> void:
 	_drop_zone_label.position = ZONE_LABEL_POS
 	_submit_button.text = "SUBMIT ASSIGNMENT"
 	_submit_button.disabled = false
-	_drop_zone.position = Vector2(620, 370)
+	_drop_zone.position = ZONE_HOME
 	_submit_button.position = Vector2(910, 580)
 	UI.clear_nodes(_files)
-	_create_file_card(_target_name(), true, Vector2(330, 380))
+	_create_file_card(_target_name(), true, Vector2(CONTENT_X, 380))
 	var decoys := FINAL_DECOYS if final_round else DECOY_NAMES
 	for index: int in range(difficulty + 1):
-		_create_file_card(decoys[index], false, Vector2(330, 444 + index * 64))
+		_create_file_card(decoys[index], false, Vector2(CONTENT_X, 444 + index * 64))
 	_art.queue_redraw()
 
 
@@ -246,7 +255,7 @@ func _on_pause_changed(paused: bool) -> void:
 
 
 func _move_drop_zone() -> void:
-	_drop_zone.position = Vector2(_rng.randf_range(610.0, 690.0), _rng.randf_range(365.0, 410.0))
+	_drop_zone.position = Vector2(_rng.randf_range(740.0, 790.0), _rng.randf_range(365.0, 410.0))
 	if is_instance_valid(_placed_file):
 		CardDrag.center_on(_placed_file, _drop_zone)
 
