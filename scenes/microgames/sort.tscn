@@ -1,0 +1,211 @@
+[gd_scene format=4 uid="uid://emc2oew402wb"]
+
+[ext_resource type="Script" uid="uid://eqw4nr65hgfm" path="res://scripts/microgames/sort.gd" id="1_crjbp"]
+[ext_resource type="Texture2D" uid="uid://c1hibfrxjf05j" path="res://assets/art/microgames/commute/tilemap1_updated.png" id="2_epqiu"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wod5j"]
+texture = ExtResource("2_epqiu")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+8:3/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_08wld"]
+sources/0 = SubResource("TileSetAtlasSource_wod5j")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_08wld"]
+size = Vector2(291.19995, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lm4sj"]
+size = Vector2(20, 183.79999)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fsdla"]
+size = Vector2(97, 1.7999954)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_saewd"]
+size = Vector2(1.400013, 72.600006)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kecyi"]
+size = Vector2(19.2, 12.76)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0th4r"]
+size = Vector2(18.96, 12.88)
+
+[node name="Sort" type="Control" unique_id=356255607]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 35.0
+offset_top = -8.0
+offset_right = 35.0
+offset_bottom = -8.0
+script = ExtResource("1_crjbp")
+difficulty = 2
+prompt = "SORT"
+game_title = "Mascot War"
+instruction_text = "SORT THE MASCOTS."
+
+[node name="World" type="Node2D" parent="." unique_id=1791491579]
+
+[node name="Camera2D" type="Camera2D" parent="World" unique_id=167801186]
+position = Vector2(640, 360)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="World" unique_id=1030463744]
+scale = Vector2(5, 5)
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAIAAAABAAAAAAAAAAIAAAACAAAAAAAAAAIAAAADAAAAAAAAAAIAAAAEAAAAAAAAAAIAAAAFAAAAAAABAAIAAAAGAAAAAAAAAAIAAAAHAAAAAAAAAAIAAAAIAAAAAAAAAAIAAAAJAAAAAAAAAAIAAAAKAAAAAAAAAAIAAAALAAAAAAAAAAIAAAAMAAAAAAAAAAIAAAANAAAAAAADAAMAAAAOAAAAAAAAAAIAAAAPAAAAAAADAAIAAAAPAAEAAAAAAAIAAAAPAAIAAAAAAAIAAAAPAAMAAAAAAAIAAAAPAAQAAAAAAAIAAAAPAAUAAAADAAAAAAAPAAYAAAADAAAAAAAPAAcAAAADAAAAAAAPAAgAAAADAAAAAAAOAAgAAAADAAAAAAANAAgAAAADAAAAAAAMAAgAAAADAAAAAAALAAgAAAADAAAAAAAKAAgAAAADAAAAAAAJAAgAAAAAAAIAAAAIAAgAAAAAAAIAAAAHAAgAAAAAAAIAAAAGAAgAAAACAAIAAAAFAAgAAAADAAAAAAAEAAgAAAADAAAAAAADAAgAAAADAAAAAAACAAgAAAADAAAAAAABAAgAAAADAAAAAAAAAAgAAAADAAAAAAAAAAcAAAADAAAAAAAAAAYAAAADAAAAAAAAAAUAAAADAAAAAAAAAAQAAAAAAAIAAAAAAAMAAAABAAMAAAAAAAIAAAAAAAIAAAAAAAEAAAAAAAIAAAABAAEAAAAAAAIAAAACAAEAAAAAAAIAAAADAAEAAAAAAAIAAAAEAAEAAAAAAAIAAAAFAAEAAAABAAIAAAAGAAEAAAAAAAIAAAAHAAEAAAAAAAIAAAAIAAEAAAAAAAIAAAAJAAEAAAAAAAIAAAAKAAEAAAAAAAIAAAALAAEAAAAAAAIAAAAMAAEAAAAAAAIAAAANAAEAAAAAAAIAAAAOAAEAAAAAAAIAAAAOAAIAAAAAAAIAAAANAAIAAAAAAAIAAAAMAAIAAAAAAAIAAAALAAIAAAAAAAIAAAAKAAIAAAABAAIAAAAJAAIAAAAAAAIAAAAIAAIAAAAAAAIAAAAHAAIAAAAAAAIAAAAGAAIAAAADAAMAAAAFAAIAAAAAAAIAAAAEAAIAAAAAAAIAAAADAAIAAAAAAAIAAAACAAIAAAADAAMAAAABAAIAAAAAAAIAAAABAAMAAAAAAAIAAAABAAQAAAAAAAIAAAACAAQAAAABAAIAAAADAAQAAAAAAAIAAAAEAAQAAAAAAAIAAAAFAAQAAAAAAAIAAAAGAAQAAAAAAAIAAAAHAAMAAAAAAAIAAAAIAAMAAAACAAMAAAAJAAMAAAAAAAIAAAAKAAMAAAAAAAIAAAALAAQAAAAAAAIAAAAMAAQAAAAAAAIAAAANAAQAAAABAAIAAAAKAAQAAAAAAAIAAAAJAAQAAAAAAAIAAAAIAAQAAAAAAAIAAAAHAAQAAAAAAAIAAAANAAMAAAAAAAIAAAAOAAMAAAADAAMAAAAMAAMAAAAAAAIAAAALAAMAAAAAAAIAAAAGAAMAAAAAAAIAAAAFAAMAAAAAAAIAAAAEAAMAAAADAAMAAAADAAMAAAAAAAIAAAACAAMAAAAAAAIAAAADAAUAAAADAAAAAAACAAUAAAADAAAAAAABAAUAAAADAAAAAAAEAAUAAAADAAAAAAAFAAUAAAADAAAAAAAGAAUAAAAAAAIAAAAHAAUAAAACAAMAAAAIAAUAAAAAAAIAAAAJAAUAAAAAAAIAAAAKAAUAAAADAAAAAAALAAUAAAADAAAAAAAMAAUAAAADAAAAAAANAAUAAAADAAAAAAAOAAUAAAADAAAAAAAOAAQAAAAAAAIAAAAOAAYAAAADAAAAAAAOAAcAAAADAAAAAAANAAcAAAADAAAAAAAMAAcAAAADAAAAAAALAAcAAAADAAAAAAAKAAcAAAADAAAAAAAJAAcAAAADAAIAAAAIAAYAAAAAAAIAAAAHAAYAAAAAAAIAAAAGAAYAAAAAAAIAAAAFAAYAAAADAAAAAAAFAAcAAAADAAAAAAAEAAcAAAADAAAAAAADAAcAAAADAAAAAAACAAcAAAADAAAAAAABAAcAAAADAAAAAAABAAYAAAADAAAAAAACAAYAAAADAAAAAAADAAYAAAADAAAAAAAEAAYAAAADAAAAAAAGAAcAAAAAAAIAAAAHAAcAAAACAAIAAAAIAAcAAAAAAAIAAAAJAAYAAAACAAIAAAAKAAYAAAADAAAAAAALAAYAAAADAAAAAAAMAAYAAAADAAAAAAANAAYAAAADAAAAAAA=")
+tile_set = SubResource("TileSet_08wld")
+
+[node name="Static Bodies" type="Node2D" parent="World" unique_id=811673906]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="World/Static Bodies" unique_id=1410243908]
+scale = Vector2(5, 5)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Static Bodies/StaticBody2D" unique_id=371097710]
+position = Vector2(126.99995, -9.999999)
+scale = Vector2(0.9999998, 0.9999998)
+shape = SubResource("RectangleShape2D_08wld")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="World/Static Bodies" unique_id=1416465058]
+scale = Vector2(5, 5)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Static Bodies/StaticBody2D2" unique_id=266760524]
+position = Vector2(-10.2, 71.69998)
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_lm4sj")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="World/Static Bodies" unique_id=2114677656]
+scale = Vector2(5, 5)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Static Bodies/StaticBody2D3" unique_id=1159624313]
+position = Vector2(266, 76.4)
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_lm4sj")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="World/Static Bodies" unique_id=172635514]
+position = Vector2(-10, 821.99994)
+scale = Vector2(5, 5)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Static Bodies/StaticBody2D4" unique_id=1114985159]
+position = Vector2(126.99995, -9.999999)
+scale = Vector2(0.9999998, 0.9999998)
+shape = SubResource("RectangleShape2D_08wld")
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="World/Static Bodies" unique_id=326435222]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Static Bodies/StaticBody2D5" unique_id=1438626334]
+position = Vector2(241.5, 400)
+scale = Vector2(5, 5)
+shape = SubResource("RectangleShape2D_fsdla")
+
+[node name="StaticBody2D6" type="StaticBody2D" parent="World/Static Bodies" unique_id=1264599345]
+scale = Vector2(5, 5)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Static Bodies/StaticBody2D6" unique_id=47323901]
+position = Vector2(96.09996, 115.49998)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_saewd")
+
+[node name="StaticBody2D7" type="StaticBody2D" parent="World/Static Bodies" unique_id=671235956]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Static Bodies/StaticBody2D7" unique_id=1520030707]
+position = Vector2(1040, 400)
+scale = Vector2(5, 5)
+shape = SubResource("RectangleShape2D_fsdla")
+
+[node name="StaticBody2D8" type="StaticBody2D" parent="World/Static Bodies" unique_id=1464032930]
+scale = Vector2(5, 5)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Static Bodies/StaticBody2D8" unique_id=2098812996]
+position = Vector2(160.00002, 115.60001)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_saewd")
+
+[node name="Spawns" type="Node2D" parent="World" unique_id=1240117184]
+
+[node name="Spawn1" type="Node2D" parent="World/Spawns" unique_id=1760196184]
+position = Vector2(500, 110)
+scale = Vector2(5, 5)
+
+[node name="Spawn2" type="Node2D" parent="World/Spawns" unique_id=1506105021]
+position = Vector2(780, 110)
+scale = Vector2(5, 5)
+
+[node name="Spawn3" type="Node2D" parent="World/Spawns" unique_id=644141658]
+position = Vector2(500, 320)
+scale = Vector2(5, 5)
+
+[node name="Spawn4" type="Node2D" parent="World/Spawns" unique_id=2085494218]
+position = Vector2(780, 320)
+scale = Vector2(5, 5)
+
+[node name="Example1" type="Node2D" parent="World/Spawns" unique_id=647956240]
+position = Vector2(227, 574)
+
+[node name="Example2" type="Node2D" parent="World/Spawns" unique_id=200303620]
+position = Vector2(1076, 574)
+
+[node name="Drag1Area" type="Area2D" parent="World" unique_id=1838898431]
+position = Vector2(232, 567.00006)
+scale = Vector2(5, 5)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Drag1Area" unique_id=2051803763]
+position = Vector2(1.3999977, -0.90000916)
+scale = Vector2(4.9999995, 4.9999995)
+shape = SubResource("RectangleShape2D_kecyi")
+debug_color = Color(0.8617616, 0.0006538081, 0.8726676, 0.41960785)
+
+[node name="Drag2Area" type="Area2D" parent="World" unique_id=1040455277]
+position = Vector2(1045, 570)
+scale = Vector2(5, 5)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Drag2Area" unique_id=285372485]
+position = Vector2(-1, -1.800003)
+scale = Vector2(4.9999995, 4.9999995)
+shape = SubResource("RectangleShape2D_0th4r")
+debug_color = Color(0.64410555, 0.33483374, 1, 0.41960785)
+
+[node name="Timer" type="Timer" parent="World" unique_id=1469329306]
+wait_time = 1.5
+
+[connection signal="body_entered" from="World/Drag1Area" to="." method="_on_drag_1_area_body_entered"]
+[connection signal="body_exited" from="World/Drag1Area" to="." method="_on_drag_1_area_body_exited"]
+[connection signal="body_entered" from="World/Drag2Area" to="." method="_on_drag_2_area_body_entered"]
+[connection signal="body_exited" from="World/Drag2Area" to="." method="_on_drag_2_area_body_exited"]
+[connection signal="timeout" from="World/Timer" to="." method="_on_timer_timeout"]

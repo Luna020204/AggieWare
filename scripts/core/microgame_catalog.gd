@@ -27,6 +27,8 @@ const ENTRIES: Array[Dictionary] = [
 	{"id": "textbooks", "title": "Textbooks", "day": "Tue", "scene": "res://scenes/microgames/textbooks.tscn", "verb": "BALANCE!", "icon": "arrows_lr", "instruction": "LEAN LEFT / RIGHT TO BALANCE."},
 	{"id": "basketball_hoop", "title": "Basketball Hoop", "day": "Thu", "scene": "res://scenes/microgames/basketball_hoop.tscn", "verb": "CATCH!", "icon": "arrows_lr", "instruction": "MOVE HOOP LEFT / RIGHT TO CATCH."},
 	{"id": "avoid_scooter", "title": "Avoid E-scooter", "day": "Tue", "scene": "res://scenes/microgames/avoid_scooter.tscn", "verb": "DODGE!", "icon": "arrows_lr", "instruction": "DODGE THE TRACKING E-SCOOTERS."},
+	{"id": "attendence", "title": "Attendence", "day": "Lecture Hall", "scene": "res://scenes/microgames/attendence.tscn", "verb": "HAND OUT!", "icon": "click", "instruction": "HANDOUT ATTENDANCE CODES."},
+	{"id": "mascot_war", "title": "Mascot War", "day": "Fri", "scene": "res://scenes/microgames/sort.tscn", "verb": "SORT!", "icon": "drag", "instruction": "SORT THE MASCOTS."},
 ]
 
 const DIFFICULTY_NAMES: Array[String] = ["EASY", "NORMAL", "HARD"]

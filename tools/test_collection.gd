@@ -25,6 +25,8 @@ const GAME_PATHS := {
 	"avoid_scooter": "res://scenes/microgames/avoid_scooter.tscn",
 	"hurdle_dash": "res://scenes/microgames/hurdle_dash.tscn",
 	"batter_up": "res://scenes/microgames/batter_up.tscn",
+	"attendence": "res://scenes/microgames/attendence.tscn",
+	"sort": "res://scenes/microgames/sort.tscn",
 }
 const NATIVE_KINDS := ["variable_scope", "swipe_card", "stay_awake", "microscope"]
 const DRIVER := preload("res://tools/microgame_test_driver.gd")
@@ -919,6 +921,23 @@ func _win_game(kind: String, session: Variant) -> void:
 			_win_hurdle_dash(session, game)
 		"batter_up":
 			_win_batter_up(session, game)
+		"attendence":
+			if not game.game_started:
+				game.configure_game()
+				game.game_started = true
+			for student in game.world.get_children():
+				if student.has_signal("code_obtained"):
+					student.code_obtained.emit()
+			game._update_game(0.0)
+		"sort":
+			game.draggable_1_in_area = 0
+			game.draggable_2_in_area = 0
+			for draggable in game.world.get_children():
+				if draggable.is_in_group("draggable_1"):
+					game._on_drag_1_area_body_entered(draggable)
+				elif draggable.is_in_group("draggable_2"):
+					game._on_drag_2_area_body_entered(draggable)
+			game._update_game(0.0)
 		_: _check(false, "Unknown game mechanic: " + kind)
 
 func _win_swipe(game: Variant) -> void:
