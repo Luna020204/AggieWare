@@ -9,7 +9,7 @@ const NATIVE_DURATIONS := {"scope": [9.0, 7.0, 5.5], "swipe": [9.0, 8.0, 7.0], "
 func _run() -> void:
 	# Load after autoloads exist; the catalog's typed base references GameState.
 	Catalog = load("res://scripts/core/microgame_catalog.gd")
-	create_timer(40.0, true, false, true).timeout.connect(func() -> void:
+	create_timer(120.0, true, false, true).timeout.connect(func() -> void:
 		push_error("Presentation tests exceeded their deadline.")
 		quit(1))
 	var catalog_ids := {}

@@ -19,14 +19,14 @@ func drag(game: Control, at: Vector2) -> void:
 	game._gui_input(event)
 func run() -> void:
 	var entry: Dictionary = MicrogameCatalog.ENTRIES[MicrogameCatalog.find_index("stretches")]
-	check(entry.get("day") == "Wed", "Catalog lists Wednesday")
+	check(entry.get("day") == "Thu", "Catalog lists Thursday")
 	var week = load("res://scenes/core/default_week.tres")
 	var placements := 0
 	for stage in week.stages:
 		for definition in stage.games:
 			if definition.id == &"stretches":
 				placements += 1
-				check(stage.title == "WEDNESDAY" and stage.randomize_games, "Stretches belongs to Wednesday random pool")
+				check(stage.title == "THURSDAY" and stage.randomize_games, "Stretches belongs to Thursday random pool")
 				check(definition.scene_path == entry.scene, "Week and Practice use the same scene")
 	check(placements == 1, "Stretches appears exactly once in the week")
 	for tier in 3:

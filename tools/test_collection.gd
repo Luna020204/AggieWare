@@ -195,8 +195,7 @@ func _test_round_lifecycle() -> void:
 		timed.round_completed.connect(func(success: bool) -> void: results.append(success))
 		_game_body(timed)._seconds_left = 0.005
 		_tick_game(timed, 0.01)
-		var expected: bool = kind in ["stay_focused", "stay_awake", "commute", "textbooks"]  # survival games win at the deadline
-		var expected: bool = kind in ["stay_focused", "stay_awake", "commute", "avoid_scooter"]  # survival games win at the deadline
+		var expected: bool = kind in ["stay_focused", "stay_awake", "commute", "textbooks", "avoid_scooter"]  # survival games win at the deadline
 		_check(timed.is_round_finished() and results == [expected], kind + " resolves its deadline correctly")
 		_finish_game(timed, not expected, "Duplicate deadline")
 		_check(results.size() == 1, kind + " emits one deadline result")

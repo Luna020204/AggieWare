@@ -9,7 +9,7 @@ Drag the gold-outlined hands/feet on the right-hand character around their shoul
 | Normal | Both arms and left leg | 16 degrees | 8 seconds |
 | Hard | Both arms and both legs | 11 degrees | 7 seconds |
 
-The shared intro teaches the drag action. Play shows only TIME and POSE progress; timeout uses the standard failure/result flow. Intro, result and pause block interaction; pause cancels any held drag. Practice leaves week lives and score unchanged. Stretches is included in the Wednesday random pool (Lecture Hall & ARC), as requested by Luna. PR #32 is still a dependency for the remaining ARC lineup changes; synchronize after it merges.
+The shared intro teaches the drag action. Play shows only TIME and POSE progress; timeout uses the standard failure/result flow. Intro, result and pause block interaction; pause cancels any held drag. Practice leaves week lives and score unchanged. Stretches is in the Thursday random pool (ARC Day) with the other ARC games.
 
 The procedural character rig rotates four independently pivoted limbs. SCRUM-33's animation controller is still in a separate open PR and drives AnimatedSprite2D clips rather than articulated limb angles, so this change does not import or modify it. Shared state animation integration is a follow-up after that controller is reviewed.
 
