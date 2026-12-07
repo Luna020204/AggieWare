@@ -54,7 +54,7 @@ func _build_ui() -> void:
 	art = UI.pixel_canvas(self, _draw_scene)
 	var header := UI.build_header(self, "BATTER UP", "PRESS ACTION TO HIT!", show_internal_timer)
 	timer = header.timer
-	meter = UI.label(self, "", Vector2(30.0, 65.0), 14, UI.TEXT, Vector2(500.0, 25.0))
+	meter = UI.label(self, "", Vector2(30.0, 65.0), 21, UI.TEXT, Vector2(500.0, 25.0))
 
 
 func _reset_game() -> void:
@@ -69,7 +69,7 @@ func _reset_game() -> void:
 	hits = 0
 	pitch_swing_used = false
 	swing_clock = 0.0
-	instruction_text = "PRESS %s TO HIT!" % InputActions.action_label(InputActions.ACTION_JUMP)
+	instruction_text = "PRESS %s TO HIT!" % InputActions.action_label(InputActions.ACTION_MASH)
 	_refresh()
 
 
@@ -90,7 +90,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		var mouse_event := event as InputEventMouseButton
 		pressed = mouse_event.button_index == MOUSE_BUTTON_LEFT and mouse_event.pressed
-	if event.is_action_pressed(InputActions.ACTION_JUMP):
+	if event.is_action_pressed(InputActions.ACTION_MASH):
 		pressed = true
 	if pressed:
 		_try_swing()
