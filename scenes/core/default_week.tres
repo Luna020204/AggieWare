@@ -1,4 +1,5 @@
 [gd_resource type="Resource" script_class="WeekPlan" load_steps=28 format=3]
+[gd_resource type="Resource" script_class="WeekPlan" load_steps=27 format=3]
 
 [ext_resource type="Script" path="res://scripts/core/week_plan.gd" id="1_week"]
 [ext_resource type="Script" path="res://scripts/core/stage_definition.gd" id="2_day"]
@@ -146,6 +147,12 @@ id = &"basketball_hoop"
 title = "Basketball Hoop"
 prompt = "CATCH"
 scene_path = "res://scenes/microgames/basketball_hoop.tscn"
+[sub_resource type="Resource" id="Game_stretches"]
+script = ExtResource("3_game")
+id = &"stretches"
+title = "Stretches"
+prompt = "MATCH"
+scene_path = "res://scenes/microgames/stretches.tscn"
 
 [sub_resource type="Resource" id="Day_monday"]
 script = ExtResource("2_day")
@@ -168,6 +175,7 @@ theme = "Lecture Hall & ARC"
 randomize_games = true
 required_wins = 2
 games = Array[ExtResource("3_game")]([SubResource("Game_awake"), SubResource("Game_scope"), SubResource("Game_focus"), SubResource("Game_rock_climbing"), SubResource("Game_basketball_hoop")])
+games = Array[ExtResource("3_game")]([SubResource("Game_awake"), SubResource("Game_scope"), SubResource("Game_focus"), SubResource("Game_stretches")])
 
 [sub_resource type="Resource" id="Day_thursday"]
 script = ExtResource("2_day")
