@@ -1,10 +1,10 @@
-[gd_scene format=3 uid="uid://dutlajocaqpfo"]
+[gd_scene load_steps=4 format=3]
 
-[ext_resource type="Script" uid="uid://byssrsfu6aqr0" path="res://scripts/core/game_flow.gd" id="1_game_flow"]
+[ext_resource type="Script" path="res://scripts/core/game_flow.gd" id="1_game_flow"]
 [ext_resource type="PackedScene" path="res://scenes/ui/settings_pause_menu.tscn" id="2_pause"]
-[ext_resource type="Resource" uid="uid://10yu21blp67p" path="res://scenes/core/default_week.tres" id="3_week"]
+[ext_resource type="Resource" path="res://scenes/core/default_week.tres" id="3_week"]
 
-[node name="GameFlow" type="Control" unique_id=1050859741]
+[node name="GameFlow" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,4 +14,4 @@ grow_vertical = 2
 script = ExtResource("1_game_flow")
 week_plan = ExtResource("3_week")
 
-[node name="SettingsPauseMenu" parent="." unique_id=921212885 instance=ExtResource("2_pause")]
+[node name="SettingsPauseMenu" parent="." instance=ExtResource("2_pause")]
