@@ -3,6 +3,7 @@ extends SceneTree
 ## godot --headless --path . --script res://tools/test_collection.gd
 
 const GAME_PATHS := {
+	"stretches": "res://scenes/microgames/stretches.tscn",
 	"position_lock": "res://scenes/microgames/position_lock.tscn",
 	"shield_break": "res://scenes/microgames/shield_break.tscn",
 	"rock_climbing": "res://scenes/microgames/rock_climbing.tscn",
@@ -19,6 +20,9 @@ const GAME_PATHS := {
 	"roundabout": "res://scenes/microgames/roundabout.tscn",
 	"exercise1": "res://scenes/microgames/exercise1.tscn",
 	"motion_input": "res://scenes/microgames/motion_input.tscn",
+	"textbooks": "res://scenes/microgames/textbooks.tscn",
+	"basketball_hoop": "res://scenes/microgames/basketball_hoop.tscn",
+	"avoid_scooter": "res://scenes/microgames/avoid_scooter.tscn",
 }
 const NATIVE_KINDS := ["variable_scope", "swipe_card", "stay_awake", "microscope"]
 const DRIVER := preload("res://tools/microgame_test_driver.gd")
@@ -42,6 +46,8 @@ func _run_suite(thorough: bool) -> void:
 		_test_input_contract()
 		await _test_round_lifecycle()
 		await _test_individual_mechanics()
+		await _test_textbooks_and_basketball_hoop()
+		await _test_avoid_scooter()
 		await _test_custom_scene_instruction()
 		await _test_native_host_lifecycle()
 	await _test_day_pools()
@@ -189,7 +195,7 @@ func _test_round_lifecycle() -> void:
 		timed.round_completed.connect(func(success: bool) -> void: results.append(success))
 		_game_body(timed)._seconds_left = 0.005
 		_tick_game(timed, 0.01)
-		var expected: bool = kind in ["stay_focused", "stay_awake", "commute"]  # survival games win at the deadline
+		var expected: bool = kind in ["stay_focused", "stay_awake", "commute", "textbooks", "avoid_scooter"]  # survival games win at the deadline
 		_check(timed.is_round_finished() and results == [expected], kind + " resolves its deadline correctly")
 		_finish_game(timed, not expected, "Duplicate deadline")
 		_check(results.size() == 1, kind + " emits one deadline result")
@@ -264,6 +270,154 @@ func _test_focus_ramp() -> void:
 		_tick_game(game, 0.01)
 		_check(game._ended and game._missed == 0, "Focus difficulty %d completes at its standard duration without artificial misses" % difficulty)
 		await _dispose(game)
+
+func _test_textbooks_and_basketball_hoop() -> void:
+	var actions: Variant = root.get_node("InputActions")
+	for difficulty: int in 3:
+		var idle_books: Variant = _mount_game("textbooks", true, 0.0, difficulty)
+		if idle_books != null:
+			_check(idle_books._books.size() == idle_books.BOOK_COUNTS[difficulty], "Textbooks difficulty %d scales book stack (%d)" % [difficulty, idle_books._books.size()])
+			var idle_results: Array[bool] = []
+			idle_books.round_completed.connect(func(success: bool) -> void: idle_results.append(success))
+			var saw_gust := false
+			for tick: int in 180:
+				if idle_books._ended:
+					break
+				_tick_game(idle_books, 0.05)
+				if idle_books._gust_warn > 0.0 or idle_books._gust_timer > 0.0:
+					saw_gust = true
+			_check(idle_results == [false] and idle_books._toppled, "Untouched Textbooks stack topples at difficulty %d" % difficulty)
+			if difficulty >= 1:
+				var gust_books: Variant = _mount_game("textbooks", true, 0.0, difficulty)
+				if gust_books != null:
+					var gust_seen := false
+					for tick: int in 70:
+						if gust_books._ended:
+							break
+						var steer_action: StringName = actions.ACTION_LEFT if gust_books._angle > 0.0 else actions.ACTION_RIGHT
+						Input.action_press(steer_action)
+						_tick_game(gust_books, 0.05)
+						Input.action_release(steer_action)
+						if gust_books._gust_warn > 0.0 or gust_books._gust_timer > 0.0:
+							gust_seen = true
+					_check(gust_seen or saw_gust, "Textbooks difficulty %d triggers wind gusts" % difficulty)
+					await _dispose(gust_books)
+			await _dispose(idle_books)
+
+	var balanced_books: Variant = _mount_game("textbooks", true, 0.0, 1)
+	if balanced_books != null:
+		var balanced_results: Array[bool] = []
+		balanced_books.round_completed.connect(func(success: bool) -> void: balanced_results.append(success))
+		for tick: int in 170:
+			if balanced_books._ended:
+				break
+			var steer_action: StringName = actions.ACTION_LEFT if balanced_books._angle > 0.02 else (actions.ACTION_RIGHT if balanced_books._angle < -0.02 else &"")
+			if steer_action != &"":
+				Input.action_press(steer_action)
+			_tick_game(balanced_books, 0.05)
+			if steer_action != &"":
+				Input.action_release(steer_action)
+		_check(balanced_results == [true] and not balanced_books._toppled, "Counter-steering keeps Textbooks balanced until timeout")
+		await _dispose(balanced_books)
+
+	var hoop_probe: Variant = load(GAME_PATHS["basketball_hoop"]).instantiate()
+	var expected_widths: Array[float] = [150.0, 125.0, 100.0]
+	_check(
+		hoop_probe.HOOP_WIDTHS == expected_widths,
+		"Basketball Hoop shrinks rim width across difficulties"
+	)
+	hoop_probe.free()
+	var hoop_win: Variant = _mount_game("basketball_hoop", true, 0.0, 1)
+	if hoop_win != null:
+		var win_results: Array[bool] = []
+		hoop_win.round_completed.connect(func(success: bool) -> void: win_results.append(success))
+		for catch_i: int in hoop_win.TARGET_CATCHES[1]:
+			hoop_win.spawn_ball_above_hoop()
+			_tick_game(hoop_win, 0.1)
+		_check(win_results == [true] and hoop_win._caught == hoop_win.TARGET_CATCHES[1], "Catching target shots wins Basketball Hoop")
+		await _dispose(hoop_win)
+
+	var hoop_miss: Variant = _mount_game("basketball_hoop", true, 0.0, 0)
+	if hoop_miss != null:
+		var miss_results: Array[bool] = []
+		hoop_miss.round_completed.connect(func(success: bool) -> void: miss_results.append(success))
+		hoop_miss._balls.clear()
+		for miss_i: int in hoop_miss.MISS_LIMITS[0]:
+			if hoop_miss._ended:
+				break
+			hoop_miss._balls.append({
+				"pos": Vector2(200.0, hoop_miss.FLOOR_Y - 2.0),
+				"prev_pos": Vector2(200.0, hoop_miss.FLOOR_Y - 10.0),
+				"vel": Vector2(0.0, 300.0),
+				"spin": 0.0,
+				"angle": 0.0,
+				"scored": false,
+				"target_x": 200.0,
+			})
+			_tick_game(hoop_miss, 0.05)
+		_check(miss_results == [false] and hoop_miss._missed == hoop_miss.MISS_LIMITS[0], "Missing shot limit loses Basketball Hoop")
+		await _dispose(hoop_miss)
+
+	var hoop_timeout: Variant = _mount_game("basketball_hoop", true, 0.0, 0)
+	if hoop_timeout != null:
+		var timeout_results: Array[bool] = []
+		hoop_timeout.round_completed.connect(func(success: bool) -> void: timeout_results.append(success))
+		hoop_timeout._seconds_left = 0.005
+		_tick_game(hoop_timeout, 0.01)
+		_check(timeout_results == [false], "Basketball Hoop timeout with zero catches fails")
+		await _dispose(hoop_timeout)
+func _test_avoid_scooter() -> void:
+	# Difficulty scaling check (faster scooters, tighter tracking, more simultaneous scooters).
+	var probe: Variant = load(GAME_PATHS["avoid_scooter"]).instantiate()
+	_check(
+		probe.SCOOTER_SPEEDS[0] < probe.SCOOTER_SPEEDS[1] and probe.SCOOTER_SPEEDS[1] < probe.SCOOTER_SPEEDS[2]
+		and probe.TRACK_SPEEDS[0] < probe.TRACK_SPEEDS[1] and probe.TRACK_SPEEDS[1] < probe.TRACK_SPEEDS[2]
+		and probe.MAX_ACTIVE_SCOOTERS[0] < probe.MAX_ACTIVE_SCOOTERS[1] and probe.MAX_ACTIVE_SCOOTERS[1] < probe.MAX_ACTIVE_SCOOTERS[2],
+		"Avoid E-scooter scales speed, tracking, and simultaneous scooters across difficulties"
+	)
+	probe.free()
+
+	# Tracking + dodging + timeout win check.
+	var dodge_game: Variant = _mount_game("avoid_scooter", true, 0.0, 1)
+	if dodge_game != null:
+		var outcomes: Array[bool] = []
+		dodge_game.round_completed.connect(func(ok: bool) -> void: outcomes.append(ok))
+		dodge_game._scooters.clear()
+		dodge_game._spawn_clock = -99.0
+		dodge_game._player_x = 760.0
+		dodge_game.spawn_scooter_at(500.0, 140.0, 460.0, 0.0)
+		var start_x: float = float(dodge_game._scooters[0]["x"])
+		for _t: int in 12:
+			_tick_game(dodge_game, 0.04)
+		_check(not dodge_game._scooters.is_empty() and float(dodge_game._scooters[0]["x"]) > start_x + 30.0, "Tracking e-scooter steers toward the pedestrian")
+		# Juke left after the scooter commits so it passes cleanly and increments dodged count.
+		dodge_game._player_x = 340.0
+		for _t: int in 35:
+			if dodge_game._ended:
+				break
+			_tick_game(dodge_game, 0.04)
+		_check(not dodge_game._ended and dodge_game._dodged >= 1, "Dodging a committed e-scooter increments dodged count without failing")
+		dodge_game._scooters.clear()
+		dodge_game._seconds_left = 0.005
+		_tick_game(dodge_game, 0.01)
+		_check(dodge_game.is_round_finished() and outcomes == [true], "Surviving Avoid E-scooter until timeout wins once")
+		await _dispose(dodge_game)
+
+	# Direct hit failure check.
+	var hit_game: Variant = _mount_game("avoid_scooter", true, 0.0, 0)
+	if hit_game != null:
+		var outcomes: Array[bool] = []
+		hit_game.round_completed.connect(func(ok: bool) -> void: outcomes.append(ok))
+		hit_game._scooters.clear()
+		hit_game._spawn_clock = -99.0
+		hit_game._player_x = 640.0
+		hit_game.spawn_scooter_at(640.0, 480.0, 500.0, 0.0)
+		for _t: int in 15:
+			if hit_game._ended:
+				break
+			_tick_game(hit_game, 0.04)
+		_check(hit_game.is_round_finished() and outcomes == [false] and hit_game._hit, "Collision with an e-scooter ends Avoid E-scooter with a loss")
+		await _dispose(hit_game)
 
 func _test_day_pools() -> void:
 	var flow: Variant = _mount_flow()
@@ -694,6 +848,21 @@ func _win_game(kind: String, session: Variant) -> void:
 				game.pop_z(z)
 			game._seconds_left = 0.005
 			game._process(0.01)
+		"stretches":
+			for i in session.COUNTS[session.difficulty]:
+				var press := InputEventMouseButton.new()
+				press.button_index = MOUSE_BUTTON_LEFT
+				press.pressed = true
+				press.position = session.endpoint(i)
+				session._gui_input(press)
+				var motion := InputEventMouseMotion.new()
+				motion.button_mask = MOUSE_BUTTON_MASK_LEFT
+				motion.position = session.PLAYER + session.PIVOTS[i] + Vector2.from_angle(session.targets[i]) * session.LENGTH
+				session._gui_input(motion)
+				press.pressed = false
+				press.position = motion.position
+				session._gui_input(press)
+			session._process(0.4)
 		"rock_climbing":
 			while not session.is_round_finished():
 				session.angle = (session.holds[session.reached+1] - session.holds[session.reached]).angle() + PI/2
@@ -731,6 +900,19 @@ func _win_game(kind: String, session: Variant) -> void:
 		"motion_input":
 			# Completing the input sequence fires the fireball.
 			game.success()
+		"textbooks":
+			# Surviving until time runs out wins.
+			game._on_timeout()
+		"basketball_hoop":
+			for catch_i: int in game.TARGET_CATCHES[game.difficulty]:
+				if game._ended:
+					break
+				game.spawn_ball_above_hoop()
+				_tick_game(game, 0.1)
+		"avoid_scooter":
+			game._scooters.clear()
+			game._seconds_left = 0.005
+			game._process(0.01)
 		_: _check(false, "Unknown game mechanic: " + kind)
 
 func _win_swipe(game: Variant) -> void:

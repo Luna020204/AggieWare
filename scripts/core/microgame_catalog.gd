@@ -3,22 +3,26 @@ extends RefCounted
 ## Debug catalog and shared introduction metadata. The WeekPlan owns day order.
 
 const ENTRIES: Array[Dictionary] = [
-	{"id":"climbing", "title":"ARC Rock Climbing", "day":"ARC / Recreation", "scene":"res://scenes/microgames/rock_climbing.tscn", "verb":"CLIMB!", "icon":"arrows_lr", "instruction":"ROTATE LEFT / RIGHT. ACTION: GRAB."},
+	{"id": "stretches", "title": "Stretches", "day": "Thu", "scene": "res://scenes/microgames/stretches.tscn", "verb": "MATCH!", "icon": "drag", "instruction": "DRAG LIMBS TO COPY THE COACH."},
+	{"id":"climbing", "title":"ARC Rock Climbing", "day":"Thu", "scene":"res://scenes/microgames/rock_climbing.tscn", "verb":"CLIMB!", "icon":"arrows_lr", "instruction":"ROTATE LEFT / RIGHT. ACTION: GRAB."},
 	{"id": "canvas", "title": "Canvas Upload", "day": "Mon / Fri", "scene": "res://scenes/microgames/canvas.tscn", "verb": "UPLOAD!", "icon": "drag", "instruction": "DRAG FILE.ZIP, THEN SUBMIT."},
 	{"id": "crossing", "title": "Campus Crossing", "day": "Mon", "scene": "res://scenes/microgames/crossing.tscn", "verb": "CROSS!", "icon": "arrows", "instruction": "DODGE TRAFFIC. REACH THE FLAG."},
 	{"id": "schedule", "title": "Schedule Builder", "day": "Tue", "scene": "res://scenes/microgames/schedule_builder.tscn", "verb": "REGISTER!", "icon": "click", "instruction": "WAIT FOR 8:00, THEN REGISTER."},
 	{"id": "focus", "title": "Stay Focused", "day": "Wed", "scene": "res://scenes/microgames/stay_focused.tscn", "verb": "BLOCK!", "icon": "arrows_lr", "instruction": "MOVE LEFT / RIGHT TO BLOCK."},
-	{"id": "gates", "title": "Logic Gates", "day": "Thu", "scene": "res://scenes/microgames/gates.tscn", "verb": "BUILD!", "icon": "drag", "instruction": "CONNECT THE GATE AND INPUTS."},
+	{"id": "gates", "title": "Logic Gates", "day": "Wed", "scene": "res://scenes/microgames/gates.tscn", "verb": "BUILD!", "icon": "drag", "instruction": "CONNECT THE GATE AND INPUTS."},
 	{"id": "scope", "title": "Variable Not in Scope", "day": "Lecture Hall", "scene": "res://scenes/microgames/variable_scope.tscn", "verb": "FIX!", "icon": "click", "instruction": "FIX THE VARIABLE SCOPE ERROR."},
 	{"id": "swipe", "title": "Swipe Card", "day": "Rush Hour", "scene": "res://scenes/microgames/swipe_card.tscn", "verb": "SWIPE!", "icon": "drag", "instruction": "FIND YOUR AGGIE CARD, THEN SWIPE!"},
 	{"id": "awake", "title": "Stay Awake", "day": "Lecture Hall", "scene": "res://scenes/microgames/stay_awake.tscn", "verb": "POP!", "icon": "click", "instruction": "CLICK EVERY Z BEFORE IT HITS."},
-	{"id": "microscope", "title": "Microscope", "day": "Lecture Hall", "scene": "res://scenes/microgames/microscope.tscn", "verb": "FIND!", "icon": "arrows", "instruction": "CENTER THE GOLD AGGIE BACTERIA."},
+	{"id": "microscope", "title": "Microscope", "day": "Wed", "scene": "res://scenes/microgames/microscope.tscn", "verb": "FIND!", "icon": "arrows", "instruction": "CENTER THE GOLD AGGIE BACTERIA."},
 	{"id": "position_lock", "title": "Position Lock", "day": "Fri", "scene": "res://scenes/microgames/position_lock.tscn", "verb": "LOCK!", "icon": "arrows", "instruction": "MOVE FRAME. HOLD VESSEL INSIDE."},
 	{"id": "shield_break", "title": "Shield Break", "day": "Fri", "scene": "res://scenes/microgames/shield_break.tscn", "verb": "FIRE!", "icon": "arrows_lr", "instruction": "AIM AT SHIELD. MASH ACTION."},
 	{"id": "commute", "title": "Commute", "day": "Tue", "scene": "res://scenes/microgames/commute.tscn", "verb": "COMMUTE!", "icon": "arrows", "instruction": "DRIVE THROUGH TRAFFIC SAFELY."},
 	{"id": "roundabout", "title": "Roundabout", "day": "Tue", "scene": "res://scenes/microgames/roundabout.tscn", "verb": "STEER!", "icon": "arrows", "instruction": "STEER THROUGH THE ROUNDABOUT."},
 	{"id": "motion_input", "title": "Motion Input", "day": "Fri", "scene": "res://scenes/microgames/motion_input.tscn", "verb": "EXECUTE!", "icon": "arrows", "instruction": "PERFORM INPUTS IN SEQUENCE."},
 	{"id": "exercise1", "title": "Exercise 1", "day": "Fri", "scene": "res://scenes/microgames/exercise1.tscn", "verb": "DEFEAT!", "icon": "click", "instruction": "STRIKE THE BOSS AT THE RIGHT TIME."},
+	{"id": "textbooks", "title": "Textbooks", "day": "Tue", "scene": "res://scenes/microgames/textbooks.tscn", "verb": "BALANCE!", "icon": "arrows_lr", "instruction": "LEAN LEFT / RIGHT TO BALANCE."},
+	{"id": "basketball_hoop", "title": "Basketball Hoop", "day": "Thu", "scene": "res://scenes/microgames/basketball_hoop.tscn", "verb": "CATCH!", "icon": "arrows_lr", "instruction": "MOVE HOOP LEFT / RIGHT TO CATCH."},
+	{"id": "avoid_scooter", "title": "Avoid E-scooter", "day": "Tue", "scene": "res://scenes/microgames/avoid_scooter.tscn", "verb": "DODGE!", "icon": "arrows_lr", "instruction": "DODGE THE TRACKING E-SCOOTERS."},
 ]
 
 const DIFFICULTY_NAMES: Array[String] = ["EASY", "NORMAL", "HARD"]
