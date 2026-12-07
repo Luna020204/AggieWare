@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/microgames/basketball_hoop.gd" id="1_hoop"]
+
+[node name="BasketballHoop" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hoop")
+prompt = "CATCH"
+game_title = "BASKETBALL HOOP"
+instruction_text = "MOVE HOOP LEFT / RIGHT TO CATCH."
