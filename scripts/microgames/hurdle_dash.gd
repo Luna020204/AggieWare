@@ -41,7 +41,7 @@ func _build_ui() -> void:
 	art = UI.pixel_canvas(self, _draw_scene)
 	var header := UI.build_header(self, "HURDLE DASH", "PRESS %s TO JUMP OVER THE HURDLES!" % InputActions.action_label(InputActions.ACTION_MASH), show_internal_timer)
 	timer = header.timer
-	meter = UI.label(self, "", Vector2(30, 65), 14, UI.TEXT, Vector2(500, 25))
+	meter = UI.label(self, "", Vector2(30, 65), 21, UI.TEXT, Vector2(500, 25))
 
 func _reset_game() -> void:
 	rng.randomize()
