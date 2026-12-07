@@ -134,7 +134,10 @@ func _on_timer_timeout() -> void:
 		roll = randi_range(0,2)
 	elif difficulty == 2:
 		#1 or 2 or 3reinforcements spawn
-		roll = randi_range(1,3)
+		roll = randi_range(1,2)
+		var roll_2 = randi_range (1,2)
+		if roll_2 > roll:
+			roll = roll_2
 	
 	#spawn those from roll
 	for i in range(roll):

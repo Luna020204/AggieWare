@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c1hibfrxjf05j" path="res://assets/art/microgames/commute/tilemap1_updated.png" id="2_bo8ca"]
 [ext_resource type="Script" uid="uid://dlq1qw4ljbnbh" path="res://scripts/commute/roundabout_goer.gd" id="3_vwdv0"]
 [ext_resource type="Texture2D" uid="uid://b07cxtjtdk7v8" path="res://assets/art/microgames/roundabout/bicycle_left.png" id="4_vwdv0"]
+[ext_resource type="Texture2D" uid="uid://bcsaaq06v8f84" path="res://assets/art/microgames/roundabout/arrow_marker_2.png" id="5_ogvgq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kaiji"]
 texture = ExtResource("2_bo8ca")
@@ -257,6 +258,11 @@ position = Vector2(640.99994, 663.99994)
 scale = Vector2(5, 5)
 shape = SubResource("RectangleShape2D_21wl6")
 debug_color = Color(7.2196127e-07, 0.64419955, 0.29158196, 0.41960785)
+
+[node name="Sprite2D" type="Sprite2D" parent="World" unique_id=390135077]
+position = Vector2(393.99997, 636.99994)
+scale = Vector2(5, 5)
+texture = ExtResource("5_ogvgq")
 
 [connection signal="body_entered" from="World/WrongWayUp" to="." method="_on_wrong_way_up_body_entered"]
 [connection signal="body_entered" from="World/WrongWayLeft" to="." method="_on_wrong_way_up_body_entered"]
