@@ -52,7 +52,7 @@ func get_round_seconds() -> float:
 
 func _build_ui() -> void:
 	art = UI.pixel_canvas(self, _draw_scene)
-	var header := UI.build_header(self, "BATTER UP", "PRESS ACTION TO HIT!", show_internal_timer)
+	var header := UI.build_header(self, "BATTER UP", "PRESS %s TO HIT!" % InputActions.action_label(InputActions.ACTION_MASH), show_internal_timer)
 	timer = header.timer
 	meter = UI.label(self, "", Vector2(30.0, 65.0), 21, UI.TEXT, Vector2(500.0, 25.0))
 

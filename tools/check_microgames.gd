@@ -28,6 +28,9 @@ func _run() -> void:
 	Accessibility.end_microgame()
 	Engine.time_scale = 1.0
 	print("MICROGAME_CHECK_OK" if _failures == 0 else "MICROGAME_CHECK_FAILED (%d problems)" % _failures)
+	# Let the audio server release stopped music playback before exit.
+	await process_frame
+	await process_frame
 	quit(0 if _failures == 0 else 1)
 
 
