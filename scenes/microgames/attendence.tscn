@@ -1,10 +1,20 @@
-[gd_scene format=3 uid="uid://b1cmacl33jg67"]
+[gd_scene format=4 uid="uid://b1cmacl33jg67"]
 
 [ext_resource type="Script" uid="uid://c07lwxefkvl4t" path="res://scripts/microgames/attendence.gd" id="1_o2tgw"]
 [ext_resource type="Texture2D" uid="uid://cmerico0x17e0" path="res://assets/art/microgames/attendence/storer.png" id="2_qj0vk"]
 [ext_resource type="Texture2D" uid="uid://vwrmoqhd3vnt" path="res://assets/art/microgames/attendence/teach.png" id="3_34eay"]
+[ext_resource type="Texture2D" uid="uid://ccqk7qvhjjow" path="res://assets/art/microgames/attendence/storer_desks2.png" id="3_e3kkv"]
+[ext_resource type="Texture2D" uid="uid://dpdmiyf4k81te" path="res://assets/art/microgames/attendence/storer_tiles.png" id="3_k0vy1"]
 [ext_resource type="Texture2D" uid="uid://p82f88xbbl3p" path="res://assets/art/microgames/attendence/code.png" id="4_qj0vk"]
 [ext_resource type="Script" uid="uid://c18g2npxqi37r" path="res://scripts/attendence/attendence_hander_outer.gd" id="5_e3kkv"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ucekh"]
+texture = ExtResource("3_k0vy1")
+0:0/0 = 0
+0:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_08wld"]
+sources/0 = SubResource("TileSetAtlasSource_ucekh")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kecyi"]
 size = Vector2(3.6000023, 20)
@@ -14,9 +24,9 @@ layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_o2tgw")
 difficulty = 2
-prompt = "HANDOUT"
-game_title = "ATTENDENCE"
-instruction_text = "HANDOUT ATTENDENCE CODES."
+prompt = "HAND OUT"
+game_title = "ATTENDANCE"
+instruction_text = "HAND OUT ATTENDANCE CODES."
 
 [node name="World" type="Node2D" parent="." unique_id=357928011]
 
@@ -27,6 +37,17 @@ position = Vector2(640, 360)
 position = Vector2(640, 360)
 scale = Vector2(5, 5)
 texture = ExtResource("2_qj0vk")
+
+[node name="TileMap" type="TileMapLayer" parent="World" unique_id=255433220]
+position = Vector2(0, 3.0517578e-05)
+scale = Vector2(4.9999995, 4.9999995)
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAEAAAABAAAAAAAAAAEAAAACAAAAAAAAAAEAAAADAAAAAAAAAAEAAAAEAAAAAAAAAAEAAAAFAAAAAAAAAAEAAAAAAAIAAAAAAAEAAAABAAIAAAAAAAEAAAACAAIAAAAAAAEAAAADAAIAAAAAAAEAAAAEAAIAAAAAAAEAAAAFAAIAAAAAAAEAAAAAAAQAAAAAAAEAAAABAAQAAAAAAAEAAAACAAQAAAAAAAEAAAADAAQAAAAAAAEAAAAEAAQAAAAAAAEAAAAFAAQAAAAAAAEAAAAAAAYAAAAAAAEAAAABAAYAAAAAAAEAAAACAAYAAAAAAAEAAAADAAYAAAAAAAEAAAAEAAYAAAAAAAEAAAAFAAYAAAAAAAEAAAABAAgAAAAAAAEAAAAAAAgAAAAAAAEAAAACAAgAAAAAAAEAAAADAAgAAAAAAAEAAAAEAAgAAAAAAAEAAAAFAAgAAAAAAAEAAAAAAAcAAAAAAAAAAAABAAcAAAAAAAAAAAACAAcAAAAAAAAAAAADAAcAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAcAAAAAAAAAAAAAAAUAAAAAAAAAAAABAAUAAAAAAAAAAAACAAUAAAAAAAAAAAADAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAAEAAMAAAAAAAAAAAAFAAMAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAOAAgAAAAAAAEAAAAPAAgAAAAAAAEAAAAPAAYAAAAAAAEAAAAOAAYAAAAAAAEAAAAPAAQAAAAAAAEAAAAOAAQAAAAAAAEAAAAPAAIAAAAAAAEAAAAOAAIAAAAAAAEAAAAPAAAAAAAAAAEAAAAOAAAAAAAAAAEAAAAOAAEAAAAAAAAAAAAPAAEAAAAAAAAAAAAOAAMAAAAAAAAAAAAPAAMAAAAAAAAAAAAOAAUAAAAAAAAAAAAPAAUAAAAAAAAAAAAOAAcAAAAAAAAAAAAPAAcAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_08wld")
+
+[node name="Sprite2D" type="Sprite2D" parent="World" unique_id=102053529]
+position = Vector2(831, 360.00003)
+scale = Vector2(5, 5)
+texture = ExtResource("3_e3kkv")
 
 [node name="Player" type="CharacterBody2D" parent="World" unique_id=239483499]
 position = Vector2(300, 100)

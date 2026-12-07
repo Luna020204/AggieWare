@@ -39,7 +39,7 @@ func get_round_seconds() -> float:
 
 func _build_ui() -> void:
 	#creates the timer
-	var header := UI.build_header(self, "ATTENDENCE", "HANDOUT ATTENDENCE CODES.", show_internal_timer)
+	var header := UI.build_header(self, "ATTENDANCE", "HAND OUT ATTENDANCE CODES.", show_internal_timer)
 	_timer_label = header.timer
 	
 func _update_game(_delta: float) -> void:

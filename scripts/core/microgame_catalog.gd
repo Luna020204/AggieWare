@@ -19,7 +19,7 @@ const ENTRIES: Array[Dictionary] = [
 	{"id": "roundabout", "title": "Roundabout", "day": "Tue", "scene": "res://scenes/microgames/roundabout.tscn", "verb": "STEER!", "icon": "arrows", "instruction": "STEER THROUGH THE ROUNDABOUT."},
 	{"id": "motion_input", "title": "Motion Input", "day": "Fri", "scene": "res://scenes/microgames/motion_input.tscn", "verb": "EXECUTE!", "icon": "arrows", "instruction": "PERFORM INPUTS IN SEQUENCE."},
 	{"id": "exercise1", "title": "Exercise 1", "day": "Fri", "scene": "res://scenes/microgames/exercise1.tscn", "verb": "DEFEAT!", "icon": "click", "instruction": "STRIKE THE BOSS AT THE RIGHT TIME."},
-	{"id": "attendence", "title": "Attendence", "day": "Lecture Hall", "scene": "res://scenes/microgames/attendence.tscn", "verb": "HANDOUT!", "icon": "click", "instruction": "HANDOUT ATTENDENCE CODES."},
+	{"id": "attendence", "title": "Attendence", "day": "Lecture Hall", "scene": "res://scenes/microgames/attendence.tscn", "verb": "HAND OUT!", "icon": "click", "instruction": "HANDOUT ATTENDANCE CODES."},
 	{"id": "mascot_war", "title": "Mascot War", "day": "Fri", "scene": "res://scenes/microgames/sort.tscn", "verb": "SORT!", "icon": "drag", "instruction": "SORT THE MASCOTS."},
 ]
 
