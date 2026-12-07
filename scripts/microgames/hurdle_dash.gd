@@ -39,7 +39,7 @@ func get_round_seconds() -> float:
 
 func _build_ui() -> void:
 	art = UI.pixel_canvas(self, _draw_scene)
-	var header := UI.build_header(self, "HURDLE DASH", "PRESS A TO JUMP OVER THE HURDLES!", show_internal_timer)
+	var header := UI.build_header(self, "HURDLE DASH", "PRESS %s TO JUMP OVER THE HURDLES!" % InputActions.action_label(InputActions.ACTION_MASH), show_internal_timer)
 	timer = header.timer
 	meter = UI.label(self, "", Vector2(30, 65), 14, UI.TEXT, Vector2(500, 25))
 
@@ -57,7 +57,7 @@ func _reset_game() -> void:
 	stumble_clock = 0.0
 	frame_clock = 0.0
 	frame_index = 0
-	instruction_text = "PRESS %s TO JUMP!" % InputActions.action_label(InputActions.ACTION_JUMP)
+	instruction_text = "PRESS %s TO JUMP!" % InputActions.action_label(InputActions.ACTION_MASH)
 	_refresh()
 
 func _update_intro_progress(_elapsed: float, _duration: float) -> void:
@@ -74,7 +74,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	var pressed := false
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		pressed = true
-	elif event.is_action_pressed(InputActions.ACTION_JUMP):
+	elif event.is_action_pressed(InputActions.ACTION_MASH):
 		pressed = true
 	if pressed:
 		_try_jump()
