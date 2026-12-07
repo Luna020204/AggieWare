@@ -119,9 +119,11 @@ func _check_launcher() -> void:
 		elif not game.is_playing() or not is_equal_approx(Engine.time_scale, 1.5):
 			problems.append("native game without introduction did not start immediately: " + entry["id"])
 		var expected_instruction: String = entry["instruction"]
+		var actions = root.get_node("InputActions")
 		if entry["id"] == "climbing":
-			var actions = root.get_node("InputActions")
 			expected_instruction = "ROTATE %s / %s. %s: GRAB." % [actions.action_label(actions.ACTION_LEFT), actions.action_label(actions.ACTION_RIGHT), actions.action_label(actions.ACTION_MASH)]
+		elif entry["id"] == "hurdle_dash":
+			expected_instruction = "PRESS %s TO JUMP!" % actions.action_label(actions.ACTION_MASH)
 		if game.game_title != str(entry["title"]).to_upper() or game.instruction_text != expected_instruction:
 			problems.append("introduction metadata missing for " + entry["id"])
 		game.skip_intro()
