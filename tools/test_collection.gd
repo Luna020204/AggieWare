@@ -22,6 +22,7 @@ const GAME_PATHS := {
 	"motion_input": "res://scenes/microgames/motion_input.tscn",
 	"textbooks": "res://scenes/microgames/textbooks.tscn",
 	"basketball_hoop": "res://scenes/microgames/basketball_hoop.tscn",
+	"avoid_scooter": "res://scenes/microgames/avoid_scooter.tscn",
 }
 const NATIVE_KINDS := ["variable_scope", "swipe_card", "stay_awake", "microscope"]
 const DRIVER := preload("res://tools/microgame_test_driver.gd")
@@ -46,6 +47,7 @@ func _run_suite(thorough: bool) -> void:
 		await _test_round_lifecycle()
 		await _test_individual_mechanics()
 		await _test_textbooks_and_basketball_hoop()
+		await _test_avoid_scooter()
 		await _test_custom_scene_instruction()
 		await _test_native_host_lifecycle()
 	await _test_day_pools()
@@ -194,6 +196,7 @@ func _test_round_lifecycle() -> void:
 		_game_body(timed)._seconds_left = 0.005
 		_tick_game(timed, 0.01)
 		var expected: bool = kind in ["stay_focused", "stay_awake", "commute", "textbooks"]  # survival games win at the deadline
+		var expected: bool = kind in ["stay_focused", "stay_awake", "commute", "avoid_scooter"]  # survival games win at the deadline
 		_check(timed.is_round_finished() and results == [expected], kind + " resolves its deadline correctly")
 		_finish_game(timed, not expected, "Duplicate deadline")
 		_check(results.size() == 1, kind + " emits one deadline result")
@@ -364,6 +367,58 @@ func _test_textbooks_and_basketball_hoop() -> void:
 		_tick_game(hoop_timeout, 0.01)
 		_check(timeout_results == [false], "Basketball Hoop timeout with zero catches fails")
 		await _dispose(hoop_timeout)
+func _test_avoid_scooter() -> void:
+	# Difficulty scaling check (faster scooters, tighter tracking, more simultaneous scooters).
+	var probe: Variant = load(GAME_PATHS["avoid_scooter"]).instantiate()
+	_check(
+		probe.SCOOTER_SPEEDS[0] < probe.SCOOTER_SPEEDS[1] and probe.SCOOTER_SPEEDS[1] < probe.SCOOTER_SPEEDS[2]
+		and probe.TRACK_SPEEDS[0] < probe.TRACK_SPEEDS[1] and probe.TRACK_SPEEDS[1] < probe.TRACK_SPEEDS[2]
+		and probe.MAX_ACTIVE_SCOOTERS[0] < probe.MAX_ACTIVE_SCOOTERS[1] and probe.MAX_ACTIVE_SCOOTERS[1] < probe.MAX_ACTIVE_SCOOTERS[2],
+		"Avoid E-scooter scales speed, tracking, and simultaneous scooters across difficulties"
+	)
+	probe.free()
+
+	# Tracking + dodging + timeout win check.
+	var dodge_game: Variant = _mount_game("avoid_scooter", true, 0.0, 1)
+	if dodge_game != null:
+		var outcomes: Array[bool] = []
+		dodge_game.round_completed.connect(func(ok: bool) -> void: outcomes.append(ok))
+		dodge_game._scooters.clear()
+		dodge_game._spawn_clock = -99.0
+		dodge_game._player_x = 760.0
+		dodge_game.spawn_scooter_at(500.0, 140.0, 460.0, 0.0)
+		var start_x: float = float(dodge_game._scooters[0]["x"])
+		for _t: int in 12:
+			_tick_game(dodge_game, 0.04)
+		_check(not dodge_game._scooters.is_empty() and float(dodge_game._scooters[0]["x"]) > start_x + 30.0, "Tracking e-scooter steers toward the pedestrian")
+		# Juke left after the scooter commits so it passes cleanly and increments dodged count.
+		dodge_game._player_x = 340.0
+		for _t: int in 35:
+			if dodge_game._ended:
+				break
+			_tick_game(dodge_game, 0.04)
+		_check(not dodge_game._ended and dodge_game._dodged >= 1, "Dodging a committed e-scooter increments dodged count without failing")
+		dodge_game._scooters.clear()
+		dodge_game._seconds_left = 0.005
+		_tick_game(dodge_game, 0.01)
+		_check(dodge_game.is_round_finished() and outcomes == [true], "Surviving Avoid E-scooter until timeout wins once")
+		await _dispose(dodge_game)
+
+	# Direct hit failure check.
+	var hit_game: Variant = _mount_game("avoid_scooter", true, 0.0, 0)
+	if hit_game != null:
+		var outcomes: Array[bool] = []
+		hit_game.round_completed.connect(func(ok: bool) -> void: outcomes.append(ok))
+		hit_game._scooters.clear()
+		hit_game._spawn_clock = -99.0
+		hit_game._player_x = 640.0
+		hit_game.spawn_scooter_at(640.0, 480.0, 500.0, 0.0)
+		for _t: int in 15:
+			if hit_game._ended:
+				break
+			_tick_game(hit_game, 0.04)
+		_check(hit_game.is_round_finished() and outcomes == [false] and hit_game._hit, "Collision with an e-scooter ends Avoid E-scooter with a loss")
+		await _dispose(hit_game)
 
 func _test_day_pools() -> void:
 	var flow: Variant = _mount_flow()
@@ -855,6 +910,10 @@ func _win_game(kind: String, session: Variant) -> void:
 					break
 				game.spawn_ball_above_hoop()
 				_tick_game(game, 0.1)
+		"avoid_scooter":
+			game._scooters.clear()
+			game._seconds_left = 0.005
+			game._process(0.01)
 		_: _check(false, "Unknown game mechanic: " + kind)
 
 func _win_swipe(game: Variant) -> void:

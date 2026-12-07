@@ -37,6 +37,8 @@ From the title screen, choose **Start Week** and pick a day. Each microgame show
 | Wednesday | Lecture Hall & ARC | Random: Stay Awake, Variable Not in Scope, Stay Focused, ARC Rock Climbing, Basketball Hoop | 2 |
 | Tuesday | Around Campus | Random: Schedule Builder, Swipe Card, ARC Rock Climbing, Commute, Roundabout | 2 |
 | Wednesday | Lecture Hall & ARC | Random: Stay Awake, Variable Not in Scope, Stay Focused, Stretches | 2 |
+| Tuesday | Around Campus | Random: Schedule Builder, Swipe Card, ARC Rock Climbing, Commute, Roundabout, Avoid E-scooter | 2 |
+| Wednesday | Lecture Hall | Random: Stay Awake, Variable Not in Scope, Stay Focused | 2 |
 | Thursday | Lab Day | Random: Logic Gates, Microscope, Stay Focused, Variable Not in Scope | 3 |
 | Friday | Final Festival | Position Lock → Shield Break → Exercise 1 → Motion Input → Canvas Final Upload (fixed order, hard) | all |
 
@@ -52,6 +54,7 @@ On random days the next game never repeats the one you just played, as long as a
 | Campus Crossing | Campus roads | Dodge bikes and scooters to reach the flag | Zheng (Leon) Zhou |
 | Textbooks | Campus Quad | Balance a tipping stack of textbooks left and right | Zheng (Leon) Zhou |
 | Basketball Hoop | The ARC | Move the basketball hoop left and right to catch shots | Zheng (Leon) Zhou |
+| Avoid E-scooter | Campus bike path | Dodge tracking e-scooters rushing down the path | Zheng (Leon) Zhou |
 | Schedule Builder | Registration | Wait for pass time, then register for every class | Hongrui Zhao |
 | Swipe Card | Peet's Coffee | Find your Aggie card and swipe it at the right speed | Gaeun (Luna) Yu |
 | Stretches | The ARC | Drag limbs to match the coach and hold the pose | Yutong Guo |

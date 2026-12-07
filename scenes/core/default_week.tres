@@ -153,6 +153,12 @@ id = &"stretches"
 title = "Stretches"
 prompt = "MATCH"
 scene_path = "res://scenes/microgames/stretches.tscn"
+[sub_resource type="Resource" id="Game_avoid_scooter"]
+script = ExtResource("3_game")
+id = &"avoid_scooter"
+title = "Avoid E-scooter"
+prompt = "DODGE"
+scene_path = "res://scenes/microgames/avoid_scooter.tscn"
 
 [sub_resource type="Resource" id="Day_monday"]
 script = ExtResource("2_day")
@@ -167,6 +173,7 @@ theme = "Around Campus"
 randomize_games = true
 required_wins = 2
 games = Array[ExtResource("3_game")]([SubResource("Game_schedule"), SubResource("Game_swipe"), SubResource("Game_commute"), SubResource("Game_roundabout"), SubResource("Game_textbooks")])
+games = Array[ExtResource("3_game")]([SubResource("Game_schedule"), SubResource("Game_swipe"), SubResource("Game_rock_climbing"), SubResource("Game_commute"), SubResource("Game_roundabout"), SubResource("Game_avoid_scooter")])
 
 [sub_resource type="Resource" id="Day_wednesday"]
 script = ExtResource("2_day")
