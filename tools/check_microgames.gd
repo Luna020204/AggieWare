@@ -28,9 +28,10 @@ func _run() -> void:
 	Accessibility.end_microgame()
 	Engine.time_scale = 1.0
 	print("MICROGAME_CHECK_OK" if _failures == 0 else "MICROGAME_CHECK_FAILED (%d problems)" % _failures)
-	# Let the audio server release stopped music playback before exit.
-	await process_frame
-	await process_frame
+	# Stop music and give the audio thread time to release its playback;
+	# otherwise exit can report the music stream as still in use.
+	root.get_node("AudioManager").stop_music(0.0)
+	await create_timer(0.5, true, false, true).timeout
 	quit(0 if _failures == 0 else 1)
 
 

@@ -10,6 +10,7 @@ signal game_over
 enum FlowState { TITLE, STAGE_SELECT, PLAYING, RESULT, TRANSITION, STAGE_CLEAR, GAME_OVER, PRACTICE }
 
 const BIKE_SCENE := preload("res://scenes/core/bike_transition.tscn")
+const FIREWORKS := preload("res://scripts/ui/fireworks.gd")
 const HUD_SCENE := preload("res://scenes/ui/game_hud.tscn")
 const UI := preload("res://scripts/ui/microgame_ui.gd")
 
@@ -32,6 +33,7 @@ var _subtitle_label: Label
 var _stage_buttons: Array[Button] = []
 var _selected_stage := 0
 var _center: CenterContainer
+var _fireworks: Control
 var _active_scene: Control
 var _hud: Control
 var _pending_stage := 0
@@ -218,6 +220,9 @@ func _start_round(stage_index: int, round_index: int) -> void:
 				microgame.set("duration_override", definition.round_seconds_override)
 			else:
 				push_warning("Microgame does not support a duration override: " + definition.scene_path)
+	# The last gauntlet round can stage a finale (Canvas turns into the final project upload).
+	if stage.is_boss_gauntlet and current_round == stage.games.size() - 1 and "final_round" in microgame:
+		microgame.set("final_round", true)
 	microgame.playback_speed = lerpf(1.0, 1.18, progress)
 	_pending_music_progress = progress
 	microgame.result_seconds = result_delay
@@ -330,15 +335,22 @@ func show_stage_clear(_next_stage_index: int = -1) -> void:
 	var stage := week_plan.stages[current_stage]
 	var next_stage := current_stage + 1
 	var cleared_gauntlet := stage.is_boss_gauntlet and next_stage >= week_plan.stages.size()
-	_header_label.text = "WEEK CLEAR!" if cleared_gauntlet else "DAY CLEAR!"
-	_subtitle_label.text = ("%s Boss Gauntlet complete · Final score: %d" if cleared_gauntlet else "%s complete · Score: %d") % [stage.title, score]
+	_header_label.text = "QUARTER OVER!" if cleared_gauntlet else "DAY CLEAR!"
+	if cleared_gauntlet:
+		_subtitle_label.text = "AggieWare.zip submitted - Final score: %d" % score
+	else:
+		_subtitle_label.text = "%s complete · Score: %d" % [stage.title, score]
 	_clear_content()
+	if cleared_gauntlet:
+		_fireworks = FIREWORKS.new()
+		add_child(_fireworks)
+		move_child(_fireworks, _center.get_index())
 	if next_stage < week_plan.stages.size():
 		SettingsStore.unlock_day(next_stage)
 		_add_message("Nice work. Get ready for the next challenge.")
 		_add_button("Continue to %s" % week_plan.stages[next_stage].title, _advance_after_clear).grab_focus()
 	else:
-		_add_message("You survived the Final Festival and cleared the week!" if stage.is_boss_gauntlet else "You made it through the week!")
+		_add_message("You survived the Final Festival and the whole week. Have a great break!" if stage.is_boss_gauntlet else "You made it through the week!")
 		_add_button("Back to Title", _show_title).grab_focus()
 	stage_cleared.emit(current_stage)
 
@@ -404,6 +416,10 @@ func _remember_selected_stage(index: int) -> void:
 
 func _clear_content() -> void:
 	_stage_buttons.clear()
+	if is_instance_valid(_fireworks):
+		remove_child(_fireworks)
+		_fireworks.queue_free()
+	_fireworks = null
 	for child: Node in _content.get_children():
 		# Detach now, defer deletion: a button may still be emitting pressed.
 		_content.remove_child(child)
