@@ -124,6 +124,8 @@ func _check_launcher() -> void:
 			expected_instruction = "ROTATE %s / %s. %s: GRAB." % [actions.action_label(actions.ACTION_LEFT), actions.action_label(actions.ACTION_RIGHT), actions.action_label(actions.ACTION_MASH)]
 		elif entry["id"] == "hurdle_dash":
 			expected_instruction = "PRESS %s TO JUMP!" % actions.action_label(actions.ACTION_MASH)
+		elif entry["id"] == "batter_up":
+			expected_instruction = "PRESS %s TO HIT!" % actions.action_label(actions.ACTION_MASH)
 		if game.game_title != str(entry["title"]).to_upper() or game.instruction_text != expected_instruction:
 			problems.append("introduction metadata missing for " + entry["id"])
 		game.skip_intro()

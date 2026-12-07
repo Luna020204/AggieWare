@@ -24,6 +24,7 @@ const GAME_PATHS := {
 	"basketball_hoop": "res://scenes/microgames/basketball_hoop.tscn",
 	"avoid_scooter": "res://scenes/microgames/avoid_scooter.tscn",
 	"hurdle_dash": "res://scenes/microgames/hurdle_dash.tscn",
+	"batter_up": "res://scenes/microgames/batter_up.tscn",
 }
 const NATIVE_KINDS := ["variable_scope", "swipe_card", "stay_awake", "microscope"]
 const DRIVER := preload("res://tools/microgame_test_driver.gd")
@@ -916,6 +917,8 @@ func _win_game(kind: String, session: Variant) -> void:
 			game._process(0.01)
 		"hurdle_dash":
 			_win_hurdle_dash(session, game)
+		"batter_up":
+			_win_batter_up(session, game)
 		_: _check(false, "Unknown game mechanic: " + kind)
 
 func _win_swipe(game: Variant) -> void:
@@ -979,6 +982,15 @@ func _win_hurdle_dash(session: Variant, game: Variant) -> void:
 
 		game.jump_active = false
 		game.jump_clock = 0.0
+func _win_batter_up(session: Variant, game: Variant) -> void:
+	for pitch in game.PITCH_COUNTS[game.difficulty]:
+		if session.is_round_finished():
+			break
+		game.pitch_active = true
+		game.pitch_position = game.HIT_POINT
+		game.pitch_swing_used = false # Reset for each simulated pitch.
+		game.swing_clock = 0.0
+		game._try_swing()
 
 func _drop_gate(game: Variant, card: Button) -> void:
 	game._on_card_input(_left_press(), card)
