@@ -99,4 +99,4 @@ My role was Producer, with Accessibility and Usability Design as my sub-role. Th
 
 ---
 
-**Assistance.** I disclose generative AI use in the separate AI-use form.
+**Assistance.** I used Claude Code as a learning assistant to help me understand unfamiliar programming concepts and study game programming together. I also used AI assistance in preparing this competency claims document.
