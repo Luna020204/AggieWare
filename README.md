@@ -128,6 +128,23 @@ Settings are saved between sessions.
 
 Record the pack name, author, source link and license here for every outside asset you add. See the [asset import guidelines](docs/asset_import_guidelines.md).
 
+## Individual competency claims
+
+### Hongrui Zhao
+
+#### Versioning and Team Development — Mastered
+
+I opened [PR #3](https://github.com/Luna020204/AggieWare/pull/3) with the playable week, four microgames, and the shared HUD so the team could build on one integrated game. Luna played the full week and tested Stay Focused on Hard. She reported that the smoke-flow test passed on the reviewed commit and identified two gameplay issues that I followed up on. Stay Focused kept the same pace throughout the round, and the bike transition offered lanes without an obstacle to dodge. She merged the playable baseline and recorded the follow-ups as team tasks. [PR #3 review](https://github.com/Luna020204/AggieWare/pull/3#pullrequestreview-6008451382)
+
+I handled SCRUM-89 and SCRUM-90 on separate branches. Each branch addressed one piece of review feedback and carried the integration checks for that change. The split gave the team a separate diff and test result for each change, with the collection suite checking how it fit into the playable week. Luna merged both follow-ups into `main`.
+
+- **SCRUM-89 · Stay Focused.** I added a within-round spawn ramp that ends at 65% of the starting interval and kept the standard 9-, 8-, and 7-second round durations and existing miss limits. The integration check compared the first and last thirds of the round at each difficulty. The PR recorded 241 collection checks and 1,027 presentation checks with zero failures. [PR #19 and validation](https://github.com/Luna020204/AggieWare/pull/19)
+- **SCRUM-90 · Bike transition.** I added lane obstacles, a clear dodge goal, and feedback for a collision. The clear route takes three seconds, and a collision adds 0.45 seconds while leaving score and lives to the game round. The checks covered a clean dodge, collision feedback, the delay, and exactly-once transition completion. The PR recorded 239 collection checks with zero failures. [PR #20 and validation](https://github.com/Luna020204/AggieWare/pull/20)
+
+The November 23 technical record documents that the Godot import, smoke-flow check, collection checks, and presentation checks passed on the combined `main`. This checked that the two separately tested changes also worked together after integration. [Post-merge verification](https://github.com/Luna020204/AggieWare/pull/22)
+
+I used codex help verify the PR records for this claim.
+
 ## For developers
 
 - [Developer Guide](docs/DEVELOPER_GUIDE.md): debug launcher, editing the week, adding a microgame, running the tests and building
