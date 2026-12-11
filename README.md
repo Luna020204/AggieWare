@@ -138,7 +138,7 @@ Some members keep their claims in separate files:
 - [Leon (Zheng Zhou)](docs/competency-claims-zheng.md)
 - [Yutong Guo](docs/competency-claims-yutong.md)
 
-Hongrui's and Kyle's claims follow below.
+Hongrui's, Kyle's, and Diego's claims follow below.
 
 ### Hongrui Zhao
 
