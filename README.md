@@ -12,6 +12,7 @@ ECS 179 (Game Development), UC Davis, Fall 2026.
 | **Individual Technical Records** | [Luna](docs/individual-technical-record-luna.md), [Hongrui](docs/individual-technical-record-hongrui.md), [Kyle](docs/individual-technical-record-kyle.md), [Leon](docs/individual-technical-record-zheng.md), [Yutong](docs/individual-technical-record-yutong.md) |
 | **Press kit** | [docs/PRESS_KIT.md](docs/PRESS_KIT.md) (description, features, screenshots, team) |
 | **Trailer (1 min)** | [docs/press/aggieware-trailer.mp4](docs/press/aggieware-trailer.mp4) (58 s, recorded from the `v1.0` build) |
+| **Playtesting** | [docs/PLAYTESTING.md](docs/PLAYTESTING.md) |
 
 ## Run it locally
 
