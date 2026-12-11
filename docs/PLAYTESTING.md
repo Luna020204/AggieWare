@@ -6,12 +6,10 @@ This page sums up the outside playtesting of AggieWare and the changes the team 
 
 | | |
 | --- | --- |
-| Outside testers recorded | **9** |
+| Outside testers recorded | **10** |
 | Observed in person | 2 (Tester 1 and Tester 2, observed by Luna) |
-| Written feedback | 7 (Tester 3 to Tester 9), sent to the team Discord after playing |
+| Written feedback | 8 (Tester 3 to Tester 10), sent to the team Discord after playing |
 | Goal from the project guide | 10 outside testers |
-
-We did not reach 10. We list only the feedback we have on record.
 
 ## Observed sessions
 
@@ -32,7 +30,7 @@ Played the full week, Monday to Friday, on a laptop. Observed by Luna on Decembe
 
 ## Written feedback from the team Discord
 
-Testers 3 to 9 played on their own and sent their feedback to the team Discord. Their own words are quoted below, lightly trimmed.
+Testers 3 to 10 played on their own and sent their feedback to the team Discord. Their own words are quoted below, lightly trimmed.
 
 ### Tester 3
 
@@ -62,6 +60,10 @@ Testers 3 to 9 played on their own and sent their feedback to the team Discord. 
 
 > Some of the games were stressful because by the time I figured out what I needed to do I only had like 2 seconds left. Switching between mouse and keyboard also took some getting used to. Having an option to give yourself a little more time or practice each game separately would be really nice. I like that the games are short though, makes me want to keep trying.
 
+### Tester 10
+
+> The card swiping one took me a couple tries to figure out haha. At first I thought I just had to drag the card through the reader as fast as possible. Didn't even notice the speed bar until my second attempt. Once I figured it out it was pretty satisfying tho. Maybe make the instructions a little more obvious.
+
 ## Changes made because of playtesting
 
 | Finding | Change |
@@ -79,6 +81,7 @@ Testers 3 to 9 played on their own and sent their feedback to the team Discord. 
 | Mascot War on hard spawns too many animals for a trackpad (Tester 7). | [PR #50](https://github.com/Luna020204/AggieWare/pull/50): at most 2 animals at once instead of 3, still hard. |
 | Unclear that the Roundabout goal is to exit (Tester 8). | [PR #50](https://github.com/Luna020204/AggieWare/pull/50): an arrow at the bottom exit. |
 | Needed more time, and a way to practice single games (Tester 9). | The game offers +25% / +50% Timer Assist in settings and Practice mode ([PR #26](https://github.com/Luna020204/AggieWare/pull/26)), which lets players try any game without losing lives. |
+| Swipe Card's speed bar and instructions were easy to miss (Tester 10). | Commit [a988ca5](https://github.com/Luna020204/AggieWare/commit/a988ca5): a big title and instruction now show in the center before the round, and only the timer and the swipe speed meter stay on screen. |
 
 ## Other fixes made during development (no tester record)
 
