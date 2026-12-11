@@ -10,7 +10,7 @@
 | **Made for** | ECS 179 Gameplay Programming, UC Davis, Fall 2026 |
 | **Team** | Gaeun (Luna) Yu, Zheng (Leon) Zhou, Hongrui Zhao, Kyle Groves, Diego Beltran, Yutong Guo |
 | **Source** | [github.com/Luna020204/AggieWare](https://github.com/Luna020204/AggieWare) |
-| **Trailer** | _TODO: link_ |
+| **Trailer** | [aggieware-trailer.mp4](press/aggieware-trailer.mp4) (58 s) |
 
 ## About the game
 
