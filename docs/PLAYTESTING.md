@@ -1,18 +1,19 @@
 # Playtesting
 
-This page sums up the outside playtesting of AggieWare and the changes the team made because of it. Testers are listed by number only. The filled-in observation forms keep the testers' names and are shared with the instructors on request, not in this public repository.
+This page sums up the outside playtesting of AggieWare and the changes the team made because of it. Testers are listed by number only. The observation forms keep the testers' names and are shared with the instructors on request, not in this public repository.
 
 ## What we recorded
 
 | | |
 | --- | --- |
-| Observation forms completed | **2** (Tester 1 and Tester 2) |
-| Goal from the project guide | 10 outside testers, one form each |
-| Other feedback | Teammates reported that several fixes came from people they had play the game during development. No observation form was recorded for those sessions, so they are listed separately below and are not counted as forms. |
+| Outside testers recorded | **9** |
+| Observed in person | 2 (Tester 1 and Tester 2, observed by Luna) |
+| Written feedback | 7 (Tester 3 to Tester 9), sent to the team Discord after playing |
+| Goal from the project guide | 10 outside testers |
 
-We did not reach 10 recorded forms. We list only the sessions we can back up.
+We did not reach 10. We list only the feedback we have on record.
 
-## Recorded sessions
+## Observed sessions
 
 ### Tester 1 (UC Davis student, not on the team)
 
@@ -29,7 +30,39 @@ Played the full week, Monday to Friday, on a laptop. Observed by Luna on Decembe
 - **Enjoyed:** Campus Crossing was hard after one missed timing, but retrying felt fun and the difficulty felt right. Restarting the day after losing all lives added tension. The fast pace kept the game from getting boring.
 - **Confused:** The scooter-dodging screen between games looked like an unfinished game, not a transition. Friday's last Canvas round looked the same as Monday's, so the week did not feel like it ended.
 
-## Changes made because of the recorded sessions
+## Written feedback from the team Discord
+
+Testers 3 to 9 played on their own and sent their feedback to the team Discord. Their own words are quoted below, lightly trimmed.
+
+### Tester 3
+
+> I think the concept is pretty fun, especially since it's based on Davis. I did feel like the Stay Focused game was a little too easy though. Even on hard it felt pretty much the same throughout the round. Also, I wasn't really sure what I was supposed to do during the biking part lol. I kept switching lanes but nothing happened. Would be cool to see more actual Davis locations too!
+
+### Tester 4
+
+> I played a few rounds and overall I really like it! My only thing is that the biking section between every microgame gets kinda repetitive after a while. I found myself just waiting for the next game to start. Maybe make it shorter? It would also be nice to see what game is coming up next.
+
+### Tester 5 (laptop)
+
+> The Canvas minigame is actually hilarious, it looks so much like the real thing. Some of the text is kinda hard to read though, especially with the timer going down. I spent most of my first attempt trying to figure out which file I was supposed to submit. Making the text bigger would definitely help.
+
+### Tester 6
+
+> Okay the Stay Awake game is way too relatable LMAO. I really like how you guys incorporated different parts of being a Davis student. The Peet's and Canvas games were probably my favorites. I was kinda expecting something bigger at the end though, especially after getting through Friday. It would be funny if the last assignment was submitting this game itself or something. Like actually finishing the quarter.
+
+### Tester 7 (trackpad)
+
+> Overall difficulty feels pretty good imo. Each game has a bit of a learning curve but usually I get it after a few tries. Mascot War on hard is lowkey brutal on a trackpad though. Sometimes there's just way too many animals coming out at once and I can't keep up. Maybe lower the max spawn by one? I still think it should be challenging since it's one of the last games.
+
+### Tester 8
+
+> The roundabout game confused me a little. I kept going around thinking I just had to survive until the timer ended, then realized I was supposed to leave the roundabout lol. Maybe add an arrow pointing toward the exit at the bottom? Other than that I think the controls felt pretty good. The bike games are very Davis.
+
+### Tester 9 (rarely plays games)
+
+> Some of the games were stressful because by the time I figured out what I needed to do I only had like 2 seconds left. Switching between mouse and keyboard also took some getting used to. Having an option to give yourself a little more time or practice each game separately would be really nice. I like that the games are short though, makes me want to keep trying.
+
+## Changes made because of playtesting
 
 | Finding | Change |
 | --- | --- |
@@ -37,17 +70,23 @@ Played the full week, Monday to Friday, on a laptop. Observed by Luna on Decembe
 | The screen between games looked like an unfinished game (Tester 2). | [PR #44](https://github.com/Luna020204/AggieWare/pull/44): replaced with a short "NEXT UP" card showing the next game, lives and score. |
 | Friday's last round repeated Monday's game (Tester 2). | [PR #45](https://github.com/Luna020204/AggieWare/pull/45): the week now ends by submitting AggieWare.zip, then "QUARTER OVER!" with fireworks. |
 | Players must read each game's action fast (Tester 1). | No change. This is the intended microgame format, and the tester enjoyed it. |
+| Stay Focused felt the same from start to end, even on hard (Tester 3). | [PR #19](https://github.com/Luna020204/AggieWare/pull/19): thoughts appear faster as the round goes on, ending at 65% of the starting interval. |
+| The biking part had no clear goal (Tester 3). | [PR #20](https://github.com/Luna020204/AggieWare/pull/20): obstacles and a shown dodge goal. Later replaced by the NEXT UP card below. |
+| More real Davis locations (Tester 3). | Campus scenery in Campus Crossing ([PR #15](https://github.com/Luna020204/AggieWare/pull/15)) and a lab building walk-in for Microscope ([PR #17](https://github.com/Luna020204/AggieWare/pull/17)). |
+| The biking break between games felt repetitive; show the next game (Tester 4). | [PR #44](https://github.com/Luna020204/AggieWare/pull/44): a 1.5-second NEXT UP card with the next game, lives and score. |
+| Canvas text was hard to read under the timer (Tester 5). | [PR #46](https://github.com/Luna020204/AggieWare/pull/46): Canvas text raised to a 21 px minimum, with larger headings and drop area. |
+| Friday should end with something bigger, like submitting this game (Tester 6). | [PR #45](https://github.com/Luna020204/AggieWare/pull/45): the last round submits AggieWare.zip, then "QUARTER OVER!" and fireworks. |
+| Mascot War on hard spawns too many animals for a trackpad (Tester 7). | [PR #50](https://github.com/Luna020204/AggieWare/pull/50): at most 2 animals at once instead of 3, still hard. |
+| Unclear that the Roundabout goal is to exit (Tester 8). | [PR #50](https://github.com/Luna020204/AggieWare/pull/50): an arrow at the bottom exit. |
+| Needed more time, and a way to practice single games (Tester 9). | The game offers +25% / +50% Timer Assist in settings and Practice mode ([PR #26](https://github.com/Luna020204/AggieWare/pull/26)), which lets players try any game without losing lives. |
 
-## Other feedback-driven changes (reported by teammates, no form recorded)
+## Other fixes made during development (no tester record)
 
-These changes were made by teammates who said they came from player feedback during development. The problem column is taken from what each pull request fixes.
+These fixes are listed for completeness. We have no tester record for them.
 
 | Problem the change addressed | Change |
 | --- | --- |
-| Players could not tell which way to leave the Roundabout. | [PR #50](https://github.com/Luna020204/AggieWare/pull/50): arrow marker at the exit. |
 | The Exercise 1 boss timing was easy to predict. | [PR #50](https://github.com/Luna020204/AggieWare/pull/50): the boss leaps instead of running half the time. |
 | Pixel art looked blurry. | [PR #25](https://github.com/Luna020204/AggieWare/pull/25): Nearest texture filtering. |
-| Stay Focused stayed equally easy for the whole round. | [PR #19](https://github.com/Luna020204/AggieWare/pull/19): thoughts appear faster as the round goes on. |
 | After a loss, the same game could come right back. | [PR #27](https://github.com/Luna020204/AggieWare/pull/27): the next draw skips the previous game when it can. |
 | Gameplay music and the end-of-day jingle overlapped. | [PR #30](https://github.com/Luna020204/AggieWare/pull/30): music stops before the jingle plays. |
-| Players wanted to practice one game without losing lives. | [PR #26](https://github.com/Luna020204/AggieWare/pull/26): Practice mode on the title menu. |
