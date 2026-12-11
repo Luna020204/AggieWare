@@ -10,7 +10,7 @@ ECS 179 (Game Development), UC Davis, Fall 2026.
 | **Final graded version** | Release [`v1.0`](https://github.com/Luna020204/AggieWare/releases/tag/v1.0), commit [`90c1f77`](https://github.com/Luna020204/AggieWare/commit/90c1f77). This is the build on itch.io. Later commits on `main` change documentation only. |
 | **Design document** | [Microgame Design Document](https://docs.google.com/document/d/17xNlQAjnPXnRjbPiKi4V15vJ7XvyFsQU2UNuY1-Iccg/edit?tab=t.0), [Format & Design Standard](docs/FORMAT_STANDARD.md), [Architecture](docs/ARCHITECTURE.md) |
 | **Individual Technical Records** | [Luna](docs/individual-technical-record-luna.md), [Hongrui](docs/individual-technical-record-hongrui.md), [Kyle](docs/individual-technical-record-kyle.md), [Leon](docs/individual-technical-record-zheng.md), [Yutong](docs/individual-technical-record-yutong.md) |
-| **Press kit** | _TODO: link_ |
+| **Press kit** | [docs/PRESS_KIT.md](docs/PRESS_KIT.md) (description, features, screenshots, team) |
 | **Trailer (1 min)** | _TODO: link_ |
 
 ## Run it locally
