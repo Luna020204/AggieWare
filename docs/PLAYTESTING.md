@@ -6,8 +6,8 @@ This page sums up the outside playtesting of AggieWare and the changes the team 
 
 | | |
 | --- | --- |
-| Outside testers recorded | **10** |
-| Observed in person | 2 (Tester 1 and Tester 2, observed by Luna) |
+| Outside testers recorded | **12** |
+| Observed in person | 4 (Tester 1 and Tester 2 observed by Luna, Tester 11 and Tester 12 observed by Yutong) |
 | Written feedback | 8 (Tester 3 to Tester 10), sent to the team Discord after playing |
 | Goal from the project guide | 10 outside testers |
 
@@ -27,6 +27,14 @@ Played the full week, Monday to Friday, on a laptop. Observed by Luna on Decembe
 
 - **Enjoyed:** Campus Crossing was hard after one missed timing, but retrying felt fun and the difficulty felt right. Restarting the day after losing all lives added tension. The fast pace kept the game from getting boring.
 - **Confused:** The scooter-dodging screen between games looked like an unfinished game, not a transition. Friday's last Canvas round looked the same as Monday's, so the week did not feel like it ended.
+
+### Tester 11 and Tester 12 (observed by Yutong)
+
+Full observation forms: [Tester 11](playtests/yutong-tester-1.md), [Tester 12](playtests/yutong-tester-2.md). Yutong numbered them 1 and 2 in the forms. The forms paraphrase what each tester said and mark unrecorded questions as "Not recorded".
+
+- **Enjoyed:** Both testers found the game fun and wanted to see the ending.
+- **Struggled:** The countdown felt fast, so it was easy to run out of time. Playing without a mouse was harder.
+- **Confused:** Some prompts did not make the required action clear.
 
 ## Written feedback from the team Discord
 
@@ -82,6 +90,8 @@ Testers 3 to 10 played on their own and sent their feedback to the team Discord.
 | Unclear that the Roundabout goal is to exit (Tester 8). | [PR #50](https://github.com/Luna020204/AggieWare/pull/50): an arrow at the bottom exit. |
 | Needed more time, and a way to practice single games (Tester 9). | The game offers +25% / +50% Timer Assist in settings and Practice mode ([PR #26](https://github.com/Luna020204/AggieWare/pull/26)), which lets players try any game without losing lives. |
 | Swipe Card's speed bar and instructions were easy to miss (Tester 10). | Commit [a988ca5](https://github.com/Luna020204/AggieWare/commit/a988ca5): a big title and instruction now show in the center before the round, and only the timer and the swipe speed meter stay on screen. |
+| The countdown felt fast, and some prompts were unclear (Testers 11, 12). | Partly covered by existing options: +25% / +50% Timer Assist in settings, and the one-line instruction shown before every game. No new change before the deadline; the forms propose reviewing time limits and rewriting unclear prompts. |
+| Harder to play without a mouse (Testers 11, 12). | Keyboard actions can be rebound in settings. Drag games still need a mouse or trackpad. No new change before the deadline; the forms propose comparing mouse and trackpad play. |
 
 ## Other fixes made during development (no tester record)
 
