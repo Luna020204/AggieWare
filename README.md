@@ -123,7 +123,7 @@ Settings are saved between sessions.
 - Gameplay music (`8 bit gameplay.mp3`).
 - Jingles: win (`win.mp3`), lose (`lose.mp3`), day clear (`victory.mp3`) and game over (`gameover.mp3`).
 
-**Exercise 1 art.** The Warrior and Bringer of Death sprites in `assets/art/microgames/Exercise1/` come from ECS 179 Exercise 1 and are used with the professor's permission. _TODO: add the original pack name, author and license._
+**Exercise 1 art.** The Warrior and Bringer of Death sprites in `assets/art/microgames/Exercise1/` come from ECS 179 Exercise 1 course materials and are used with the professor's permission. The original art is by Clembod ([clembod.itch.io](https://clembod.itch.io)).
 
 **Engine.** [Godot Engine](https://godotengine.org) 4.7.2, MIT license.
 
