@@ -11,7 +11,7 @@ ECS 179 (Game Development), UC Davis, Fall 2026.
 | **Design document** | [Microgame Design Document](https://docs.google.com/document/d/17xNlQAjnPXnRjbPiKi4V15vJ7XvyFsQU2UNuY1-Iccg/edit?tab=t.0), [Format & Design Standard](docs/FORMAT_STANDARD.md), [Architecture](docs/ARCHITECTURE.md) |
 | **Individual Technical Records** | [Luna](docs/individual-technical-record-luna.md), [Hongrui](docs/individual-technical-record-hongrui.md), [Kyle](docs/individual-technical-record-kyle.md), [Leon](docs/individual-technical-record-zheng.md), [Yutong](docs/individual-technical-record-yutong.md) |
 | **Press kit** | [docs/PRESS_KIT.md](docs/PRESS_KIT.md) (description, features, screenshots, team) |
-| **Trailer (1 min)** | _TODO: link_ |
+| **Trailer (1 min)** | [docs/press/aggieware-trailer.mp4](docs/press/aggieware-trailer.mp4) (58 s, recorded from the `v1.0` build) |
 
 ## Run it locally
 
