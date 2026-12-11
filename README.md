@@ -97,7 +97,7 @@ Settings are saved between sessions.
 ## Known problems
 
 - **Sound:** there are win, lose, day-clear and game-over jingles, but no other sound effects inside the microgames yet.
-- **Web audio:** browsers start audio only after your first click or key press, and itch.io version currently has a bug which restarts the gameplay audio at the start of each microgame rather than letting it play throughout the day.
+- **Web audio:** browsers start audio only after your first click or key press.
 - **Single-game testing:** Luna's four games (Swipe Card, Stay Awake, Variable Not in Scope, Microscope) are hosted through an adapter. When you open one of these scenes directly with F6, it keeps its own pause menu, and **R** retry and timer assist don't apply. Use the debug launcher for those features. In the full game they behave like every other microgame.
 - **Content in progress:** several planned microgames are not started yet.
 
